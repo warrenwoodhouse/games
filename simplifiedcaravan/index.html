@@ -187,17 +187,25 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             gap: 30px;
             margin-bottom: 40px;
             padding: 20px;
             background: var(--felt-dark);
             border-radius: 10px;
             box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            overflow-x: auto;
+        }
+
+        @media (max-width: 499px) {
+            #game-board {
+                justify-content: flex-start;
+            }
         }
 
         .caravan {
             width: 120px;
+            flex: 0 0 120px;
             box-sizing: border-box;
             min-height: 180px;
             border: 2px dashed rgba(255, 255, 255, 0.3);
