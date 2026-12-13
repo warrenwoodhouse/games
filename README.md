@@ -19,19 +19,19 @@ Welcome to GotGames Interactive!
 * [Wiki](https://github.com/warrenwoodhouse/games/wiki)
 * [Forums](https://github.com/warrenwoodhouse/forums/labels/gotgames)
 * [Community](https://github.com/warrenwoodhouse/forums/labels/gotgames)
-  > [Feedback](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Afeedback)
-  > [Patch Notes](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Apatchnotes)
-  > [Updates](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Aupdates)
-  > [Fixes & Pull Requests](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Apullrequests)
-  > Discord
-  > [Reddit](https://reddit.com/r/warrenwoodhouse)
-  > [Facebook](https://facebook.com/warrenwoodhousevideos)
-  > [Twitter / X](https://twitter.com/warrenwoodhouse)
-  > [Bluesky](https://warrenwoodhouse.bsky.social/)
-  > [Report a Bug](https://github.com/warrenwoodhouse/forums/issues/new?title=&body=&assignee=&labels=gotgames,support,help,bug)
-  > [Bug Reports](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Abug)
+* > [Feedback](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Afeedback)
+* > [Patch Notes](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Apatchnotes)
+* > [Updates](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Aupdates)
+* > [Fixes & Pull Requests](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Apullrequest)
+* > [Discord](https://warrenwoodhouse.blogspot.com/discord)
+* > [Reddit](https://reddit.com/r/warrenwoodhouse)
+* > [Facebook](https://facebook.com/warrenwoodhousevideos)
+* > [Twitter / X](https://twitter.com/warrenwoodhouse)
+* > [Bluesky](https://warrenwoodhouse.bsky.social/)
+* > [Report a Bug](https://github.com/warrenwoodhouse/forums/issues/new?title=&body=&assignee=&labels=gotgames,support,help,bug)
+* > [Bug Reports](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Abug)
 * Studios
-  > GotGames Interactive
+* > GotGames Interactive
 * [Soundtracks](https://warrenwoodhouse.github.io/games#soundtracks)
 * [Mods by GotGames Interactive](https://warrenwoodhouse.github.io/games#mods)
 
