@@ -18,6 +18,7 @@ class SiteHeader extends HTMLElement {
                 top: 0;
                 z-index: 1000;
                 box-sizing: border-box;
+                align-self: stretch;
                 margin-inline: calc(50% - 50vw);
             }
 
