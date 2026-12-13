@@ -17,6 +17,8 @@ class SiteHeader extends HTMLElement {
                 position: sticky;
                 top: 0;
                 z-index: 1000;
+                box-sizing: border-box;
+                margin-inline: calc(50% - 50vw);
             }
 
             .banner {
@@ -116,7 +118,7 @@ class SiteHeader extends HTMLElement {
         brand.setAttribute('aria-label', 'GotGames Interactive homepage');
 
         const logo = document.createElement('img');
-        logo.src = 'https://warrenwoodhouse.github.io/games/logo.png';
+        logo.src = 'https://warrenwoodhouse.github.io/games/plugins/header/logos/logo.png';
         logo.alt = 'GotGames Interactive';
         brand.append(logo);
 
@@ -125,7 +127,7 @@ class SiteHeader extends HTMLElement {
         if (brandName && brandSlug) {
             const projectLogo = document.createElement('img');
             projectLogo.className = 'project-brand';
-            projectLogo.src = `https://warrenwoodhouse.github.io/games/plugins/header/logos-${brandSlug}.png`;
+            projectLogo.src = `https://warrenwoodhouse.github.io/games/plugins/header/logos/logos-${brandSlug}.png`;
             projectLogo.alt = `${brandName} logo`;
             header.append(projectLogo);
         }
