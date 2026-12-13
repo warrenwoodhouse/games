@@ -153,10 +153,6 @@
             --text-light: #e8e6d9;
             --gold: #d4af37;
         }
-        html {
-            height: 100%;
-            margin: 0;
-        }
 
         body {
             background-color: var(--felt-green);
@@ -164,8 +160,6 @@
             font-family: 'Courier New', Courier, monospace;
             margin: 0;
             padding: 20px;
-            display: flex;
-            flex-direction: column;
             align-items: center;
             height: 100%;
         }
@@ -186,9 +180,6 @@
 
         /* Board Layout */
         #game-board {
-            display: flex;
-            flex: 1;
-            min-height: 0;
             font-size: 20px;
             height: auto;
             width: 100%;
@@ -286,7 +277,7 @@
 </head>
 <body>
     <body>
-        <script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js" display="flex" flex="1" flex-direction="column" margin="0" height="auto" width="100%" min-height="0" font-size="20px" padding="0"></script>
+        <script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js"></script>
         <site-header data-brand="simplifiedcaravan"></site-header>
 
     <h1><a href="https://warrenwoodhouse.github.io/games/caravancardgame"><img src="https://raw.githubusercontent.com/warrenwoodhouse/logos/main/logos-simplifiedcaravan-small.png"></a></h1>
