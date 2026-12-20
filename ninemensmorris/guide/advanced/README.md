@@ -1,5 +1,9 @@
 # Nine Men's Morris — Complete Game Guide
 
+Guide by [Warren Woodhouse](https://warrenwoodhouse.blogspot.com/).
+
+You can play my game at [https://warrenwoodhouse.github.io/games/ninemensmorris](https://warrenwoodhouse.github.io/games/ninemensmorris)
+
 *Easy and advanced teaching methods, full rules, strategy, drills and variants. This file is self-contained: everything you need is in here.*
 
 ## Contents
@@ -24,12 +28,12 @@
 | Players | 2 (Light and Dark) |
 | Pieces | 9 men each |
 | Board | 24 points on three nested squares joined by four spokes |
-| Aim | Reduce your opponent to two men, or leave them unable to move |
+| Aim | Reduce your opponent to two men or leave them unable to move |
 | Key idea | Three men in a row along a line is a **mill** — forming one lets you remove an enemy man |
 | Game length | About 10–20 minutes |
 | Character | With perfect play the game is a draw, so it rewards creating problems faster than your opponent can solve them |
 
-Nine Men's Morris is one of the oldest board games still played. Boards were scratched into stone in ancient Egypt and Roman Britain, and Shakespeare mentions the game in *A Midsummer Night's Dream*. It is sometimes called **Mill**, **Mills**, **Merels**, or **Cowboy Checkers**.
+Nine Men's Morris is one of the oldest board games still played. Boards were scratched into stone in ancient Egypt and Roman Britain and Shakespeare mentions the game in *A Midsummer Night's Dream*. It is sometimes called **Mill**, **Mills**, **Merels** or **Cowboy Checkers**.
 
 ---
 
@@ -87,8 +91,8 @@ When a player is reduced to exactly three men, those men may **fly**: move to an
 
 ### Winning and drawing
 
-- You win by reducing your opponent to **two men**, or by leaving them with **no legal move** on their turn.
-- A draw is commonly agreed when neither side can force progress. Tournament-style rules often declare a draw after a set number of moves without a capture, or when the same position occurs three times. Agree your house rule before starting.
+- You win by reducing your opponent to **two men** or by leaving them with **no legal move** on their turn.
+- A draw is commonly agreed when neither side can force progress. Tournament-style rules often declare a draw after a set number of moves without a capture or when the same position occurs three times. Agree your house rule before starting.
 
 ---
 
@@ -98,7 +102,7 @@ Nine Men's Morris looks complicated because it is really three games inside one 
 
 ### The five-minute script
 
-1. **Start with the aim (30 seconds).** “We each have nine men. Make a row of three — a mill — and you may take one of my men off the board. Reduce me to two men, or trap me so I cannot move, and you win.”
+1. **Start with the aim (30 seconds).** “We each have nine men. Make a row of three — a mill — and you may take one of my men off the board. Reduce me to two men or trap me so I cannot move and you win.”
 2. **Placing only (2 minutes).** Take turns putting one man on any empty point. Every time three of yours line up along a drawn line, remove one enemy man. Ignore the later phases completely for now.
 3. **Add sliding (1 minute).** “Once all eighteen men are down, a turn is sliding one man along a line to the next empty point. Mills still capture.”
 4. **Add flying last (30 seconds).** “When you are down to your final three men, they can fly to any empty point. It is a comeback rule — you are never quite dead at three.”
@@ -113,7 +117,7 @@ Use these, then remove one per game:
 - **Open hands:** both players say their plan before moving (“I'm blocking your mill”).
 - **Free take-backs:** any move can be undone until the next player has moved.
 - **Play to first blood:** game one ends at the first capture, game two at the end of placing, game three is a full game.
-- **Handicap:** the stronger player starts with eight men, or must announce every mill threat they create.
+- **Handicap:** the stronger player starts with eight men or must announce every mill threat they create.
 - **Explain the hint:** if you use a hint or suggest a move, make the learner explain *why* it works before playing it.
 
 ### Three questions that teach strategy
@@ -128,7 +132,7 @@ Ask these instead of giving answers:
 
 | Mistake | Why it hurts | Fix |
 |---|---|---|
-| Completing a mill immediately, every time | A closed mill that never opens again captures only once | Leave it one point short as a standing threat, or plan to open and re-close it |
+| Completing a mill immediately, every time | A closed mill that never opens again captures only once | Leave it one point short as a standing threat or plan to open and re-close it |
 | Capturing the nearest man | The dangerous man is the one in a pair or on a crossroads | Capture from pairs and crossroads first |
 | Ignoring a blocked corner | Immobile men lose the moving phase | Keep an empty point next to your group |
 | Chasing captures while being trapped | You can lose with more men if none can move | Check your mobility before every capture |
@@ -164,7 +168,7 @@ A useful first-placement idea: Light takes a crossroads such as d6. If Dark take
 
 ## Advanced play
 
-Computer analysis in the 1990s (Ralph Gasser's work) showed that Nine Men's Morris is a draw with perfect play from both sides. Advanced play is therefore about practical problems: double threats, the pound, immobilisation, and endgame timing.
+Computer analysis in the 1990s (Ralph Gasser's work) showed that Nine Men's Morris is a draw with perfect play from both sides. Advanced play is therefore about practical problems: double threats, the pound, immobilisation and endgame timing.
 
 ### The pound: a mill that captures every turn
 
@@ -175,7 +179,7 @@ The strongest structure in the game is two mills sharing one shuttle man. Exampl
 
 Repeat until the opponent is at three men or finds a capture of their own. Even a single mill with an empty point beside its middle man works as a slower shuttle: open it one turn, close it the next, capture every second turn.
 
-**Defending the pound:** you cannot block the shuttle's path, because it occupies both points in turn. Your only answers are to make your own mill and remove one of the four fixed men, or to build a counter-threat that captures at least as fast.
+**Defending the pound:** you cannot block the shuttle's path, because it occupies both points in turn. Your only answers are to make your own mill and remove one of the four fixed men or to build a counter-threat that captures at least as fast.
 
 **Building the pound:** aim for two parallel pairs with a shared shuttle point between them during placing. Opponents who only watch for single threats will let the four fixed men settle; once they are in place, the pound is very hard to stop.
 
@@ -234,7 +238,7 @@ Light: a7 g7 b6 f6. Dark: a1 g1. Light to place a fifth man.
 
 Dark: a7 g7, threatening d7. Light: b6 f6. Light to place.
 
-**Answer:** do not block on d7. Place on d6, completing your own mill b6-d6-f6, and remove a7 or g7. The threat disappears and you are a man up.
+**Answer:** do not block on d7. Place on d6, completing your own mill b6-d6-f6 and remove a7 or g7. The threat disappears and you are a man up.
 
 ### Drill 3 — Work the pound (moving)
 
@@ -246,11 +250,11 @@ Light: a7 g7 b6 f6 d6. Dark: a1 g1 b2 f2. All men placed; Light to move.
 
 Light has three men (a7 g7 b4) and flies. Dark has four (a1 g1 b2 f2). Light to move.
 
-**Answer:** fly b4-d7, completing a7-d7-g7 and capturing. Dark is now also at three and flies too — keep your mill intact and fly one man out only when you can re-close and capture again, or agree the draw if Dark mirrors you.
+**Answer:** fly b4-d7, completing a7-d7-g7 and capturing. Dark is now also at three and flies too — keep your mill intact and fly one man out only when you can re-close and capture again or agree the draw if Dark mirrors you.
 
 ### Drill 5 — The quiet block (moving)
 
-Dark men are pinned: a corner man on a7 with a4 and d7 occupied by Light, and Dark's other men similarly hemmed in with one empty point beside them. Light can capture by closing a mill elsewhere, but the capture would free a Dark man.
+Dark men are pinned: a corner man on a7 with a4 and d7 occupied by Light and Dark's other men similarly hemmed in with one empty point beside them. Light can capture by closing a mill elsewhere, but the capture would free a Dark man.
 
 **Answer:** check immobilisation first. If sliding a Light man into the last empty point beside Dark's group leaves Dark with no legal move, that wins immediately — even though it captures nothing. Always count the opponent's moves before taking a capture.
 
@@ -281,3 +285,8 @@ Dark men are pinned: a corner man on a7 with a4 and d7 occupied by Light, and Da
 ---
 
 *Good luck — and mind the pound.*
+
+---
+
+## Copyright
+Guide &copy;2026 [Warren Woodhouse](https://warrenwoodhouse.blogspot.com/).
