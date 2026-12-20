@@ -31,7 +31,8 @@ Welcome to GotGames Interactive!
 * > [Report a Bug](https://github.com/warrenwoodhouse/forums/issues/new?title=&body=&assignee=&labels=gotgames,support,help,bug)
 * > [Bug Reports](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Abug)
 * Studios
-* > GotGames Interactive
+* > [GotGames Interactive](https://warrenwoodhouse.blogspot.com/games)
+* > [Cirralis Games](https://warrenwoodhouse.blogspot.com/games/studios/cirrus)
 * [Soundtracks](https://warrenwoodhouse.github.io/games#soundtracks)
 * [Mods by GotGames Interactive](https://warrenwoodhouse.github.io/games#mods)
 
@@ -51,9 +52,13 @@ Check out the various categories below to find games that are available to play 
 ### Simplified Caravan
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-simplifiedcaravan-small.png)
 
-[Simplified Caravan](https://warrenwoodhouse.github.io/games/caravancardgame)
+[Play the Game](https://warrenwoodhouse.github.io/games/simplifiedcaravan)
 
-This free simplified version of the infamous fictional Caravan Card Game from Fallout: New Vegas. Available to play directly in your browser. Built using HTML, CSS and JavaScript.
+This free simplified version of the infamous fictional Caravan Card Game from Fallout: New Vegas. Available to play directly in your browser.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
 
 ## board games
 ### Advanced Draughts
@@ -63,13 +68,46 @@ This free simplified version of the infamous fictional Caravan Card Game from Fa
 
 This free advanced version of the classic Draughts game lets you play with an AI bot or with a local player. Available to play directly in your browser. Built using HTML, CSS and JavaScript.
 
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
+
+### Nine Men’s Morris
+![logo](https://warrenwoodhouse.github.io/games/ninemensmorris/logo.png)
+
+[Play the Game](https://warrenwoodhouse.github.io/games/ninemensmorris)
+
+This free beginner, easy, advanced and expert version of the infamous ancient board game of mills, traps and flying men known as Nine Men’s Morris. Playable here against the computer or a friend, with a teaching guide that takes you from your very first mill to advanced pound-and-block strategy. Available to play directly in your browser.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
+## adventure games
+### Sniff
+![logo](https://warrenwoodhouse.github.io/games/sniff/logo.png)
+
+[Play the Game](https://warrenwoodhouse.github.io/games/sniff)
+
+This free game lets you play as a dog named Biscuit, who goes on an adventure through the park and nearby places around his home. This adventure, filled with sniffing, is three levels of fun (so far) and more levels planned for the future! Explore the worlds only a dog will follow because that’s what the nose knows.
+
+This game will launch in VR for Quest and Google Cardboard on the 15th January 2027 and in VR for free in your browser and device. Will be launching on Xbox consoles and PC next year as well.
+
+Built Using: [Godot Engine](https://godotengine.org/download), HTML, CSS, JavaScript, MIDI, WebXR API, QuestVR API and Google Cardboard API
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
 ## clicking games
 ### Fart in a Jar
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-fiaj-small.png)
 
 [Play the Game](https://warrenwoodhouse.github.io/games/fartinajar)
 
-This free game lets you tap a smelly jar that releases toxic odours with smelly and loud noises! See how many taps you can get! Can you create the highest score? Available to play directly in your browser. Built using HTML, CSS, SVG, MIDI and JavaScript. | Tags: #FIAJ
+This free game lets you tap a smelly jar that releases toxic odours with smelly and loud noises! See how many taps you can get! Can you create the highest score? Available to play directly in your browser.
+
+Built Using: HTML, CSS, SVG, MIDI and JavaScript
+
+Tags: #FIAJ
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
 
 ## puzzle games
 ### Twisty Cube
@@ -77,7 +115,11 @@ This free game lets you tap a smelly jar that releases toxic odours with smelly 
 
 [Play the Game](https://warrenwoodhouse.github.io/games/twistycube)
 
-Free version of the Rubik Cube. Available to play directly in your browser. Built using HTML, CSS and JavaScript.
+Free version of the Rubik Cube. Available to play directly in your browser.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Google Gemini](https://gemini.google.com/)
 
 ## walking simulation games
 ### Meerkat in a Poncho
@@ -93,6 +135,12 @@ Free version of the Rubik Cube. Available to play directly in your browser. Buil
 ### Daft Freak & Friends
 Remade as “Smells Like Tuesday” by Charlie Birks of Daft Games
 
+[Play the Game](https://warrenwoodhouse.github.io/games/daftfreak)
+
+Built Using: Adobe Illustrator and Microsoft PowerPoint (prototype/beta)
+
+Built By: [Daft Creative Studio](https://old.daft.games) & [GotGames Interactive](https://warrenwoodhouse.github.io/games)
+
 ## sci-fi games
 ### Quantum Jumper
 [Play the Game](https://warrenwoodhouse.github.io/games/quantumjumper)
@@ -107,19 +155,31 @@ Remade as “Smells Like Tuesday” by Charlie Birks of Daft Games
 (TBA)
 
 ## arcade games
-### Pong
+### Advanced Pong
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-pong.png)
 
 [Play the Game](https://warrenwoodhouse.github.io/games/pong)
 
-A free and advanced version of the classic Pong game with some modern features for additional functionality. Available to play directly in your browser. Built using HTML, CSS and JavaScript.
+A free and advanced version of the classic Pong game with some modern features for additional functionality. Available to play directly in your browser.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
 
 # texture packs
 ## Newcastle upon Tyne UK’s Nexus Metro Reskin for the Liberty City Subway Texture Pack for Grand Theft Auto III
 [Download the Mod](https://github.com/warrenwoodhouse/gta3/releases/tag/newcastleupontyneuknexusmetrotexturepack)
 
+Graphics Made Using: Microsoft Paint, Adobe Express (updated graphics)
+
+Mod By: [GotGames Interactive](https://warrenwoodhouse.github.io/games)
+
 ## Daft Freak & Friends Texture Pack for Smells Like Tuesday
 [Download the Texture Pack](https://old.daft.games/tags/tag/Daft-Freak)
+
+Graphics Made Using: Adobe Illustrator
+
+Mod By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Daft Creative Studio](https://old.daft.games/)
 
 # engines
 These game engines were used in the development of my games. Some of these are Coding Languages.
