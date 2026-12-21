@@ -21,7 +21,7 @@ var PRECACHE_URLS = [
   self.registration.scope,
   new URL("index.html", self.registration.scope).href,
   "https://warrenwoodhouse.github.io/games/plugins/header/plugin.js",
-  "https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico"
+  "https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico"
 ];
 
 self.addEventListener("install", function (event) {
