@@ -5,17 +5,19 @@
 <link rel="shortcut icon" href="https://warrenwoodhouse.github.io/games/favicon.ico" type="image/ico"/>
 </head>
 </html>
-<a href="https://warrenwoodhouse.blogspot.com/games"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiXMVroIPc502khniPXkyRhAQNf29M3L2FPQQmLNyBWwpeAxRH3U4xYKBFfGzVyxAfMoI_76Va4T0rIulT_J7aPadvtyTTx3NMEBGn5eHRPDrhae8pS0eGT2lPp0TzljOlAHSsHADgTbrgufuKIodohBJPwXn6j0-1PinubtoPNl2QH0cpY96BTorr4utU/s1200/IMG_6013.png"></a>
+<a href="https://warrenwoodhouse.github.io/games"><img src="https://warrenwoodhouse.github.io/games/logo.png"></a>
 
 Welcome to GotGames Interactive!
+
+Recent Game Released: [Sniff (Beta)](https://warrenwoodhouse.github.io/games/sniff)
 
 # pages
 * [Homepage](https://warrenwoodhouse.github.io/games)
 * [About](https://warrenwoodhouse.github.io/games#about)
 * [Games](https://warrenwoodhouse.github.io/games#games)
-* [Blog](https://warrenwoodhouse.blogspot.com/search/label/gamesblog)
+* [Blog](https://warrenwoodhouse.github.io/games/blog)
 * [Videos](https://gaming.youtube.com/user/warrenwoodhouse)
-* [Press Release](https://warrenwoodhouse.blogspot.com/search/label/gamesblog)
+* [Press Release](https://warrenwoodhouse.github.io/games/blog)
 * [Wiki](https://github.com/warrenwoodhouse/games/wiki)
 * [Forums](https://github.com/warrenwoodhouse/forums/labels/gotgames)
 * [Community](https://github.com/warrenwoodhouse/forums/labels/gotgames)
@@ -31,8 +33,8 @@ Welcome to GotGames Interactive!
 * > [Report a Bug](https://github.com/warrenwoodhouse/forums/issues/new?title=&body=&assignee=&labels=gotgames,support,help,bug)
 * > [Bug Reports](https://github.com/warrenwoodhouse/forums/issues?q=label%3Agotgames+label%3Abug)
 * Studios
-* > [GotGames Interactive](https://warrenwoodhouse.blogspot.com/games)
-* > [Cirralis Games](https://warrenwoodhouse.blogspot.com/games/studios/cirrus)
+* > [GotGames Interactive](https://warrenwoodhouse.github.io/games)
+* > [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
 * [Soundtracks](https://warrenwoodhouse.github.io/games#soundtracks)
 * [Mods by GotGames Interactive](https://warrenwoodhouse.github.io/games#mods)
 
@@ -89,7 +91,7 @@ Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cir
 
 This free game lets you play as a dog named Biscuit, who goes on an adventure through the park and nearby places around his home. This adventure, filled with sniffing, is three levels of fun (so far) and more levels planned for the future! Explore the worlds only a dog will follow because that’s what the nose knows.
 
-This game will launch in VR for Quest and Google Cardboard on the 15th January 2027 and in VR for free in your browser and device. Will be launching on Xbox consoles and PC next year as well.
+This game will launch in VR for Quest and Google Cardboard on the 15th January 2027 and in VR for free in your browser and device. Will be launching on Xbox consoles and PC in 2027 as well. More levels are due for release in 2027 as well.
 
 Built Using: [Godot Engine](https://godotengine.org/download), HTML, CSS, JavaScript, MIDI, WebXR API, QuestVR API and Google Cardboard API
 
