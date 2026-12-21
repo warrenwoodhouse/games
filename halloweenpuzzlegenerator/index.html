@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="dark" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+<!-- ICONS META DATA -->
+<link rel="icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico"/>
+<link rel="shortcut icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico"/>
+
+<!-- OPENGRAPH META DATA -->
+<meta name="og:title" content="Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse">
+<meta name="og:type" content="application">
+<meta name="og:url" content="https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator">
+<meta name="og:image" content="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico">
+<meta name="og:site_name" content="Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse">
+<meta name="og:description" content="Generator by Warren Woodhouse. Expert Mode Guide for the Halloween Puzzle game by Erik Games, along with the Game Board which has millions of possible solutions for you and the ability to solve them with ease.">
+<script type="application/ld+json">{"@context":"https://schema.org/","@type":"Video Game","name":"Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse","url":"https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator"}</script>
+
+<!-- APPLE META DATA -->
+<meta name="apple-mobile-web-app-title" content="Halloween Puzzle Generator">
+<!-- New in iOS6 -->
+<link rel="apple-mobile-web-app" href="https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="mask-icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" color="#1c2420">
+<meta name="theme-color" content="#e8ebe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="https://raw.githubusercontent.com/warrenwoodhouse/warrenwoodhouse/master/site/site.webmanifest" crossorigin="use-credentials" id="manifest-link" />
+<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" sizes="96x96" />
+<meta name="apple-mobile-web-app-status-bar-style" content="#0e6e5c">
+<meta name="apple-touch-fullscreen" content="yes">
+<link href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" rel="apple-touch-icon" type="image/ico">
+<link href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" rel="apple-ipad-icon" type="image/ico" sizes="72x72">
+<link href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" rel="apple-touch-startup-image" type="image/ico" sizes="152x152">
+<link rel="mask-icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico"/>
+
+<!-- MICROSOFT META DATA -->
+<meta name="mssmarttagspreventparsing" content="true">
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+<meta name="msapplication-starturl" content="https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator">
+<meta name="msapplication-window" content="width=800;height=600">
+<meta name="msapplication-navbutton-color" content="#0e6e5c">
+<meta name="application-name" content="Halloween Puzzle Generator">
+<meta name="msapplication-tooltip" content="Generator by Warren Woodhouse. Expert Mode Guide for the Halloween Puzzle game by Erik Games, along with the Game Board which has millions of possible solutions for you and the ability to solve them with ease.">
+<meta name="msapplication-task" content="name=About;action-uri=https://warrenwoodhouse.blogspot.com/p/about.html;icon-uri=https://warrenwoodhouse.blogspot.com/favicon.ico">
+<meta name="news_keywords" content="Erik Games Halloween Puzzle Expert Mode Guide, Halloween Puzzle PS4 Expert Mode, puzzle games, generators, #warrenwoodhouse, warrenwoodhouse, Warren Woodhouse, gaming, games, free, free to play, browser games">
+  
+  <title>Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse </title>
+  <meta name="description" content="Generator by Warren Woodhouse. Expert Mode Guide for the Halloween Puzzle game by Erik Games, along with the Game Board which has millions of possible solutions for you and the ability to solve them with ease.">
+  <meta name="keywords" content="Erik Games Halloween Puzzle Expert Mode Guide, Halloween Puzzle PS4 Expert Mode, puzzle games, generators, #warrenwoodhouse, warrenwoodhouse, Warren Woodhouse, gaming, games, free, free to play, browser games">
+<!--
+  Halloween Puzzle Expert Generator
+  A single self-contained index.html: no server. The one intentional
+  external script is Warren's sticky header plugin, just below <body>.
+  Offline: following Warren's maps, this page registers serviceworker.js
+  from its own folder. Upload serviceworker.js in the SAME folder as
+  this index.html on GitHub Pages; a first visit online installs the
+  offline copy, then the generator works without a connection.
+  Rename the unconfirmed pieces P11-P32 in the PIECES list in the script
+  below once their real faces are known in-game; every board, the legend
+  and the icon palette will follow.
+-->
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --night:#1d0f38; --night-2:#2a1550; --panel:#2e1a57; --panel-2:#3a2170;
+    --ink:#f7ecd2; --muted:#cdbce8; --faint:#a78fd0;
+    --orange:#f5821f; --orange-2:#ffb347; --gold:#ffd94d;
+    --card:#fff6e3; --card-ink:#2a1545; --line:#5a3d99;
+    --green:#57cc5e; --red:#ff6b6b;
+    --radius:16px;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1100px 520px at 85% -120px, #4b237a 0%, transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, #3a1c6e 0%, transparent 55%),
+      linear-gradient(180deg,#241145 0%, var(--night) 340px, #170b2e 100%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  site-header{ display:block; }
+  button,input,select{ font:inherit; }
+  button{ cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 16px 56px; }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative; overflow:hidden; text-align:center;
+    padding:30px 16px 118px; margin:0 -16px 8px;
+  }
+  .hero-scene{ position:absolute; inset:auto 0 0 0; width:100%; height:190px; display:block; pointer-events:none; }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero .logo{
+    display:block; width:min(620px,94vw); height:auto; margin:0 auto;
+    filter:drop-shadow(0 8px 26px rgba(245,130,31,.28));
+  }
+  h1{
+    margin:0; font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;
+    font-size:clamp(2rem,6.5vw,3.6rem); line-height:1.05; letter-spacing:.01em;
+    color:var(--orange-2); text-shadow:0 2px 0 #7a3a06, 0 6px 26px rgba(245,130,31,.45);
+  }
+  h1 .expert{ display:block; color:var(--ink); font-size:.52em; letter-spacing:.34em; text-transform:uppercase; margin-top:8px; text-shadow:0 2px 14px rgba(0,0,0,.6); }
+  .tagline{ margin:14px auto 0; max-width:620px; color:var(--muted); font-size:1.02rem; line-height:1.55; }
+  .tagline strong{ color:var(--ink); }
+  .top-credit{ margin:16px auto 0; color:var(--muted); font-size:.98rem; line-height:1.5; }
+  .top-credit p{ margin:2px 0; }
+  .top-credit a{ color:var(--orange-2); text-underline-offset:3px; padding:4px 2px; }
+  body.print-view .top-credit{ color:#444; }
+  body.print-view .top-credit a{ color:#7a3a06; }
+  .jump-link{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; margin-top:20px; padding:12px 24px; border-radius:999px;
+    background:var(--orange); border:2px solid var(--orange-2); color:#2a1400;
+    font-weight:800; font-size:1.02rem; text-decoration:none;
+    box-shadow:0 6px 22px rgba(245,130,31,.45);
+  }
+  .jump-link:hover{ background:var(--orange-2); }
+  .jump-link:active{ transform:translateY(1px); }
+  .offline-status{
+    display:inline-flex; align-items:center; gap:8px;
+    margin:14px auto 0; padding:7px 16px; border-radius:999px;
+    background:rgba(23,11,46,.65); border:1px solid var(--line);
+    color:var(--muted); font-size:.88rem; line-height:1.4;
+  }
+  .offline-status .dot{
+    flex:0 0 auto; width:9px; height:9px; border-radius:50%;
+    background:var(--green); box-shadow:0 0 8px rgba(87,204,94,.8);
+  }
+  .offline-status.is-offline .dot{ background:var(--orange); box-shadow:0 0 8px rgba(245,130,31,.8); }
+  #game-board{ scroll-margin-top:96px; }
+
+  /* ---------- panels ---------- */
+  section.panel{
+    background:linear-gradient(180deg, rgba(58,33,112,.92), rgba(42,21,80,.94));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; margin:18px 0;
+    box-shadow:0 14px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  h2{
+    margin:0 0 10px; font-family:Georgia,"Palatino Linotype",serif;
+    font-size:1.45rem; color:var(--orange-2); letter-spacing:.01em;
+  }
+  h3{ margin:18px 0 8px; font-size:1.02rem; color:var(--ink); }
+  p{ line-height:1.6; }
+  .muted{ color:var(--muted); }
+  .small{ font-size:.88rem; }
+  code, .mono{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+
+  .count-number{
+    display:block; margin:12px 0 6px; padding:14px 16px;
+    background:#170b2e; border:1px solid var(--line); border-radius:12px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:clamp(.82rem,2.6vw,1.12rem); line-height:1.5; color:var(--gold);
+    overflow-wrap:anywhere; word-break:break-all;
+  }
+  .formula{ font-size:1.06rem; }
+  .formula b{ color:var(--orange-2); }
+  .facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0 4px; }
+  .fact{ background:rgba(23,11,46,.65); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .fact .n{ display:block; font-size:1.3rem; font-weight:700; color:var(--ink); }
+  .fact .l{ color:var(--muted); font-size:.85rem; line-height:1.4; display:block; margin-top:2px; }
+
+  /* ---------- controls ---------- */
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .tab{
+    min-height:44px; padding:10px 18px; border-radius:999px;
+    border:1px solid var(--line); background:#241145; color:var(--muted); font-weight:600;
+  }
+  .tab[aria-selected="true"]{ background:var(--orange); border-color:var(--orange); color:#2a1400; box-shadow:0 4px 18px rgba(245,130,31,.4); }
+  .controls{ display:flex; flex-wrap:wrap; gap:14px; align-items:end; }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field label{ font-size:.85rem; font-weight:600; color:var(--muted); }
+  .field input{
+    min-height:44px; padding:9px 12px; border-radius:10px;
+    border:1px solid var(--line); background:#170b2e; color:var(--ink);
+  }
+  .field input[type="number"]{ width:110px; }
+  .field input[type="text"]{ width:min(260px,72vw); }
+  .btn{
+    min-height:44px; padding:10px 20px; border-radius:12px; font-weight:700;
+    border:1px solid var(--orange); background:var(--orange); color:#2a1400;
+    box-shadow:0 4px 18px rgba(245,130,31,.35);
+  }
+  .btn:hover{ background:var(--orange-2); }
+  .btn.secondary{ background:#241145; color:var(--ink); border-color:var(--line); box-shadow:none; }
+  .btn.secondary:hover{ background:var(--panel-2); }
+  .btn.small-btn{ min-height:38px; padding:7px 14px; font-size:.9rem; }
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .status{
+    margin-top:14px; padding:11px 14px; border-radius:10px; min-height:44px;
+    background:rgba(23,11,46,.65); border:1px dashed var(--line); color:var(--muted); line-height:1.5;
+  }
+  .status strong{ color:var(--ink); }
+  .mode-note{ margin:12px 0 0; color:var(--muted); line-height:1.6; }
+
+  /* ---------- boards ---------- */
+  #boards{ display:grid; grid-template-columns:1fr; gap:22px; margin:22px 0 6px; }
+  @media (min-width:1120px){ #boards.multi{ grid-template-columns:1fr 1fr; } }
+  .board{
+    background:linear-gradient(180deg,#341c66,#28134e);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; box-shadow:0 14px 36px rgba(0,0,0,.4);
+  }
+  .board-head{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .board-title{ font-family:Georgia,serif; font-size:1.18rem; color:var(--ink); margin:0; }
+  .board-meta{ color:var(--faint); font-size:.85rem; }
+  .valid-badge{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+    background:rgba(87,204,94,.16); border:1px solid rgba(87,204,94,.55); color:#b9f2bc; font-size:.82rem; font-weight:600;
+  }
+  .board-grid{
+    display:grid; gap:5px;
+    grid-template-columns:1.35rem repeat(8,minmax(0,1fr));
+    max-width:660px; margin:0 auto;
+  }
+  .coord{
+    display:flex; align-items:center; justify-content:center;
+    color:var(--faint); font-weight:700; font-size:.85rem; min-height:1.35rem;
+  }
+  .cell{
+    appearance:none; border:2px solid #4b237a; border-radius:10px;
+    background:linear-gradient(180deg,#fffaf0,var(--card) 55%,#f3e3c2);
+    color:var(--card-ink); padding:4px 1px 3px; min-height:52px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    box-shadow:inset 0 1px 0 #fff, 0 3px 8px rgba(0,0,0,.35);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .cell:hover{ transform:translateY(-1px); border-color:var(--orange); }
+  .cell .icon{ width:clamp(22px,5.4vw,34px); height:clamp(22px,5.4vw,34px); display:block; }
+  .cell .code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:clamp(.58rem,1.9vw,.74rem); font-weight:700; letter-spacing:.04em; line-height:1; }
+  .cell.highlight{
+    border-color:var(--orange); background:linear-gradient(180deg,#ffe9c4,#ffd9a0);
+    box-shadow:0 0 0 3px rgba(245,130,31,.55), 0 0 22px rgba(245,130,31,.65);
+    transform:translateY(-2px) scale(1.04);
+  }
+  .cell.selected{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,217,77,.6), 0 3px 8px rgba(0,0,0,.35); }
+  .cell.paired{ border-color:var(--green); }
+  .cell.empty{ background:linear-gradient(180deg,#3a2170,#2e1a57); border-style:dashed; border-color:var(--line); color:var(--faint); box-shadow:none; }
+  .cell.empty .code{ font-size:.8rem; }
+  .pair-info{ text-align:center; color:var(--muted); margin:12px auto 0; max-width:660px; min-height:1.5em; line-height:1.5; }
+  .pair-info strong{ color:var(--orange-2); }
+
+  /* ---------- blank chart palette ---------- */
+  .palette{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:8px; margin:14px 0;
+  }
+  .palette-btn{
+    min-height:64px; padding:7px 2px 5px; border-radius:12px;
+    border:2px solid #4b237a; background:linear-gradient(180deg,#fffaf0,var(--card) 60%,#f3e3c2);
+    color:var(--card-ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    position:relative;
+  }
+  .palette-btn .icon{ width:30px; height:30px; display:block; }
+  .palette-btn .code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.7rem; font-weight:700; }
+  .palette-btn .placed{
+    position:absolute; top:4px; right:6px; font-size:.68rem; font-weight:700;
+    color:#6b4fa1;
+  }
+  .palette-btn[aria-pressed="true"]{ border-color:var(--orange); box-shadow:0 0 0 3px rgba(245,130,31,.55), 0 0 18px rgba(245,130,31,.5); }
+  .palette-btn.complete{ border-color:var(--green); }
+  .palette-btn.over{ border-color:var(--red); }
+  .palette-btn.over .placed{ color:#c0392b; }
+  .palette-btn.tool-clear{ background:#241145; color:var(--ink); border-color:var(--line); font-weight:700; }
+  .palette-btn.tool-clear[aria-pressed="true"]{ border-color:var(--red); box-shadow:0 0 0 3px rgba(255,107,107,.45); }
+  .type-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-top:6px; }
+
+  /* ---------- legend ---------- */
+  .legend-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px; margin-top:14px; }
+  .legend-item{
+    display:flex; gap:11px; align-items:center; padding:10px 12px; border-radius:12px;
+    background:rgba(23,11,46,.6); border:1px solid var(--line);
+  }
+  .legend-item .swatch{
+    flex:0 0 auto; width:48px; height:48px; border-radius:10px;
+    background:linear-gradient(180deg,#fffaf0,var(--card)); border:2px solid #4b237a;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .legend-item .swatch .icon{ width:36px; height:36px; display:block; }
+  .legend-item .code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; color:var(--orange-2); font-size:.85rem; }
+  .legend-item .name{ font-weight:600; line-height:1.3; }
+  .legend-item .note{ color:var(--faint); font-size:.78rem; line-height:1.35; }
+
+  ol.steps{ line-height:1.75; padding-left:1.4em; }
+  ol.steps li{ margin:4px 0; }
+  .credits p{ margin:8px 0; }
+  footer{ text-align:center; color:var(--faint); margin-top:34px; line-height:1.7; }
+  footer .quote{ font-family:Georgia,serif; font-style:italic; color:var(--muted); font-size:1.02rem; }
+  footer .fineprint{ max-width:720px; margin:14px auto 0; font-size:.88rem; }
+  footer a{ color:var(--orange-2); text-underline-offset:3px; padding:6px 2px; }
+  body.print-view footer a{ color:#7a3a06; }
+  [hidden]{ display:none !important; }
+  @media (max-width:560px){
+    section.panel{ padding:16px 13px; }
+    .board{ padding:12px 9px; }
+    .board-grid{ gap:3px; grid-template-columns:1.05rem repeat(8,minmax(0,1fr)); }
+    .cell{ min-height:46px; border-radius:8px; border-width:1.5px; }
+    .coord{ font-size:.72rem; }
+    header.hero{ padding-top:20px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+  /* ---------- print view (in-page, works in previews too) ---------- */
+  body.print-view{ background:#fff; color:#1c1030; }
+  body.print-view header.hero{ padding:18px 0 8px; margin:0; }
+  body.print-view site-header, body.print-view .hero-scene,
+  body.print-view .tabs, body.print-view .controls, body.print-view .palette,
+  body.print-view .type-row, body.print-view .no-print{ display:none !important; }
+  body.print-view h1{ color:#7a3a06; text-shadow:none; }
+  body.print-view .hero .logo{ filter:none; width:min(460px,94vw); }
+  body.print-view .logo-subtitle{ fill:#1c1030; }
+  body.print-view .logo-dots{ opacity:.14; }
+  body.print-view .tagline, body.print-view .muted, body.print-view .mode-note,
+  body.print-view .pair-info, body.print-view .board-meta{ color:#444; }
+  body.print-view section.panel, body.print-view .board{ background:#fff; border-color:#bbb; box-shadow:none; }
+  body.print-view h2, body.print-view .board-title{ color:#7a3a06; }
+  body.print-view .coord{ color:#555; }
+  body.print-view .cell{ box-shadow:none; }
+  body.print-view .count-number{ background:#fff; color:#1c1030; border-color:#bbb; }
+  body.print-view .fact, body.print-view .legend-item{ background:#fff; border-color:#ccc; }
+  body.print-view .fact .n, body.print-view .legend-item .name{ color:#1c1030; }
+  body.print-view .fact .l, body.print-view .legend-item .note{ color:#555; }
+  body.print-view .status{ background:#fff7e8; border-color:#d9b26a; color:#444; }
+  body.print-view footer{ color:#555; }
+  body.print-view footer .quote{ color:#444; }
+  /* ---------- print ---------- */
+  @media print{
+    body{ background:#fff; color:#1c1030; padding-bottom:0; }
+    header.hero{ padding:10px 0 6px; margin:0; }
+    site-header,.hero-scene,.tabs,.controls,.actions,.palette,.type-row,.status,.no-print{ display:none !important; }
+    h1{ color:#7a3a06; text-shadow:none; font-size:1.7rem; }
+    .hero .logo{ filter:none; width:min(440px,94vw); }
+    .logo-subtitle{ fill:#1c1030; }
+    .logo-dots{ opacity:.14; }
+    .tagline{ color:#333; }
+    section.panel,.board{ background:#fff; border-color:#bbb; box-shadow:none; break-inside:avoid; }
+    h2{ color:#7a3a06; }
+    .muted,.mode-note,.pair-info,.board-meta{ color:#444; }
+    .coord{ color:#555; }
+    .cell{ box-shadow:none; }
+    .count-number{ background:#fff; color:#1c1030; border-color:#bbb; }
+    .fact,.legend-item{ background:#fff; border-color:#ccc; }
+    .fact .n,.legend-item .name{ color:#1c1030; }
+    .fact .l,.legend-item .note{ color:#555; }
+    #boards{ gap:14px; }
+    footer{ color:#555; }
+  }
+</style>
+</head>
+<body>
+<script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js"></script>
+<site-header></site-header>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>
+        <!-- Original logo drawn in inline SVG for this generator: no external
+             image, no copied game logo or artwork. -->
+        <svg class="logo" viewBox="0 0 640 248" role="img" aria-labelledby="logo-title logo-desc" focusable="false">
+          <title id="logo-title">Halloween Puzzle — Expert Generator</title>
+          <desc id="logo-desc">Orange spooky lettering with a jack-o&rsquo;-lantern, a ghost, a witch hat, a full moon and an 8 by 8 grid of dots.</desc>
+          <defs>
+            <linearGradient id="logo-orange" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffb347"/>
+              <stop offset=".55" stop-color="#f5821f"/>
+              <stop offset="1" stop-color="#e05e00"/>
+            </linearGradient>
+            <radialGradient id="logo-moon" cx=".38" cy=".36" r=".85">
+              <stop offset="0" stop-color="#fff8dc"/>
+              <stop offset=".62" stop-color="#ffd94d"/>
+              <stop offset="1" stop-color="#e8b93b"/>
+            </radialGradient>
+            <pattern id="logo-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="2.4" fill="#8f7bb5"/>
+            </pattern>
+          </defs>
+
+          <!-- 8x8 board grid dots, fading behind the lettering -->
+          <rect class="logo-dots" x="232" y="34" width="176" height="176" fill="url(#logo-grid)" opacity=".34"/>
+          <rect class="logo-dots" x="24" y="118" width="176" height="110" fill="url(#logo-grid)" opacity=".18"/>
+          <rect class="logo-dots" x="448" y="118" width="176" height="110" fill="url(#logo-grid)" opacity=".18"/>
+
+          <!-- full moon -->
+          <circle cx="566" cy="52" r="40" fill="#ffd94d" opacity=".18"/>
+          <circle cx="566" cy="52" r="29" fill="url(#logo-moon)"/>
+          <circle cx="556" cy="44" r="5" fill="#e8b93b" opacity=".65"/>
+          <circle cx="576" cy="60" r="3.6" fill="#e8b93b" opacity=".65"/>
+          <circle cx="564" cy="66" r="2.6" fill="#e8b93b" opacity=".55"/>
+
+          <!-- bats -->
+          <g fill="#120826">
+            <path d="M96 44 q9-9 19-3 q3-5 7 0 q10-6 19 3 q-10 0-14 7 q-5-4-9-4 q-4 0-8 4 q-4-7-14-7 Z"/>
+            <path d="M452 30 q7-7 15-3 q3-4 6 0 q8-4 15 3 q-8 0-11 6 q-4-3-7-3 q-3 0-7 3 q-3-6-11-6 Z"/>
+          </g>
+
+          <!-- witch hat, tilted over the first letter -->
+          <g transform="rotate(-16 118 78)">
+            <path d="M96 84 Q104 48 132 30 q-3 26 6 54 Z" fill="#5e2f96" stroke="#2a1545" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M99 72 q17-6 34 0 l2 10 q-19-6-38 0 Z" fill="#f5821f"/>
+            <rect x="110" y="70" width="13" height="10" rx="2" fill="none" stroke="#ffd94d" stroke-width="3"/>
+            <ellipse cx="118" cy="88" rx="38" ry="9" fill="#4b237a" stroke="#2a1545" stroke-width="3"/>
+          </g>
+
+          <!-- lettering -->
+          <!-- Lettering as fixed outline paths (not <text>): the logo renders
+               identically in the artifact preview, the exported index.html and
+               on GitHub Pages, whatever fonts the viewing device has. Outlines
+               traced from Noto Serif Bold, the serif the preview renders. -->
+          <path class="logo-main" d="M32.47 118V114.66H35.11Q36.43 114.66 37.38 113.97Q38.32 113.28 38.32 110.57V80.2Q38.32 77.68 37.35 77.02Q36.37 76.36 35.11 76.36H32.47V73.02H54.2V76.36H51.49Q50.17 76.36 49.22 77.05Q48.28 77.74 48.28 80.45V92.61H64.72V80.45Q64.72 77.74 63.78 77.05Q62.83 76.36 61.51 76.36H58.8V73.02H80.53V76.36H77.89Q76.57 76.36 75.62 77.05Q74.68 77.74 74.68 80.45V110.88Q74.68 113.4 75.65 114.03Q76.63 114.66 77.89 114.66H80.53V118H58.8V114.66H61.51Q62.83 114.66 63.78 113.97Q64.72 113.28 64.72 110.57V96.45H48.28V110.57Q48.28 113.28 49.22 113.97Q50.17 114.66 51.49 114.66H54.2V118Z M96.02 118.63Q91.87 118.63 89 116.11Q86.13 113.59 86.13 108.36Q86.13 103.26 89.66 100.8Q93.19 98.34 100.25 98.09L105.41 97.9V94.44Q105.41 91.29 104.75 89.27Q104.09 87.26 101.51 87.26Q99.11 87.26 98.2 89.18Q97.28 91.1 97.28 94.06Q93.06 94.06 90.92 93.12Q88.78 92.17 88.78 89.84Q88.78 87.51 90.54 86.12Q92.31 84.74 95.27 84.07Q98.23 83.41 101.76 83.41Q108.37 83.41 111.68 85.81Q114.99 88.2 114.99 94.12V110.19Q114.99 112.77 115.81 113.72Q116.63 114.66 118.77 114.66H119.02V118H107.3L105.98 113.65H105.41Q104.03 115.35 102.8 116.46Q101.57 117.56 99.99 118.09Q98.42 118.63 96.02 118.63ZM99.49 114.03Q102.2 114.03 103.8 111.83Q105.41 109.62 105.41 105.97V101.24L102.58 101.43Q98.8 101.62 97.35 103.42Q95.9 105.21 95.9 108.61Q95.9 114.03 99.49 114.03Z M123.11 118V114.66H123.86Q124.81 114.66 125.85 114.38Q126.89 114.09 127.61 113.21Q128.34 112.33 128.34 110.57V77.3Q128.34 75.6 127.58 74.78Q126.82 73.96 125.78 73.71Q124.74 73.46 123.86 73.46H123.11V70.12H137.91V110.57Q137.91 112.33 138.64 113.21Q139.36 114.09 140.43 114.38Q141.5 114.66 142.38 114.66H143.14V118Z M146.28 118V114.66H147.04Q147.98 114.66 149.02 114.38Q150.06 114.09 150.79 113.21Q151.51 112.33 151.51 110.57V77.3Q151.51 75.6 150.76 74.78Q150 73.96 148.96 73.71Q147.92 73.46 147.04 73.46H146.28V70.12H161.09V110.57Q161.09 112.33 161.81 113.21Q162.54 114.09 163.61 114.38Q164.68 114.66 165.56 114.66H166.32V118Z M187.6 118.63Q180.04 118.63 175.69 114.25Q171.35 109.87 171.35 100.99Q171.35 92.11 175.51 87.76Q179.66 83.41 187.79 83.41Q195.35 83.41 199.7 87.76Q204.05 92.11 204.05 100.99Q204.05 109.87 199.86 114.25Q195.67 118.63 187.6 118.63ZM187.73 114.66Q191.38 114.66 192.83 111.16Q194.28 107.67 194.28 100.99Q194.28 94.25 192.8 90.85Q191.32 87.44 187.66 87.44Q184.01 87.44 182.56 90.85Q181.11 94.25 181.11 100.99Q181.11 107.67 182.59 111.16Q184.07 114.66 187.73 114.66Z M212.48 90.91Q211.79 88.89 210.81 88.23Q209.83 87.57 208.01 87.57H207.82V84.23H226.28V87.57H225.46Q223.57 87.57 222.62 88.11Q221.68 88.64 221.68 90.22Q221.68 90.72 221.83 91.48Q221.99 92.23 222.18 92.93L224.51 101.12Q225.14 103.38 225.65 105.78Q226.15 108.17 226.4 109.75H226.59Q226.91 108.17 227.35 106.5Q227.79 104.83 228.61 102.5L235.03 84.55H239.13L245.3 103.13Q246.06 105.4 246.4 106.97Q246.75 108.55 246.94 109.75H247.13Q247.44 108.17 247.79 106.75Q248.14 105.34 248.83 103.01L251.6 93.81Q251.85 92.99 252.01 92.08Q252.17 91.16 252.17 90.66Q252.17 87.57 248.01 87.57H247.57V84.23H262V87.57H261.18Q259.35 87.57 258.41 88.48Q257.46 89.4 256.45 92.48L248.33 118H241.52L234.66 97.08L227.41 118H220.54Z M282.21 118.63Q274.21 118.63 270.05 114.06Q265.89 109.5 265.89 101.31Q265.89 92.42 269.99 87.92Q274.08 83.41 281.52 83.41Q288.39 83.41 292.32 87.26Q296.26 91.1 296.26 98.6V101.81H275.6Q275.79 108.11 277.96 111.01Q280.13 113.91 284.04 113.91Q287.31 113.91 289.58 112.42Q291.85 110.94 292.92 108.8Q294.62 109.75 294.62 111.89Q294.62 114.6 291.6 116.61Q288.57 118.63 282.21 118.63ZM286.62 97.78Q286.62 92.93 285.49 90.22Q284.35 87.51 281.64 87.51Q279 87.51 277.42 90.12Q275.85 92.74 275.72 97.78Z M319.19 118.63Q311.18 118.63 307.03 114.06Q302.87 109.5 302.87 101.31Q302.87 92.42 306.96 87.92Q311.06 83.41 318.49 83.41Q325.36 83.41 329.3 87.26Q333.23 91.1 333.23 98.6V101.81H312.57Q312.76 108.11 314.93 111.01Q317.11 113.91 321.01 113.91Q324.29 113.91 326.56 112.42Q328.82 110.94 329.89 108.8Q331.6 109.75 331.6 111.89Q331.6 114.6 328.57 116.61Q325.55 118.63 319.19 118.63ZM323.59 97.78Q323.59 92.93 322.46 90.22Q321.33 87.51 318.62 87.51Q315.97 87.51 314.4 90.12Q312.82 92.74 312.7 97.78Z M338.14 118V114.66H338.27Q340.41 114.66 341.79 113.91Q343.18 113.15 343.18 110.31V91.67Q343.18 89.02 341.95 88.3Q340.72 87.57 338.64 87.57H338.45V84.23H351.69L352.5 88.7H352.82Q354.08 86.31 355.56 85.21Q357.04 84.11 358.77 83.76Q360.5 83.41 362.46 83.41Q367.31 83.41 370.08 86.31Q372.85 89.21 372.85 95.57V110.19Q372.85 113.09 373.89 113.87Q374.93 114.66 377.07 114.66H377.26V118H363.28V97.27Q363.28 93.18 362.14 90.97Q361.01 88.77 358.24 88.77Q356.16 88.77 354.96 90.12Q353.76 91.48 353.26 93.71Q352.76 95.95 352.76 98.53V110.57Q352.76 113.21 353.98 113.94Q355.21 114.66 357.29 114.66H357.48V118Z M399.05 118V114.66H401.69Q403.08 114.66 403.99 113.97Q404.9 113.28 404.9 110.57V80.2Q404.9 77.68 403.96 77.02Q403.01 76.36 401.69 76.36H399.05V73.02H418.39Q427.14 73.02 431.36 76.61Q435.59 80.2 435.59 86.37Q435.59 90.15 433.79 93.43Q431.99 96.71 427.9 98.75Q423.8 100.8 417 100.8H414.86V110.88Q414.86 113.4 415.87 114.03Q416.87 114.66 418.2 114.66H422.04V118ZM416.37 97.15Q421.03 97.15 423.02 94.72Q425 92.3 425 86.63Q425 81.59 423.27 79.16Q421.54 76.73 417.31 76.73H414.86V97.15Z M454.73 118.63Q449.81 118.63 447.17 115.57Q444.52 112.52 444.52 106.16V92.04Q444.52 89.27 443.51 88.42Q442.51 87.57 440.24 87.57H440.11V84.23H454.1V104.39Q454.1 108.42 455.11 110.85Q456.12 113.28 458.89 113.28Q461.91 113.28 463.27 110.69Q464.62 108.11 464.62 103.7V91.6Q464.62 88.83 463.27 88.2Q461.91 87.57 460.08 87.57H459.9V84.23H474.2V110.69Q474.2 113.4 475.39 114.03Q476.59 114.66 478.42 114.66H478.92V118H466.38L465 113.53H464.68Q462.79 116.8 460.24 117.72Q457.69 118.63 454.73 118.63Z M482.63 118V115.42L501.22 88.52H492.02Q490.63 88.52 489.88 89.43Q489.12 90.34 488.43 92.93L488.05 94.44H484.27L485.02 84.23H512.24V86.94L493.59 113.72H504.68Q506.57 113.72 507.45 112.52Q508.33 111.32 508.84 108.61L509.22 106.6H512.93L512.62 118Z M516.96 118V115.42L535.54 88.52H526.34Q524.96 88.52 524.2 89.43Q523.45 90.34 522.75 92.93L522.38 94.44H518.6L519.35 84.23H546.57V86.94L527.92 113.72H539.01Q540.9 113.72 541.78 112.52Q542.66 111.32 543.17 108.61L543.54 106.6H547.26L546.95 118Z M551.22 118V114.66H551.98Q552.92 114.66 553.96 114.38Q555 114.09 555.73 113.21Q556.45 112.33 556.45 110.57V77.3Q556.45 75.6 555.69 74.78Q554.94 73.96 553.9 73.71Q552.86 73.46 551.98 73.46H551.22V70.12H566.03V110.57Q566.03 112.33 566.75 113.21Q567.48 114.09 568.55 114.38Q569.62 114.66 570.5 114.66H571.26V118Z M592.6 118.63Q584.6 118.63 580.45 114.06Q576.29 109.5 576.29 101.31Q576.29 92.42 580.38 87.92Q584.48 83.41 591.91 83.41Q598.78 83.41 602.72 87.26Q606.65 91.1 606.65 98.6V101.81H585.99Q586.18 108.11 588.35 111.01Q590.53 113.91 594.43 113.91Q597.71 113.91 599.98 112.42Q602.24 110.94 603.31 108.8Q605.02 109.75 605.02 111.89Q605.02 114.6 601.99 116.61Q598.97 118.63 592.6 118.63ZM597.01 97.78Q597.01 92.93 595.88 90.22Q594.75 87.51 592.04 87.51Q589.39 87.51 587.82 90.12Q586.24 92.74 586.12 97.78Z" fill="url(#logo-orange)" stroke="#2a1545" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round"/>
+          <line x1="42" y1="146" x2="104" y2="146" stroke="#f5821f" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="536" y1="146" x2="598" y2="146" stroke="#f5821f" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="32" cy="146" r="3.4" fill="#ffb347"/>
+          <circle cx="608" cy="146" r="3.4" fill="#ffb347"/>
+          <path class="logo-subtitle" d="M118.63 156V154.68H119.68Q120.2 154.68 120.58 154.43Q120.95 154.18 120.95 153.18V141.1Q120.95 140.03 120.59 139.75Q120.23 139.47 119.68 139.47H118.63V138.15H132.5L132.6 142.75H130.85L130.73 141.57Q130.62 140.65 130.26 140.16Q129.9 139.68 129.12 139.68H124.93V145.93H130.85V147.43H124.93V154.47H129.93Q130.68 154.47 131.04 153.94Q131.4 153.4 131.53 152.57L131.73 151.4H133.45L133.28 156Z M143.5 156V154.68H143.65Q144.55 154.68 145.09 154.2Q145.62 153.72 146.25 152.93L150.62 147.22L146.5 140.8Q146.1 140.15 145.65 139.81Q145.2 139.47 144.35 139.47H144.03V138.15H152.3V139.47H152.22Q151.38 139.47 151.06 139.69Q150.75 139.9 150.75 140.2Q150.75 140.45 150.94 140.85Q151.12 141.25 151.4 141.68L153.47 144.78L155.65 141.72Q155.88 141.38 156.1 140.95Q156.32 140.53 156.32 140.2Q156.32 139.75 155.91 139.61Q155.5 139.47 154.93 139.47H154.85V138.15H160.7V139.47H160.47Q159.75 139.47 159.24 139.86Q158.72 140.25 158 141.28L154.38 146.22L158.97 153.35Q159.47 154.12 159.99 154.4Q160.5 154.68 160.97 154.68H161.3V156H153.05V154.68H153.18Q154.68 154.68 154.68 153.85Q154.68 153.57 154.54 153.25Q154.4 152.93 153.85 152.12L151.55 148.65L148.85 152.3Q148.62 152.62 148.41 153.03Q148.2 153.43 148.2 153.82Q148.2 154.22 148.55 154.45Q148.9 154.68 149.72 154.68H149.8V156Z M171.25 156V154.68H172.3Q172.85 154.68 173.21 154.4Q173.58 154.12 173.58 153.05V141Q173.58 140 173.2 139.74Q172.83 139.47 172.3 139.47H171.25V138.15H178.93Q182.4 138.15 184.07 139.57Q185.75 141 185.75 143.45Q185.75 144.95 185.04 146.25Q184.33 147.55 182.7 148.36Q181.08 149.18 178.38 149.18H177.53V153.18Q177.53 154.18 177.93 154.43Q178.33 154.68 178.85 154.68H180.38V156ZM178.12 147.72Q179.98 147.72 180.76 146.76Q181.55 145.8 181.55 143.55Q181.55 141.55 180.86 140.59Q180.18 139.62 178.5 139.62H177.53V147.72Z M196.2 156V154.68H197.25Q197.78 154.68 198.15 154.43Q198.53 154.18 198.53 153.18V141.1Q198.53 140.03 198.16 139.75Q197.8 139.47 197.25 139.47H196.2V138.15H210.07L210.18 142.75H208.43L208.3 141.57Q208.2 140.65 207.84 140.16Q207.47 139.68 206.7 139.68H202.5V145.93H208.43V147.43H202.5V154.47H207.5Q208.25 154.47 208.61 153.94Q208.97 153.4 209.1 152.57L209.3 151.4H211.03L210.85 156Z M221.52 156V154.68H222.57Q223.07 154.68 223.46 154.43Q223.85 154.18 223.85 153.18V141Q223.85 140 223.46 139.74Q223.07 139.47 222.57 139.47H221.52V138.15H229.57Q233.12 138.15 234.77 139.34Q236.42 140.53 236.42 142.78Q236.42 144.1 235.92 145.02Q235.42 145.95 234.65 146.55Q233.88 147.15 233.02 147.5L236 152.62Q236.65 153.7 237.22 154.19Q237.8 154.68 238.5 154.68H238.6V156H237.77Q236.27 156 235.27 155.82Q234.27 155.65 233.61 155.16Q232.95 154.68 232.42 153.75L229.45 148.25H227.8V153.18Q227.8 154.18 228.19 154.43Q228.57 154.68 229.07 154.68H230.15V156ZM229.2 146.8Q230.92 146.8 231.57 145.88Q232.22 144.95 232.22 143.12Q232.22 141.22 231.52 140.43Q230.82 139.62 229.15 139.62H227.8V146.8Z M251.35 156V154.68H252.4Q252.95 154.68 253.31 154.4Q253.68 154.12 253.68 153.05V139.68H251.68Q250.55 139.68 250.12 140.15Q249.7 140.62 249.6 141.45L249.43 143H247.75L247.88 138.15H263.45L263.57 143H261.9L261.73 141.45Q261.62 140.62 261.2 140.15Q260.77 139.68 259.65 139.68H257.65V153.05Q257.65 154.12 258.01 154.4Q258.38 154.68 258.93 154.68H259.98V156Z M298.9 156.25Q295.8 156.25 293.76 155.1Q291.72 153.95 290.71 151.89Q289.7 149.82 289.7 147.05Q289.7 144.35 290.75 142.29Q291.8 140.22 293.89 139.06Q295.97 137.9 299.02 137.9Q302.15 137.9 303.71 138.74Q305.27 139.57 305.27 140.8Q305.27 141.68 304.45 142.3Q303.62 142.93 302.05 142.93Q302.05 141.4 301.3 140.45Q300.55 139.5 298.95 139.5Q296.22 139.5 295.06 141.46Q293.9 143.43 293.9 147.05Q293.9 150.68 295.11 152.61Q296.32 154.55 299.27 154.55Q299.75 154.55 300.21 154.51Q300.68 154.47 301.1 154.38V150.7Q301.1 149.7 300.65 149.31Q300.2 148.93 299.32 148.93H299V147.6H306.85V148.93H306.52Q305.75 148.93 305.4 149.32Q305.05 149.72 305.05 150.8V154.9Q303.6 155.57 302.1 155.91Q300.6 156.25 298.9 156.25Z M317.25 156V154.68H318.3Q318.82 154.68 319.2 154.43Q319.57 154.18 319.57 153.18V141.1Q319.57 140.03 319.21 139.75Q318.85 139.47 318.3 139.47H317.25V138.15H331.12L331.23 142.75H329.48L329.35 141.57Q329.25 140.65 328.89 140.16Q328.53 139.68 327.75 139.68H323.55V145.93H329.48V147.43H323.55V154.47H328.55Q329.3 154.47 329.66 153.94Q330.03 153.4 330.15 152.57L330.35 151.4H332.07L331.9 156Z M342.57 156V154.68H343.62Q344.15 154.68 344.52 154.4Q344.9 154.12 344.9 153.05V141Q344.9 140 344.51 139.74Q344.12 139.47 343.62 139.47H342.57V138.15H348.12L356.95 150.62V141Q356.95 140 356.56 139.74Q356.18 139.47 355.68 139.47H354.62V138.15H361.15V139.47H360.1Q359.57 139.47 359.2 139.75Q358.82 140.03 358.82 141.1V156H356.52L346.77 142.22V153.05Q346.77 154.12 347.15 154.4Q347.52 154.68 348.05 154.68H349.1V156Z M371.27 156V154.68H372.32Q372.85 154.68 373.22 154.43Q373.6 154.18 373.6 153.18V141.1Q373.6 140.03 373.24 139.75Q372.88 139.47 372.32 139.47H371.27V138.15H385.15L385.25 142.75H383.5L383.38 141.57Q383.27 140.65 382.91 140.16Q382.55 139.68 381.77 139.68H377.57V145.93H383.5V147.43H377.57V154.47H382.57Q383.32 154.47 383.69 153.94Q384.05 153.4 384.18 152.57L384.38 151.4H386.1L385.93 156Z M396.6 156V154.68H397.65Q398.15 154.68 398.54 154.43Q398.92 154.18 398.92 153.18V141Q398.92 140 398.54 139.74Q398.15 139.47 397.65 139.47H396.6V138.15H404.65Q408.2 138.15 409.85 139.34Q411.5 140.53 411.5 142.78Q411.5 144.1 411 145.02Q410.5 145.95 409.73 146.55Q408.95 147.15 408.1 147.5L411.07 152.62Q411.72 153.7 412.3 154.19Q412.88 154.68 413.57 154.68H413.67V156H412.85Q411.35 156 410.35 155.82Q409.35 155.65 408.69 155.16Q408.02 154.68 407.5 153.75L404.52 148.25H402.88V153.18Q402.88 154.18 403.26 154.43Q403.65 154.68 404.15 154.68H405.22V156ZM404.27 146.8Q406 146.8 406.65 145.88Q407.3 144.95 407.3 143.12Q407.3 141.22 406.6 140.43Q405.9 139.62 404.22 139.62H402.88V146.8Z M422.68 156V154.68H422.97Q423.65 154.68 424.11 154.32Q424.57 153.97 424.97 152.85L430.4 138.15H433.82L439.05 152.88Q439.43 153.93 439.89 154.3Q440.35 154.68 440.95 154.68H441.4V156H433.15V154.68H434.12Q434.5 154.68 434.85 154.45Q435.2 154.22 435.2 153.7Q435.2 153.4 435.12 153.11Q435.05 152.82 434.97 152.62L434.1 150.12H428.02L427.3 152.28Q427.2 152.57 427.1 152.99Q427 153.4 427 153.7Q427 154.18 427.35 154.43Q427.7 154.68 428.12 154.68H429.18V156ZM428.55 148.6H433.6L432.27 144.5Q432.02 143.65 431.71 142.6Q431.4 141.55 431.2 140.68Q430.97 141.47 430.65 142.49Q430.32 143.5 430.02 144.38Z M454.25 156V154.68H455.3Q455.85 154.68 456.21 154.4Q456.57 154.12 456.57 153.05V139.68H454.57Q453.45 139.68 453.02 140.15Q452.6 140.62 452.5 141.45L452.32 143H450.65L450.77 138.15H466.35L466.47 143H464.8L464.62 141.45Q464.52 140.62 464.1 140.15Q463.67 139.68 462.55 139.68H460.55V153.05Q460.55 154.12 460.91 154.4Q461.27 154.68 461.82 154.68H462.88V156Z M485.57 156.25Q482.72 156.25 480.85 155.1Q478.97 153.95 478.04 151.88Q477.1 149.8 477.1 147.03Q477.1 144.25 478.04 142.2Q478.97 140.15 480.86 139.01Q482.75 137.88 485.6 137.88Q488.3 137.88 490.19 139.01Q492.07 140.15 493.05 142.21Q494.02 144.28 494.02 147.05Q494.02 149.82 493.04 151.89Q492.05 153.95 490.17 155.1Q488.3 156.25 485.57 156.25ZM485.57 154.62Q487.92 154.62 488.88 152.62Q489.82 150.62 489.82 147.05Q489.82 143.47 488.88 141.49Q487.92 139.5 485.6 139.5Q483.25 139.5 482.27 141.49Q481.3 143.47 481.3 147.05Q481.3 150.62 482.27 152.62Q483.25 154.62 485.57 154.62Z M505.1 156V154.68H506.15Q506.65 154.68 507.04 154.43Q507.42 154.18 507.42 153.18V141Q507.42 140 507.04 139.74Q506.65 139.47 506.15 139.47H505.1V138.15H513.15Q516.7 138.15 518.35 139.34Q520 140.53 520 142.78Q520 144.1 519.5 145.02Q519 145.95 518.22 146.55Q517.45 147.15 516.6 147.5L519.57 152.62Q520.23 153.7 520.8 154.19Q521.38 154.68 522.07 154.68H522.17V156H521.35Q519.85 156 518.85 155.82Q517.85 155.65 517.19 155.16Q516.52 154.68 516 153.75L513.02 148.25H511.38V153.18Q511.38 154.18 511.76 154.43Q512.15 154.68 512.65 154.68H513.73V156ZM512.77 146.8Q514.5 146.8 515.15 145.88Q515.8 144.95 515.8 143.12Q515.8 141.22 515.1 140.43Q514.4 139.62 512.73 139.62H511.38V146.8Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round"/>
+
+          <!-- jack-o'-lantern -->
+          <g>
+            <path d="M104 178 q2-11 13-13 q-2 10-9 14 Z" fill="#3e7d3a" stroke="#2a1545" stroke-width="2.6" stroke-linejoin="round"/>
+            <ellipse cx="104" cy="208" rx="36" ry="29" fill="#f5821f" stroke="#2a1545" stroke-width="3"/>
+            <path d="M86 184 q-11 24 0 48 M122 184 q11 24 0 48" fill="none" stroke="#c85a10" stroke-width="2.6"/>
+            <path d="M82 204 l11 0 -5.5 -10 Z M115 204 l11 0 -5.5 -10 Z" fill="#2a1545"/>
+            <path d="M82 219 l8 6 7-6 7 6 7-6 7 6 8-6 q-4 14-22 14 t-22-14 Z" fill="#2a1545"/>
+          </g>
+
+          <!-- ghost -->
+          <g>
+            <path d="M506 238 V196 a26 26 0 0 1 52 0 v42 l-9-9 -8 9 -9-9 -8 9 -9-9 Z"
+              fill="#ffffff" stroke="#2a1545" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="523" cy="196" r="3.6" fill="#2a1545"/>
+            <circle cx="541" cy="196" r="3.6" fill="#2a1545"/>
+            <ellipse cx="532" cy="208" rx="4.4" ry="5.8" fill="#2a1545"/>
+            <circle cx="515" cy="206" r="3.8" fill="#ffb3c2" opacity=".85"/>
+            <circle cx="549" cy="206" r="3.8" fill="#ffb3c2" opacity=".85"/>
+          </g>
+
+          <!-- sparkles -->
+          <g fill="#ffd94d">
+            <path d="M206 178 l2.4 6.2 6.2 2.4 -6.2 2.4 -2.4 6.2 -2.4-6.2 -6.2-2.4 6.2-2.4 Z"/>
+            <path d="M428 196 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2 Z"/>
+            <path d="M320 196 l2.4 6.2 6.2 2.4 -6.2 2.4 -2.4 6.2 -2.4-6.2 -6.2-2.4 6.2-2.4 Z"/>
+          </g>
+        </svg>
+      </h1>
+      <p class="tagline">Expert Mode boards for the card-matching game: an <strong>8&times;8 board</strong>,
+      <strong>32 matching pairs</strong> (P01&ndash;P32), columns <strong>A&ndash;H</strong>, rows <strong>1&ndash;8</strong>.
+      Generate a board, tap any card to find its twin, or track a live game on the blank chart.</p>
+      <div class="top-credit">
+        <p>Game by <a href="https://warrenwoodhouse.github.io/">Warren Woodhouse</a>.</p>
+        <p>&copy;2026 <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>.</p>
+      </div>
+      <a class="jump-link no-print" href="#game-board">Jump straight to the game board <span aria-hidden="true">&darr;</span></a>
+      <div class="no-print">
+        <p class="offline-status" id="offline-status" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="offline-status-text">Checking connection&hellip;</span>
+        </p>
+      </div>
+    </div>
+    <!-- Original silhouette decoration drawn for this page: moon, bats, haunted house, dead tree. -->
+    <svg class="hero-scene" viewBox="0 0 1000 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <g fill="#120826">
+        <path d="M0 190 L0 158 Q180 132 360 152 Q560 174 740 150 Q900 130 1000 150 L1000 190 Z"/>
+        <!-- haunted house -->
+        <path d="M742 162 L742 104 L716 104 L758 66 L758 48 L770 48 L770 60 L800 38 L842 72 L820 72 L820 162 Z"/>
+        <path d="M786 162 L786 128 Q798 116 810 128 L810 162 Z"/>
+        <!-- dead tree -->
+        <path d="M118 166 Q124 128 118 96 L96 72 L104 68 L120 86 Q118 62 104 44 L112 40 Q126 58 128 80 L150 58 L157 63 L134 90 Q140 128 146 166 Z"/>
+        <!-- fence -->
+        <path d="M180 168 l0-22 6 0 0 22 M206 168 l0-22 6 0 0 22 M232 168 l0-22 6 0 0 22 M258 168 l0-22 6 0 0 22 M284 168 l0-22 6 0 0 22 M172 156 h128 v5 h-128 Z"/>
+        <!-- bats -->
+        <path d="M300 52 q10-10 22-4 q4-6 8 0 q12-6 22 4 q-12 0-16 8 q-6-5-10-5 q-4 0-10 5 q-4-8-16-8 Z"/>
+        <path d="M600 34 q8-8 17-3 q3-5 7 0 q9-5 17 3 q-9 0-12 6 q-5-4-8-4 q-4 0-8 4 q-4-6-13-6 Z"/>
+        <path d="M452 78 q7-7 15-3 q3-4 6 0 q8-4 15 3 q-8 0-11 5 q-4-3-7-3 q-3 0-7 3 q-3-5-11-5 Z"/>
+        <!-- pumpkins -->
+        <ellipse cx="660" cy="168" rx="17" ry="13"/>
+        <ellipse cx="700" cy="172" rx="12" ry="10"/>
+        <ellipse cx="392" cy="170" rx="14" ry="11"/>
+      </g>
+      <g fill="#ffb347">
+        <rect x="752" y="88" width="12" height="16" rx="6"/>
+        <rect x="792" y="84" width="12" height="16" rx="6"/>
+        <rect x="772" y="112" width="11" height="14" rx="5"/>
+        <path d="M652 164 l5 0 -2.5 -5 Z M666 164 l5 0 -2.5 -5 Z M652 172 q8 6 17 0 l-3 6 h-11 Z"/>
+        <path d="M386 166 l4 0 -2 -4 Z M396 166 l4 0 -2 -4 Z M386 173 q7 5 14 0 l-2 5 h-10 Z"/>
+      </g>
+    </svg>
+  </header>
+
+  <section class="panel" aria-labelledby="count-heading">
+    <h2 id="count-heading">How many Expert boards are there?</h2>
+    <p class="formula">Distinct layouts = <b>64! / (2!&#8202;<sup>32</sup>)</b> &mdash; every arrangement of 32 pairs on
+    64 cells, where swapping the two identical cards of a pair does not make a new layout. Computed exactly on this page with BigInt:</p>
+    <span class="count-number" id="layout-count">29543166092104316713156502073435457610261048230935165704880350822400000000000000</span>
+    <p class="muted" id="count-summary">That is an 80-digit number, approximately 2.954 &times; 10<sup>79</sup>.</p>
+    <div class="facts">
+      <div class="fact"><span class="n">64</span><span class="l">cells on the Expert board (8&times;8)</span></div>
+      <div class="fact"><span class="n">32</span><span class="l">matching pairs, P01&ndash;P32, each exactly twice</span></div>
+      <div class="fact"><span class="n">2,016</span><span class="l">position-sets for any one named pair: C(64,2)</span></div>
+      <div class="fact"><span class="n">~10<sup>80</sup></span><span class="l">atoms in the observable universe &mdash; the same order of magnitude</span></div>
+    </div>
+    <p>Honestly: <strong>listing them all is impossible.</strong> At one layout per second it would take about
+    9.4 &times; 10<sup>71</sup> years; even at a trillion layouts per second, about 9.4 &times; 10<sup>59</sup> years &mdash;
+    vastly longer than the age of the universe. Storing each layout in just 64 bytes would need roughly
+    1.9 &times; 10<sup>81</sup> bytes. So instead of a list, this page holds the rule that generates every layout:
+    shuffle them at random, walk them in order, or chart the one in front of you.</p>
+  </section>
+
+  <section class="panel" id="game-board" aria-labelledby="gen-heading">
+    <h2 id="gen-heading">Board generator</h2>
+    <div class="tabs" role="tablist" aria-label="Generator mode">
+      <button class="tab" role="tab" id="tab-random" aria-selected="true" data-mode="random">Random boards</button>
+      <button class="tab" role="tab" id="tab-enumerate" aria-selected="false" data-mode="enumerate">Enumerate in order</button>
+      <button class="tab" role="tab" id="tab-blank" aria-selected="false" data-mode="blank">Blank tracking chart</button>
+    </div>
+
+    <div id="gen-controls">
+      <div class="controls">
+        <div class="field">
+          <label for="board-count">How many boards? (1&ndash;50)</label>
+          <input type="number" id="board-count" min="1" max="50" step="1" value="1" inputmode="numeric" />
+        </div>
+        <div class="field" id="seed-field">
+          <label for="seed">Seed (optional, any text)</label>
+          <input type="text" id="seed" placeholder="e.g. pumpkin-42" autocomplete="off" />
+        </div>
+        <button class="btn" id="generate" type="button">Generate</button>
+      </div>
+      <p class="mode-note" id="mode-note"></p>
+    </div>
+
+    <div id="blank-controls" hidden>
+      <p class="mode-note" style="margin-top:0">Pick a piece from the palette, then tap cells to place it &mdash;
+      tap twice in two cells to mark a pair. Tap a placed piece again to remove it, use <strong>Clear cell</strong>
+      to wipe a cell, or select a cell and type its code (for example <span class="mono">P03</span>) below.
+      The counter on each palette piece shows how many you have placed, out of 2.</p>
+      <div class="palette" id="palette" aria-label="Piece palette"></div>
+      <div class="type-row">
+        <div class="field">
+          <label for="type-code">Type a code for the selected cell <span id="selected-cell-label">(none selected)</span></label>
+          <input type="text" id="type-code" placeholder="P01 to P32, or a name like Ghost" autocomplete="off" />
+        </div>
+        <button class="btn secondary" id="apply-code" type="button">Place code</button>
+        <button class="btn secondary" id="clear-chart" type="button">Clear whole chart</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn secondary" id="copy-all" type="button">Copy board(s) as text</button>
+      <button class="btn secondary" id="print" type="button" aria-pressed="false">Clean paper view</button>
+      <button class="btn secondary" id="download" type="button">Download this page as index.html</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Ready when you are.</p>
+
+    <div id="boards"></div>
+    <div id="blank-board"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="legend-heading">
+    <h2 id="legend-heading">Piece legend</h2>
+    <p class="muted">P01&ndash;P10 are the confirmed piece names (from the game&rsquo;s trophies and store description).
+    P11&ndash;P32 are <strong>unconfirmed placeholders</strong>: no public guide names those faces yet, so each carries an
+    original placeholder motif icon until the real face is seen in-game. They are renameable in the
+    <span class="mono">PIECES</span> list in this file&rsquo;s script &mdash; rename there and every board, the legend
+    and the palette follow.</p>
+    <div class="legend-grid" id="legend"></div>
+  </section>
+
+  <section class="panel no-print" aria-labelledby="pages-heading">
+    <h2 id="pages-heading">Put this generator live on GitHub Pages</h2>
+    <p class="muted">This whole generator is one self-contained <span class="mono">index.html</span> file &mdash;
+    no server and no build step. The sticky header at the top is Warren&rsquo;s header plugin, loaded from his
+    GitHub Pages games site; everything else lives inside the one file. For offline use, following Warren&rsquo;s
+    maps, it comes with a <span class="mono">serviceworker.js</span> that sits beside it: a first visit online
+    saves the page, the header plugin and the favicon, and after that the generator works with no connection.</p>
+    <ol class="steps">
+      <li>Tap <strong>Download this page as index.html</strong> above (keep the name exactly <span class="mono">index.html</span>),
+        and keep the <span class="mono">serviceworker.js</span> from the bundle with it.</li>
+      <li>Open your repository on GitHub &mdash; for a project site, any repo works; the page will live at
+        <span class="mono">warrenwoodhouse.github.io/&lt;repo-name&gt;/</span>.</li>
+      <li><strong>Add file &rarr; Upload files</strong>, drop in <strong>both</strong> <span class="mono">index.html</span>
+        and <span class="mono">serviceworker.js</span> into the <strong>same folder</strong>, and commit.
+        The service worker only covers its own folder, so the two files must sit side by side.</li>
+      <li>Go to <strong>Settings &rarr; Pages</strong>, set <em>Source</em> to <strong>Deploy from a branch</strong>,
+        branch <strong>main</strong>, folder <strong>/ (root)</strong>, and save.</li>
+      <li>Give it a minute, then open the Pages URL GitHub shows you. That first visit online installs the
+        offline copy &mdash; the pill at the top of the page shows your connection status &mdash; and from then
+        on the generator, sticky header included, keeps working offline.</li>
+    </ol>
+  </section>
+
+  <section class="panel credits" aria-labelledby="credits-heading">
+    <h2 id="credits-heading">Credits</h2>
+    <p><strong>Original game and board design:</strong> Erik Games
+      (ERIK GAMES YAZILIM OYUN TEKNOLOJILERI TICARET ANONIM SIRKETI), publisher of
+      <em>Halloween Puzzle</em> (PS4, released 29 October 2023) &mdash; the dark, mysterious Halloween
+      card-matching game with Easy, Medium, Hard and Expert modes, and cards featuring ghosts, witches and cauldrons.
+      The individual icon and board designers are not publicly credited in the sources checked.</p>
+    <p><strong>Logo and icons on this page:</strong> an original logo and original inline SVG icons drawn for this generator by Cirrus for
+      Warren Woodhouse, inspired by the game&rsquo;s piece themes. They are not extracted game artwork, and no
+      game screenshots or logos are used here. The logo lettering is fixed outline paths traced from
+      Noto Serif Bold (an open-licensed font), so the logo looks identical on every device.</p>
+    <p><strong>Generator page:</strong> by Cirrus for Warren.</p>
+    <p class="muted">Unofficial fan tool. Not affiliated with Erik Games or PlayStation.</p>
+  </section>
+
+  <footer>
+    <p class="quote">&ldquo;First we exist. Then we flip a card. Then we remember where its twin is waiting.&rdquo;</p>
+    <p class="fineprint">Inspired by the original game artwork. All artwork in this board have been redesigned. Original code &copy;2026 <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>. This generator is for guide purposes only.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Halloween Puzzle — Expert Mode (8x8, 32 pairs) board generator.
+   Single self-contained file: no server. The one intentional external
+   script is Warren's sticky header plugin, just below <body>.
+
+   PIECES: P01-P10 are source-confirmed names; P11-P32 are unconfirmed
+   placeholders with original placeholder-motif icons. Rename P11-P32
+   here once the real faces are known in-game.
+   ===================================================================== */
+var PIECES = [
+  { code:"P01", name:"Pumpkin",    motif:"Pumpkin",    confirmed:true  },
+  { code:"P02", name:"Witch Hat",  motif:"Witch hat",  confirmed:true  },
+  { code:"P03", name:"Ghost",      motif:"Ghost",      confirmed:true  },
+  { code:"P04", name:"Skull",      motif:"Skull",      confirmed:true  },
+  { code:"P05", name:"Bat",        motif:"Bat",        confirmed:true  },
+  { code:"P06", name:"Mop",        motif:"Mop / broom",confirmed:true  },
+  { code:"P07", name:"Bone",       motif:"Bone",       confirmed:true  },
+  { code:"P08", name:"Owl",        motif:"Owl",        confirmed:true  },
+  { code:"P09", name:"Witch",      motif:"Witch",      confirmed:true  },
+  { code:"P10", name:"Cauldron",   motif:"Cauldron",   confirmed:true  },
+  { code:"P11", name:"Unknown piece 11", motif:"Moon",        confirmed:false },
+  { code:"P12", name:"Unknown piece 12", motif:"Star",        confirmed:false },
+  { code:"P13", name:"Unknown piece 13", motif:"Spider",      confirmed:false },
+  { code:"P14", name:"Unknown piece 14", motif:"Web",         confirmed:false },
+  { code:"P15", name:"Unknown piece 15", motif:"Candle",      confirmed:false },
+  { code:"P16", name:"Unknown piece 16", motif:"Potion",      confirmed:false },
+  { code:"P17", name:"Unknown piece 17", motif:"Key",         confirmed:false },
+  { code:"P18", name:"Unknown piece 18", motif:"Coffin",      confirmed:false },
+  { code:"P19", name:"Unknown piece 19", motif:"Tombstone",   confirmed:false },
+  { code:"P20", name:"Unknown piece 20", motif:"Black cat",   confirmed:false },
+  { code:"P21", name:"Unknown piece 21", motif:"Raven",       confirmed:false },
+  { code:"P22", name:"Unknown piece 22", motif:"Eye",         confirmed:false },
+  { code:"P23", name:"Unknown piece 23", motif:"Moon phase",  confirmed:false },
+  { code:"P24", name:"Unknown piece 24", motif:"Lightning",   confirmed:false },
+  { code:"P25", name:"Unknown piece 25", motif:"Mushroom",    confirmed:false },
+  { code:"P26", name:"Unknown piece 26", motif:"Crystal ball",confirmed:false },
+  { code:"P27", name:"Unknown piece 27", motif:"Scroll",      confirmed:false },
+  { code:"P28", name:"Unknown piece 28", motif:"Bell",        confirmed:false },
+  { code:"P29", name:"Unknown piece 29", motif:"Lantern",     confirmed:false },
+  { code:"P30", name:"Unknown piece 30", motif:"Mask",        confirmed:false },
+  { code:"P31", name:"Unknown piece 31", motif:"Fang",        confirmed:false },
+  { code:"P32", name:"Unknown piece 32", motif:"Claw",        confirmed:false }
+];
+var COLS = "ABCDEFGH";
+var PIECE_BY_CODE = {};
+PIECES.forEach(function(p){ PIECE_BY_CODE[p.code] = p; });
+
+/* Original inline SVG icons, drawn in code for this generator.
+   viewBox 0 0 48 48. Not extracted game artwork. */
+var ICONS = {
+P01:'<path d="M24 9q1-5 6-6-1 5-4 7Z" fill="#3e7d3a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="29" rx="16" ry="14" fill="#f5821f" stroke="#2a1545" stroke-width="2"/><path d="M16 17q-5 12 0 24M32 17q5 12 0 24" fill="none" stroke="#c85a10" stroke-width="2"/><path d="M14 27l5 0-2.5-5Z M29 27l5 0-2.5-5Z" fill="#2a1545"/><path d="M14 34l4 3 3-3 3 3 3-3 3 3 4-3q-2 7-10 7t-10-7Z" fill="#2a1545"/>',
+P02:'<path d="M15 35Q19 17 31 6q-2 13 3 29Z" fill="#5e2f96" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 29q7.5-3 15 0l1 5q-8.5-3-17 0Z" fill="#f5821f"/><rect x="21" y="28" width="6" height="5" rx="1" fill="none" stroke="#ffd94d" stroke-width="2"/><ellipse cx="24" cy="37" rx="18" ry="5" fill="#4b237a" stroke="#2a1545" stroke-width="2"/>',
+P03:'<path d="M12 42V25a12 12 0 0 1 24 0v17l-4-4-4 4-4-4-4 4-4-4Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="19" cy="24" r="2.4" fill="#2a1545"/><circle cx="29" cy="24" r="2.4" fill="#2a1545"/><ellipse cx="24" cy="30" rx="2.6" ry="3.4" fill="#2a1545"/><circle cx="15.5" cy="29" r="2.4" fill="#ffb3c2" opacity=".8"/><circle cx="32.5" cy="29" r="2.4" fill="#ffb3c2" opacity=".8"/>',
+P04:'<ellipse cx="24" cy="21" rx="14" ry="13" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><path d="M17 30h14v8a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><circle cx="18" cy="22" r="4.2" fill="#2a1545"/><circle cx="30" cy="22" r="4.2" fill="#2a1545"/><path d="M24 26l-2.6 5h5.2Z" fill="#2a1545"/><path d="M20 34v5M24 34v6M28 34v5" stroke="#2a1545" stroke-width="1.8" stroke-linecap="round"/>',
+P05:'<path d="M24 17Q15 6 3 10q5 5 3 11 6-2 8 4 4-4 10 1 6-5 10-1 2-6 8-4-2-6 3-11Q33 6 24 17Z" fill="#35205e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M19 14l-2-6 6 4M29 14l2-6-6 4" fill="#35205e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="23" rx="6" ry="8" fill="#4b237a"/><circle cx="21.8" cy="20" r="1.5" fill="#ffb347"/><circle cx="26.2" cy="20" r="1.5" fill="#ffb347"/><path d="M21.5 25l1.5 3 1.5-3 1.5 3 1.5-3" fill="#fff"/>',
+P06:'<path d="M34 4L23 25" stroke="#8a5a2b" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23q-11 2-12 18 6-3 8 2 1-6 4-9 2 5 5 9 2-5 8-2-1-16-13-18Z" fill="#a9bed6" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M17 30q-1 6-2 9M23 29v11M29 30q1 6 2 9" fill="none" stroke="#5f7d9c" stroke-width="1.8" stroke-linecap="round"/><path d="M17 25q6-3 12 0l-1 4q-5-2-10 0Z" fill="#f5821f"/>',
+P07:'<path d="M16 32L32 16" stroke="#2a1545" stroke-width="13" stroke-linecap="round"/><path d="M16 32L32 16" stroke="#f7ecd2" stroke-width="8.5" stroke-linecap="round"/><g fill="#f7ecd2" stroke="#2a1545" stroke-width="2"><circle cx="12" cy="29" r="6"/><circle cx="18" cy="37" r="6"/><circle cx="30" cy="11" r="6"/><circle cx="37" cy="18" r="6"/></g>',
+P08:'<path d="M13 15l-3-8 9 5M35 15l3-8-9 5" fill="#5e3a1e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="28" rx="14" ry="16" fill="#7a4a2b" stroke="#2a1545" stroke-width="2"/><ellipse cx="24" cy="34" rx="8" ry="9" fill="#f3dfae"/><circle cx="18" cy="23" r="5.5" fill="#fff"/><circle cx="30" cy="23" r="5.5" fill="#fff"/><circle cx="18" cy="23" r="2.6" fill="#2a1545"/><circle cx="30" cy="23" r="2.6" fill="#2a1545"/><path d="M21 28h6l-3 4Z" fill="#f5821f" stroke="#2a1545" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 38q2 2 4 0M24 41q2 2 4 0" fill="none" stroke="#b98a52" stroke-width="1.8" stroke-linecap="round"/>',
+P09:'<path d="M13 20q-4 14 2 24l4-2q-4-12-2-22Z M35 20q4 14-2 24l-4-2q4-12 2-22Z" fill="#2e1a57"/><path d="M14 44q10-9 20 0Z" fill="#5e2f96" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="28" r="10" fill="#f2c49b" stroke="#2a1545" stroke-width="2"/><path d="M17 21Q20 8 30 3q-1 9 2 18Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="21" rx="15" ry="4" fill="#3a2170" stroke="#2a1545" stroke-width="2"/><circle cx="20.5" cy="28" r="1.4" fill="#2a1545"/><circle cx="27.5" cy="28" r="1.4" fill="#2a1545"/><path d="M21 33q3 2.4 6 0" fill="none" stroke="#2a1545" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="31.5" r="1.8" fill="#ffb3c2" opacity=".85"/><circle cx="30.5" cy="31.5" r="1.8" fill="#ffb3c2" opacity=".85"/>',
+P10:'<path d="M33 6L26 19" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><ellipse cx="24" cy="19" rx="14" ry="4.5" fill="#57cc5e" stroke="#2a1545" stroke-width="2"/><circle cx="18" cy="16" r="2.6" fill="#8fe388" stroke="#2a1545" stroke-width="1.4"/><circle cx="27" cy="14.5" r="2" fill="#8fe388" stroke="#2a1545" stroke-width="1.4"/><path d="M10 20h28q0 17-14 17T10 20Z" fill="#241533" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M16 38l-3 6M32 38l3 6" stroke="#241533" stroke-width="4" stroke-linecap="round"/><path d="M15 26q1 6 6 8" fill="none" stroke="#7d63ad" stroke-width="2.4" stroke-linecap="round"/>',
+P11:'<path d="M34 4A20 20 0 1 0 34 44 15.5 15.5 0 1 1 34 4Z" fill="#ffd94d" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M38 10l1.4 3.6L43 15l-3.6 1.4L38 20l-1.4-3.6L33 15l3.6-1.4Z" fill="#f5821f"/>',
+P12:'<path d="M24 4l5.6 12.4L43 18l-10 9 2.8 13.2L24 33.4 12.2 40.2 15 27 5 18l13.4-1.6Z" fill="#ffb347" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="23" r="3" fill="#f5821f"/>',
+P13:'<g fill="none" stroke="#2a1545" stroke-width="2.6" stroke-linecap="round"><path d="M18 22Q8 16 5 6M17 27Q6 26 3 18M17 33Q7 36 5 44M19 38q-7 4-8 8M30 22q10-6 13-16M31 27q11-1 14-9M31 33q10 3 12 11M29 38q7 4 8 8"/></g><ellipse cx="24" cy="32" rx="8.5" ry="11" fill="#4b237a" stroke="#2a1545" stroke-width="2"/><circle cx="24" cy="19" r="6.5" fill="#35205e" stroke="#2a1545" stroke-width="2"/><circle cx="21.6" cy="18" r="1.5" fill="#ff6b6b"/><circle cx="26.4" cy="18" r="1.5" fill="#ff6b6b"/><path d="M24 27l3 5-3 5-3-5Z" fill="#f5821f"/>',
+P14:'<g fill="none" stroke="#8f7bb5" stroke-width="2"><path d="M24 24L24 5M24 24L37.5 10.5M24 24L43 24M24 24L37.5 37.5M24 24L24 43M24 24L10.5 37.5M24 24L5 24M24 24L10.5 10.5"/><polygon points="30.5,24 28.6,28.6 24,30.5 19.4,28.6 17.5,24 19.4,19.4 24,17.5 28.6,19.4"/><polygon points="37,24 33.2,33.2 24,37 14.8,33.2 11,24 14.8,14.8 24,11 33.2,14.8"/><polygon points="43,24 37.5,37.5 24,43 10.5,37.5 5,24 10.5,10.5 24,5 37.5,10.5"/></g><circle cx="24" cy="24" r="2.4" fill="#4b237a"/>',
+P15:'<circle cx="24" cy="13" r="10" fill="#ffd94d" opacity=".35"/><path d="M24 3q5 6 0 12-5-6 0-12Z" fill="#f5821f" stroke="#2a1545" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 9q2.6 3.2 0 6-2.6-2.8 0-6Z" fill="#ffd94d"/><path d="M24 15v4" stroke="#2a1545" stroke-width="2" stroke-linecap="round"/><path d="M16 20h16v20a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3Z" fill="#fff3d6" stroke="#2a1545" stroke-width="2"/><path d="M16 20q4 6 7 2 3 5 9-2v6q-8 4-16 0Z" fill="#ffe3ae"/><ellipse cx="24" cy="44" rx="13" ry="3" fill="#4b237a" stroke="#2a1545" stroke-width="1.8"/>',
+P16:'<rect x="20" y="4" width="8" height="7" rx="2" fill="#c98d4e" stroke="#2a1545" stroke-width="2"/><path d="M20 11h8v7q10 4 10 13a14 13 0 1 1-28 0q0-9 10-13Z" fill="#cfe8ff" opacity=".75" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M12 30q6-4 12 0t12 0q1 12-12 12T12 30Z" fill="#8b3fd9"/><circle cx="19" cy="35" r="2.2" fill="#d9b8ff"/><circle cx="27" cy="38" r="1.7" fill="#d9b8ff"/><circle cx="25" cy="32" r="1.3" fill="#d9b8ff"/><path d="M16 24q-3 4-2 9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>',
+P17:'<circle cx="15" cy="15" r="9" fill="none" stroke="#e8a91c" stroke-width="5.5"/><path d="M21.5 21.5L39 39" stroke="#e8a91c" stroke-width="5.5" stroke-linecap="round"/><path d="M32 32l7-2M37 37l6-2" stroke="#e8a91c" stroke-width="4.5" stroke-linecap="round"/><circle cx="15" cy="15" r="9" fill="none" stroke="#2a1545" stroke-width="1.6" stroke-dasharray="3 53" stroke-linecap="round"/>',
+P18:'<path d="M18 4h12l7 13-4 27H15L11 17Z" fill="#6b3f22" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 9h9l5 9.5-3.2 20.5H17.7L14.5 18.5Z" fill="none" stroke="#a06a3a" stroke-width="2" stroke-linejoin="round"/><path d="M24 16v15M18.5 21h11" stroke="#ffb347" stroke-width="3.4" stroke-linecap="round"/>',
+P19:'<path d="M13 43V21a11 11 0 0 1 22 0v22Z" fill="#9aa3b2" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M24 14v12M19 19h10" stroke="#4b5568" stroke-width="3" stroke-linecap="round"/><path d="M18 33h12M20 38h8" stroke="#6b7686" stroke-width="2.2" stroke-linecap="round"/><path d="M7 45h34" stroke="#3e7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 45q-1-5-4-7M37 45q1-5 4-7" fill="none" stroke="#57cc5e" stroke-width="2.2" stroke-linecap="round"/>',
+P20:'<path d="M35 40q11 1 10-11" fill="none" stroke="#1d122e" stroke-width="5" stroke-linecap="round"/><ellipse cx="23" cy="36" rx="12" ry="9" fill="#1d122e"/><circle cx="23" cy="20" r="11" fill="#1d122e"/><path d="M14 14l-2-9 9 5M32 14l2-9-9 5" fill="#1d122e" stroke="#1d122e" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 11.5L13.6 8l3.8 2.2M31.5 11.5l.9-3.5-3.8 2.2" fill="#ff9db0"/><ellipse cx="19" cy="20" rx="2.2" ry="2.9" fill="#57cc5e"/><ellipse cx="27" cy="20" rx="2.2" ry="2.9" fill="#57cc5e"/><circle cx="19" cy="20" r="1" fill="#1d122e"/><circle cx="27" cy="20" r="1" fill="#1d122e"/><path d="M21.8 25h2.4l-1.2 1.6Z" fill="#ff9db0"/><path d="M10 24l7 1M11 28l6.5-1.4M36 24l-7 1M35 28l-6.5-1.4" stroke="#cdbce8" stroke-width="1.4" stroke-linecap="round"/>',
+P21:'<path d="M14 42l4-13-8 3 8-9q-2-12 8-16 9-3 14 5l9-1-7 6q1 12-8 18l3 9-8-5-5 6-2-7Z" fill="#241533" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M22 24q8-6 14 1-5 9-14 8Z" fill="#4b237a"/><circle cx="33" cy="13" r="1.9" fill="#ffd94d"/><path d="M20 40l-2 5M27 41l0 5" stroke="#e8a91c" stroke-width="2.2" stroke-linecap="round"/>',
+P22:'<path d="M4 24Q24 7 44 24 24 41 4 24Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.5" fill="#8b3fd9" stroke="#2a1545" stroke-width="1.8"/><circle cx="24" cy="24" r="3.8" fill="#1d122e"/><circle cx="27" cy="20.5" r="1.8" fill="#fff"/><path d="M13 14l-3-5M24 11V5M35 14l3-5" stroke="#2a1545" stroke-width="2.4" stroke-linecap="round"/>',
+P23:'<circle cx="24" cy="24" r="15" fill="#ffd94d"/><circle cx="30.5" cy="24" r="13" fill="#3b2163"/><circle cx="24" cy="24" r="15" fill="none" stroke="#2a1545" stroke-width="2"/><circle cx="16" cy="19" r="2" fill="#e8b93b"/><circle cx="14" cy="28" r="1.5" fill="#e8b93b"/><path d="M7 8l1 2.6L10.6 11.6 8 12.6 7 15.2 6 12.6 3.4 11.6 6 10.6Z M41 33l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="#f5821f"/>',
+P24:'<path d="M27 3L10 27h10l-4 18L35 19H24Z" fill="#ffd94d" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/>',
+P25:'<path d="M7 25a17 14 0 0 1 34 0Z" fill="#c93b4a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="#fff3d6"/><circle cx="29" cy="14" r="2.4" fill="#fff3d6"/><circle cx="34" cy="21" r="2" fill="#fff3d6"/><circle cx="12" cy="22" r="1.8" fill="#fff3d6"/><path d="M18 25h12l2.5 16a3 3 0 0 1-3 3.4h-11a3 3 0 0 1-3-3.4Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M8 45h32" stroke="#3e7d3a" stroke-width="3.2" stroke-linecap="round"/>',
+P26:'<circle cx="24" cy="21" r="15" fill="#b79ced" stroke="#2a1545" stroke-width="2"/><path d="M14 27q7-9 16-6-4 8-13 9Z" fill="#8b3fd9" opacity=".65"/><path d="M17 13q4-3 9-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2Z" fill="#fff"/><path d="M15 39h18l3 6H12Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="42" r="1.8" fill="#ffb347"/>',
+P27:'<path d="M14 8h20v32H14Z" fill="#f3dfae" stroke="#2a1545" stroke-width="2"/><ellipse cx="14" cy="8" rx="5" ry="3.4" fill="#e3c98d" stroke="#2a1545" stroke-width="2"/><ellipse cx="34" cy="40" rx="5" ry="3.4" fill="#e3c98d" stroke="#2a1545" stroke-width="2"/><path d="M19 16h11M19 21h11M19 26h7" stroke="#8a6a35" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="33" r="4" fill="#c93b4a" stroke="#2a1545" stroke-width="1.6"/><path d="M28 30.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z" fill="#ffd94d"/>',
+P28:'<circle cx="24" cy="7" r="3.4" fill="#e8a91c" stroke="#2a1545" stroke-width="1.8"/><path d="M15 35q0-18 9-20 9 2 9 20l3.5 5h-25Z" fill="#ffb347" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M14 32h20" stroke="#c97e10" stroke-width="2.4"/><circle cx="24" cy="43" r="3.4" fill="#e8a91c" stroke="#2a1545" stroke-width="1.8"/><path d="M19 20q-2 5-2 10" fill="none" stroke="#ffe3ae" stroke-width="2.6" stroke-linecap="round"/>',
+P29:'<path d="M17 10a7 6 0 0 1 14 0" fill="none" stroke="#2a1545" stroke-width="2.6"/><path d="M13 16l4-6h14l4 6Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="16" width="20" height="24" rx="3" fill="#ffd94d" stroke="#2a1545" stroke-width="2"/><path d="M24 21q4.5 5.5 0 11-4.5-5.5 0-11Z" fill="#f5821f"/><path d="M20 16v24M28 16v24" stroke="#4b237a" stroke-width="2.2"/><path d="M12 40h24l2 5H10Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/>',
+P30:'<path d="M5 17Q24 9 43 17q-1 14-11 17-5-4-8-4t-8 4Q6 31 5 17Z" fill="#5e2f96" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="21" rx="5" ry="3" fill="#fff6e3" transform="rotate(-8 16 21)"/><ellipse cx="32" cy="21" rx="5" ry="3" fill="#fff6e3" transform="rotate(8 32 21)"/><path d="M8 15q16-6 32 0" fill="none" stroke="#ffb347" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="14" r="2.4" fill="#ffb347"/><path d="M13 30q3 2 6 0M29 30q3 2 6 0" fill="none" stroke="#ffb347" stroke-width="1.8" stroke-linecap="round"/><path d="M5 19q-3 8 1 14M43 19q3 8-1 14" fill="none" stroke="#f5821f" stroke-width="2" stroke-linecap="round"/>',
+P31:'<path d="M8 12q16-7 32 0-2 6-8 7H16q-6-1-8-7Z" fill="#c93b4a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M13 18q1 14 6 22 3-9 2-21Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M35 18q-1 14-6 22-3-9-2-21Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M21.5 19h5l-1 6h-3Z" fill="#ffffff" stroke="#2a1545" stroke-width="1.6" stroke-linejoin="round"/>',
+P32:'<g fill="none" stroke-linecap="round"><path d="M13 6q7 16 2 36" stroke="#2a1545" stroke-width="8"/><path d="M25 4q7 17 2 38" stroke="#2a1545" stroke-width="8"/><path d="M37 6q7 16 2 36" stroke="#2a1545" stroke-width="8"/><path d="M13 6q7 16 2 36" stroke="#f5821f" stroke-width="4.6"/><path d="M25 4q7 17 2 38" stroke="#ffb347" stroke-width="4.6"/><path d="M37 6q7 16 2 36" stroke="#f5821f" stroke-width="4.6"/></g>'
+};
+function iconSVG(code){
+  return '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + (ICONS[code] || "") + '</svg>';
+}
+function coordOf(index){ return COLS[index % 8] + (Math.floor(index / 8) + 1); }
+
+/* ---------- exact layout count with BigInt: 64! / (2!^32) ---------- */
+(function showCount(){
+  var fact = 1n;
+  for (var i = 2n; i <= 64n; i++) fact *= i;
+  var layouts = fact / (2n ** 32n);
+  var text = layouts.toString();
+  document.getElementById("layout-count").textContent = text;
+  var approx = (Number(text.slice(0, 4)) / 1000).toFixed(3);
+  document.getElementById("count-summary").innerHTML =
+    "That is an <strong>" + text.length + "-digit</strong> number, approximately " + approx +
+    " &times; 10<sup>" + (text.length - 1) + "</sup>.";
+})();
+
+/* ---------- seeded RNG: xmur3 hash + mulberry32 ---------- */
+function xmur3(str){
+  var h = 1779033703 ^ str.length;
+  for (var i = 0; i < str.length; i++){
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return function(){
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^= h >>> 16) >>> 0;
+  };
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function rngFromSeed(seedText){ return mulberry32(xmur3(String(seedText))()); }
+
+function randomBoard(rng){
+  var deck = [];
+  PIECES.forEach(function(p){ deck.push(p.code); deck.push(p.code); });
+  for (var i = deck.length - 1; i > 0; i--){
+    var j = Math.floor(rng() * (i + 1));
+    var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+  }
+  return deck;
+}
+
+/* Enumerate layouts in deterministic pair-placement order:
+   place P01, then P02, ... P32, each into a pair of still-empty cells
+   taken in cell order (A1..H8), depth-first. Capped by the caller. */
+function enumerateBoards(cap){
+  var board = new Array(64).fill(null);
+  var out = [];
+  function rec(pair){
+    if (out.length >= cap) return;
+    if (pair > 32){ out.push(board.slice()); return; }
+    var empty = [];
+    for (var i = 0; i < 64; i++) if (board[i] === null) empty.push(i);
+    var code = PIECES[pair - 1].code;
+    for (var a = 0; a < empty.length; a++){
+      for (var b = a + 1; b < empty.length; b++){
+        board[empty[a]] = code; board[empty[b]] = code;
+        rec(pair + 1);
+        board[empty[a]] = null; board[empty[b]] = null;
+        if (out.length >= cap) return;
+      }
+    }
+  }
+  rec(1);
+  return out;
+}
+
+function validateBoard(board){
+  if (!board || board.length !== 64) return false;
+  var counts = {};
+  for (var i = 0; i < 64; i++){
+    if (!PIECE_BY_CODE[board[i]]) return false;
+    counts[board[i]] = (counts[board[i]] || 0) + 1;
+  }
+  return PIECES.every(function(p){ return counts[p.code] === 2; });
+}
+
+/* ---------- state ---------- */
+var mode = "random";
+var currentBoards = [];       /* arrays of 64 codes */
+var currentMeta = "";         /* description line for copy text */
+var blankCells = new Array(64).fill(null);
+var blankTool = null;         /* code, "clear", or null = select/type */
+var blankSelected = null;     /* index */
+
+var statusEl = document.getElementById("status");
+function setStatus(html){ statusEl.innerHTML = html; }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+/* ---------- board rendering ---------- */
+function boardGridHTML(board, boardIndex, interactive){
+  var html = '<div class="board-grid" role="grid" aria-label="8 by 8 board, columns A to H, rows 1 to 8">';
+  html += '<span class="coord" aria-hidden="true"></span>';
+  for (var c = 0; c < 8; c++) html += '<span class="coord" aria-hidden="true">' + COLS[c] + '</span>';
+  for (var r = 0; r < 8; r++){
+    html += '<span class="coord" aria-hidden="true">' + (r + 1) + '</span>';
+    for (var col = 0; col < 8; col++){
+      var i = r * 8 + col;
+      var code = board[i];
+      var coord = coordOf(i);
+      if (code){
+        var piece = PIECE_BY_CODE[code];
+        html += '<button type="button" class="cell" data-board="' + boardIndex + '" data-index="' + i +
+          '" data-code="' + code + '" aria-pressed="false" aria-label="' + coord + ': ' + code + ' ' + esc(piece.name) + '">' +
+          iconSVG(code) + '<span class="code">' + code + '</span></button>';
+      } else {
+        html += '<button type="button" class="cell empty" data-board="' + boardIndex + '" data-index="' + i +
+          '" aria-label="' + coord + ': empty"><span class="code">&middot;</span></button>';
+      }
+    }
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderBoards(boards, titles, metaLine){
+  var container = document.getElementById("boards");
+  container.className = boards.length > 1 ? "multi" : "";
+  var html = "";
+  boards.forEach(function(board, bi){
+    var ok = validateBoard(board);
+    html += '<article class="board">' +
+      '<div class="board-head"><div><h3 class="board-title">' + esc(titles[bi]) + '</h3>' +
+      '<div class="board-meta">' + esc(metaLine) + '</div></div>' +
+      '<span class="valid-badge">' + (ok ? "&#10003; 32 pairs, each exactly twice" : "&#9888; check this board") + '</span></div>' +
+      boardGridHTML(board, bi, true) +
+      '<p class="pair-info" id="pair-info-' + bi + '">Tap any card to highlight its matching pair.</p>' +
+      '<div class="actions" style="justify-content:center"><button type="button" class="btn secondary small-btn copy-one" data-board="' + bi + '">Copy this board as text</button></div>' +
+      '</article>';
+  });
+  container.innerHTML = html;
+  container.querySelectorAll(".cell[data-code]").forEach(function(cell){
+    cell.addEventListener("click", function(){ highlightPair(cell); });
+  });
+  container.querySelectorAll(".copy-one").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var bi = Number(btn.getAttribute("data-board"));
+      copyText(boardText(currentBoards[bi], titles[bi]), "Board " + (bi + 1) + " copied as text.");
+    });
+  });
+}
+
+function highlightPair(cell){
+  var bi = cell.getAttribute("data-board");
+  var code = cell.getAttribute("data-code");
+  var boardEl = cell.closest(".board");
+  var wasHighlighted = cell.classList.contains("highlight");
+  boardEl.querySelectorAll(".cell.highlight").forEach(function(c){
+    c.classList.remove("highlight"); c.setAttribute("aria-pressed", "false");
+  });
+  var info = document.getElementById("pair-info-" + bi);
+  if (wasHighlighted){
+    info.textContent = "Tap any card to highlight its matching pair.";
+    return;
+  }
+  var spots = [];
+  boardEl.querySelectorAll('.cell[data-code="' + code + '"]').forEach(function(c){
+    c.classList.add("highlight"); c.setAttribute("aria-pressed", "true");
+    spots.push(coordOf(Number(c.getAttribute("data-index"))));
+  });
+  var piece = PIECE_BY_CODE[code];
+  info.innerHTML = "<strong>" + code + " " + esc(piece.name) + "</strong> &mdash; the pair lives at <strong>" +
+    spots.join("</strong> and <strong>") + "</strong>.";
+}
+
+/* ---------- text export ---------- */
+function boardText(board, title){
+  var lines = [title, "    " + COLS.split("").join("   ")];
+  for (var r = 0; r < 8; r++){
+    var row = [];
+    for (var c = 0; c < 8; c++){
+      var code = board[r * 8 + c];
+      row.push(code ? code : "___");
+    }
+    lines.push((r + 1) + "   " + row.join(" "));
+  }
+  return lines.join("\n");
+}
+function allBoardsText(){
+  if (mode === "blank"){
+    return "Halloween Puzzle Expert — blank tracking chart\n" + boardText(blankCells, "Tracking chart (A-H, 1-8)") +
+      "\n\n" + legendText();
+  }
+  var parts = ["Halloween Puzzle Expert — " + currentMeta];
+  currentBoards.forEach(function(board, i){
+    parts.push(boardText(board, "Board " + (i + 1)));
+  });
+  parts.push(legendText());
+  return parts.join("\n\n");
+}
+function legendText(){
+  return "Legend:\n" + PIECES.map(function(p){
+    return "  " + p.code + " = " + p.name + (p.confirmed ? "" : " (placeholder motif: " + p.motif + ")");
+  }).join("\n");
+}
+function copyText(text, doneMessage){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    setStatus(ok ? "<strong>" + esc(doneMessage) + "</strong>"
+      : "Copy was blocked here &mdash; download the index.html and open it in a browser, where copy works.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      setStatus("<strong>" + esc(doneMessage) + "</strong>");
+    }, fallback);
+  } else fallback();
+}
+
+/* ---------- generate ---------- */
+function clampedCount(){
+  var input = document.getElementById("board-count");
+  var n = Math.floor(Number(input.value));
+  if (!isFinite(n) || n < 1) n = 1;
+  if (n > 50) n = 50;
+  input.value = n;
+  return n;
+}
+function generate(){
+  var n = clampedCount();
+  if (mode === "random"){
+    var seedInput = document.getElementById("seed").value.trim();
+    var seedUsed = seedInput || ("random-" + Math.random().toString(36).slice(2, 9));
+    var rng = rngFromSeed(seedUsed);
+    currentBoards = [];
+    for (var i = 0; i < n; i++) currentBoards.push(randomBoard(rng));
+    currentMeta = n + " random board" + (n > 1 ? "s" : "") + ", seed \"" + seedUsed + "\"";
+    var titles = currentBoards.map(function(_, i){ return "Random board " + (i + 1); });
+    renderBoards(currentBoards, titles, "Seed: " + seedUsed);
+    var allOk = currentBoards.every(validateBoard);
+    setStatus("<strong>Generated " + n + " random board" + (n > 1 ? "s" : "") + "</strong> with seed <strong>" +
+      esc(seedUsed) + "</strong>" + (seedInput ? "" : " (type that seed in to reproduce these exact boards)") +
+      ". " + (allOk ? "Every board checked: all 32 codes appear exactly twice." : "Warning: a board failed validation."));
+  } else if (mode === "enumerate"){
+    currentBoards = enumerateBoards(n);
+    currentMeta = "first " + n + " board" + (n > 1 ? "s" : "") + " in pair-placement order (capped at " + n + ")";
+    var titles2 = currentBoards.map(function(_, i){ return "Enumerated board " + (i + 1); });
+    renderBoards(currentBoards, titles2, "Pair-placement order, capped");
+    setStatus("<strong>Showing the first " + n + " layout" + (n > 1 ? "s" : "") + "</strong> in deterministic " +
+      "pair-placement order (P01 placed first, then P02, and so on). Enumeration is capped at 50 boards here: " +
+      "the full list of 64!/(2!^32) layouts cannot be written down. Early boards look near-identical because " +
+      "only the last-placed pairs move first.");
+  }
+}
+
+/* ---------- blank tracking chart ---------- */
+function blankCounts(){
+  var counts = {};
+  blankCells.forEach(function(code){ if (code) counts[code] = (counts[code] || 0) + 1; });
+  return counts;
+}
+function renderBlank(){
+  var counts = blankCounts();
+  var container = document.getElementById("blank-board");
+  var html = '<article class="board"><div class="board-head"><div>' +
+    '<h3 class="board-title">Blank tracking chart</h3>' +
+    '<div class="board-meta">Columns A&ndash;H, rows 1&ndash;8 &middot; mark each card as you flip it</div></div>' +
+    '<span class="valid-badge">' + blankCells.filter(Boolean).length + ' / 64 cells marked</span></div>' +
+    boardGridHTML(blankCells, "blank", false) +
+    '<p class="pair-info" id="blank-info">Green outline = both cells of that pair are known.</p></article>';
+  container.innerHTML = html;
+  container.querySelectorAll(".cell").forEach(function(cell){
+    var i = Number(cell.getAttribute("data-index"));
+    var code = blankCells[i];
+    if (code && counts[code] === 2) cell.classList.add("paired");
+    if (i === blankSelected) cell.classList.add("selected");
+    cell.addEventListener("click", function(){ blankCellClicked(i); });
+  });
+  /* palette counters */
+  document.querySelectorAll(".palette-btn[data-code]").forEach(function(btn){
+    var code = btn.getAttribute("data-code");
+    var n = counts[code] || 0;
+    btn.querySelector(".placed").textContent = n + "/2";
+    btn.classList.toggle("complete", n === 2);
+    btn.classList.toggle("over", n > 2);
+  });
+  var over = PIECES.filter(function(p){ return (counts[p.code] || 0) > 2; });
+  var info = document.getElementById("blank-info");
+  if (over.length){
+    info.innerHTML = "<strong>Careful:</strong> " + over.map(function(p){ return p.code; }).join(", ") +
+      " placed more than twice &mdash; a pair only has two cards.";
+  }
+  document.getElementById("selected-cell-label").textContent =
+    blankSelected === null ? "(none selected)" : "(cell " + coordOf(blankSelected) + ")";
+}
+function blankCellClicked(i){
+  blankSelected = i;
+  if (blankTool === "clear"){
+    blankCells[i] = null;
+    setStatus("Cleared cell <strong>" + coordOf(i) + "</strong>.");
+  } else if (blankTool){
+    if (blankCells[i] === blankTool){
+      blankCells[i] = null;
+      setStatus("Removed <strong>" + blankTool + "</strong> from <strong>" + coordOf(i) + "</strong>.");
+    } else {
+      blankCells[i] = blankTool;
+      var n = blankCounts()[blankTool] || 0;
+      setStatus("Placed <strong>" + blankTool + " " + esc(PIECE_BY_CODE[blankTool].name) + "</strong> at <strong>" +
+        coordOf(i) + "</strong> (" + n + " of 2 placed" + (n === 2 ? " &mdash; pair complete" : "") + ").");
+    }
+  } else {
+    var code = blankCells[i];
+    setStatus("Selected cell <strong>" + coordOf(i) + "</strong>" +
+      (code ? " (currently <strong>" + code + " " + esc(PIECE_BY_CODE[code].name) + "</strong>)" : " (empty)") +
+      ". Pick a piece from the palette, or type a code below.");
+    var input = document.getElementById("type-code");
+    input.value = code || "";
+  }
+  renderBlank();
+}
+function buildPalette(){
+  var palette = document.getElementById("palette");
+  var html = '<button type="button" class="palette-btn tool-clear" data-tool="clear" aria-pressed="false">' +
+    '<span style="font-size:1.3rem;line-height:1" aria-hidden="true">&#9003;</span><span class="code">CLEAR CELL</span></button>';
+  PIECES.forEach(function(p){
+    html += '<button type="button" class="palette-btn" data-code="' + p.code + '" aria-pressed="false" ' +
+      'aria-label="Place ' + p.code + ' ' + esc(p.name) + '">' + iconSVG(p.code) +
+      '<span class="code">' + p.code + '</span><span class="placed">0/2</span></button>';
+  });
+  palette.innerHTML = html;
+  palette.querySelectorAll(".palette-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var tool = btn.getAttribute("data-tool") || btn.getAttribute("data-code");
+      blankTool = (blankTool === tool) ? null : tool;
+      palette.querySelectorAll(".palette-btn").forEach(function(b){
+        var t = b.getAttribute("data-tool") || b.getAttribute("data-code");
+        b.setAttribute("aria-pressed", t === blankTool ? "true" : "false");
+      });
+      if (blankTool === "clear") setStatus("<strong>Clear cell</strong> selected &mdash; tap cells to wipe them.");
+      else if (blankTool) setStatus("Placing <strong>" + blankTool + " " + esc(PIECE_BY_CODE[blankTool].name) +
+        "</strong> &mdash; tap two cells to mark the pair. Tap the palette piece again to put it down.");
+      else setStatus("Palette piece put down. Tap a cell to select it, then type a code.");
+    });
+  });
+}
+function applyTypedCode(){
+  if (blankSelected === null){
+    setStatus("Select a cell on the chart first, then type its code.");
+    return;
+  }
+  var raw = document.getElementById("type-code").value.trim();
+  if (!raw){
+    blankCells[blankSelected] = null;
+    setStatus("Cleared cell <strong>" + coordOf(blankSelected) + "</strong>.");
+    renderBlank();
+    return;
+  }
+  var code = null;
+  var m = raw.toUpperCase().match(/^P?0*(\d{1,2})$/);
+  if (m){
+    var num = Number(m[1]);
+    if (num >= 1 && num <= 32) code = PIECES[num - 1].code;
+  }
+  if (!code){
+    var lower = raw.toLowerCase();
+    var found = PIECES.filter(function(p){
+      return p.name.toLowerCase() === lower || p.motif.toLowerCase() === lower;
+    })[0] || PIECES.filter(function(p){
+      return p.name.toLowerCase().indexOf(lower) === 0 && p.confirmed;
+    })[0];
+    if (found) code = found.code;
+  }
+  if (!code){
+    setStatus("Couldn&rsquo;t read &ldquo;" + esc(raw) + "&rdquo; &mdash; use a code from <strong>P01</strong> to <strong>P32</strong>, or a confirmed name like Ghost.");
+    return;
+  }
+  blankCells[blankSelected] = code;
+  var n = blankCounts()[code] || 0;
+  setStatus("Placed <strong>" + code + " " + esc(PIECE_BY_CODE[code].name) + "</strong> at <strong>" +
+    coordOf(blankSelected) + "</strong> (" + n + " of 2 placed).");
+  renderBlank();
+}
+
+/* ---------- legend ---------- */
+function buildLegend(){
+  document.getElementById("legend").innerHTML = PIECES.map(function(p){
+    return '<div class="legend-item"><span class="swatch">' + iconSVG(p.code) + '</span>' +
+      '<span><span class="code">' + p.code + '</span><br><span class="name">' + esc(p.name) + '</span><br>' +
+      '<span class="note">' + (p.confirmed ? "Confirmed piece &middot; 2 cards"
+        : "Unconfirmed &middot; placeholder motif: " + esc(p.motif)) + '</span></span></div>';
+  }).join("");
+}
+
+/* ---------- mode switching ---------- */
+var MODE_NOTES = {
+  random: "Random valid boards: the 32 pairs shuffled onto the 64 cells, so every code appears exactly twice. " +
+    "Add a seed (any text) and the same seed always reproduces the same boards — handy for challenging a friend to the identical layout.",
+  enumerate: "The first boards in deterministic pair-placement order: P01 is placed into the first pair of empty cells, " +
+    "then P02, and so on to P32, walking every combination depth-first. Capped at 50 boards — enumerating all " +
+    "64!/(2!^32) layouts is physically impossible, so this stops where you tell it to."
+};
+function setMode(next){
+  mode = next;
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.setAttribute("aria-selected", tab.getAttribute("data-mode") === next ? "true" : "false");
+  });
+  var isBlank = next === "blank";
+  document.getElementById("gen-controls").hidden = isBlank;
+  document.getElementById("blank-controls").hidden = !isBlank;
+  document.getElementById("boards").hidden = isBlank;
+  document.getElementById("blank-board").hidden = !isBlank;
+  document.getElementById("seed-field").hidden = next !== "random";
+  if (!isBlank) document.getElementById("mode-note").textContent = MODE_NOTES[next];
+  if (isBlank){
+    renderBlank();
+    setStatus("Blank tracking chart ready. Pick a piece from the palette, then tap cells to place it.");
+  } else {
+    generate();
+  }
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click", function(){ setMode(tab.getAttribute("data-mode")); });
+});
+document.getElementById("generate").addEventListener("click", generate);
+document.getElementById("seed").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); generate(); }
+});
+document.getElementById("board-count").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); generate(); }
+});
+document.getElementById("apply-code").addEventListener("click", applyTypedCode);
+document.getElementById("type-code").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); applyTypedCode(); }
+});
+document.getElementById("clear-chart").addEventListener("click", function(){
+  blankCells = new Array(64).fill(null);
+  blankSelected = null;
+  document.getElementById("type-code").value = "";
+  renderBlank();
+  setStatus("Chart cleared &mdash; a fresh Expert board awaits.");
+});
+document.getElementById("copy-all").addEventListener("click", function(){
+  copyText(allBoardsText(), mode === "blank" ? "Tracking chart copied as text." : "Board(s) copied as text, legend included.");
+});
+document.getElementById("print").addEventListener("click", function(){
+  var on = document.body.classList.toggle("print-view");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+  this.textContent = on ? "Exit clean paper view" : "Clean paper view";
+  setStatus(on
+    ? "<strong>Clean paper view on.</strong> Use your browser or device print command (Ctrl+P / Cmd+P, or Share &rarr; Print) to print or save a PDF &mdash; controls are hidden and the boards sit on white. Tap <strong>Exit clean paper view</strong> to come back."
+    : "Clean paper view off &mdash; back to the haunted house.");
+  if (on) document.getElementById(mode === "blank" ? "blank-board" : "boards").scrollIntoView({ block: "start" });
+});
+document.getElementById("download").addEventListener("click", function(){
+  var clone = document.documentElement.cloneNode(true);
+  var cloneBody = clone.querySelector("body"); if (cloneBody) cloneBody.classList.remove("print-view");
+  var cloneHeader = clone.querySelector("site-header"); if (cloneHeader) cloneHeader.innerHTML = "";
+  var boards = clone.querySelector("#boards"); if (boards) boards.innerHTML = "";
+  var blank = clone.querySelector("#blank-board"); if (blank) blank.innerHTML = "";
+  var legend = clone.querySelector("#legend"); if (legend) legend.innerHTML = "";
+  var palette = clone.querySelector("#palette"); if (palette) palette.innerHTML = "";
+  var status = clone.querySelector("#status"); if (status) status.textContent = "Ready when you are.";
+  var html = "<!doctype html>\n" + clone.outerHTML;
+  var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = "index.html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  setStatus("<strong>index.html downloaded.</strong> Upload it to your GitHub repository with <span class=\"mono\">serviceworker.js</span> in the same folder for offline use, and enable Pages &mdash; steps are below.");
+});
+
+/* ---------- offline (Warren's maps pattern) ----------
+   Registers serviceworker.js from this page's own folder, exactly as on
+   Warren's maps: a copy of the service worker lives in each page folder.
+   Guarded so previews and file:// opens simply skip it instead of
+   erroring; the generator itself needs no connection either way. */
+var offlineReady = false;
+function renderOfflineStatus(){
+  var pill = document.getElementById("offline-status");
+  var text = document.getElementById("offline-status-text");
+  if (!pill || !text) return;
+  if (!navigator.onLine){
+    pill.classList.add("is-offline");
+    text.textContent = "Offline — no problem, the generator keeps working.";
+  } else {
+    pill.classList.remove("is-offline");
+    text.textContent = offlineReady
+      ? "Online — saved for offline use."
+      : "Online — works offline after your first visit.";
+  }
+}
+window.addEventListener("online", renderOfflineStatus);
+window.addEventListener("offline", renderOfflineStatus);
+renderOfflineStatus();
+if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("serviceworker.js").then(function(){
+      return navigator.serviceWorker.ready;
+    }).then(function(){
+      offlineReady = true;
+      renderOfflineStatus();
+    }).catch(function(){
+      /* No serviceworker.js beside this copy (preview or download):
+         stay quiet — the page still works, it just is not saved. */
+    });
+  });
+}
+
+/* ---------- init ---------- */
+buildLegend();
+buildPalette();
+setMode("random");
+</script>
+</body>
+</html>
