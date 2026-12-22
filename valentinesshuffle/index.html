@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Valentine's Shuffle — a Valentine's Day memory matching game. Flip the cards, find the pairs, follow your heart." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e91e63' d='M32 56S7 39 7 22C7 14 13 8 20 8c5 0 10 3 12 8 2-5 7-8 12-8 7 0 13 6 13 14 0 17-25 34-25 34z'/%3E%3C/svg%3E" />
+<title>Valentine's Shuffle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --plum:#2a091d; --wine:#4a0e2e; --rose:#e91e63; --pink:#ff5d8f;
+    --blush:#ffd6e0; --cream:#fff6ec; --gold:#f6c453; --ink:#571c36;
+    --cols:4; --board-max:520px;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; min-height:100vh; color:var(--cream);
+    font-family:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(255,93,143,.35), transparent 60%),
+      radial-gradient(800px 520px at 90% 0%, rgba(246,196,83,.16), transparent 55%),
+      radial-gradient(1000px 700px at 50% 115%, rgba(233,30,99,.28), transparent 60%),
+      linear-gradient(165deg, var(--plum) 0%, var(--wine) 55%, #360a24 100%);
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    overflow-x:hidden;
+  }
+  site-header{ display:block; position:relative; z-index:20; }
+
+  /* Falling petals */
+  #petals{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .petal{
+    position:absolute; top:-4vh; border-radius:90% 4px 90% 4px;
+    background:linear-gradient(135deg, rgba(255,182,201,.85), rgba(255,93,143,.55));
+    animation:fall linear infinite; will-change:transform, opacity;
+  }
+  @keyframes fall{
+    0%{ transform:translate3d(0,-4vh,0) rotate(0deg); opacity:0; }
+    8%{ opacity:.75; }
+    50%{ transform:translate3d(3.5vw,52vh,0) rotate(200deg); }
+    92%{ opacity:.6; }
+    100%{ transform:translate3d(-2vw,108vh,0) rotate(380deg); opacity:0; }
+  }
+
+  main{ position:relative; z-index:1; max-width:860px; margin:0 auto; padding:10px 14px 26px; }
+
+  .hero{ text-align:center; padding:14px 6px 4px; }
+  .hero h1{
+    margin:0; font-family:"Great Vibes", cursive; font-weight:400;
+    font-size:clamp(3rem, 11vw, 4.9rem); line-height:1.08;
+    background:linear-gradient(92deg,#ffd6e0 0%,#ff8fab 38%,#ff5d8f 62%,#f6c453 105%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 3px 14px rgba(233,30,99,.45));
+  }
+  .hero p{ margin:2px 0 0; font-size:clamp(.95rem,3.4vw,1.08rem); font-weight:700; color:#f7c9d8; }
+  .hero .rule{ display:flex; align-items:center; gap:10px; max-width:340px; margin:12px auto 2px; color:var(--pink); }
+  .hero .rule::before,.hero .rule::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(255,143,171,.7),transparent); }
+  .hero .rule span{ font-size:.95rem; }
+
+  /* Mode selector */
+  .modes{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0 12px; }
+  .modes button{
+    min-height:44px; padding:9px 16px; border-radius:999px; cursor:pointer;
+    border:1.5px solid rgba(255,182,201,.45); background:rgba(255,255,255,.07);
+    color:var(--blush); font:inherit; font-weight:800; font-size:.95rem;
+    transition:background .18s, color .18s, border-color .18s, transform .12s;
+  }
+  .modes button small{ display:block; font-size:.68rem; font-weight:700; opacity:.8; letter-spacing:.02em; }
+  .modes button:hover{ border-color:var(--pink); transform:translateY(-1px); }
+  .modes button[aria-pressed="true"]{
+    background:linear-gradient(135deg,#ff5d8f,#e91e63); color:#fff; border-color:#ffb3c9;
+    box-shadow:0 6px 20px rgba(233,30,99,.45);
+  }
+
+  /* Stats + actions */
+  .bar{
+    display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:8px;
+    max-width:720px; margin:0 auto 6px;
+  }
+  .stat{
+    min-width:76px; flex:1 1 76px; max-width:118px; text-align:center;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,182,201,.28);
+    border-radius:14px; padding:7px 6px 6px;
+  }
+  .stat b{ display:block; font-size:1.22rem; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .stat span{ font-size:.66rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#f0a9c0; }
+  .actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:8px 0 4px; }
+  .actions button{
+    min-height:44px; padding:9px 18px; border-radius:999px; cursor:pointer; font:inherit;
+    font-weight:900; font-size:.95rem; border:1.5px solid transparent;
+    transition:transform .12s, box-shadow .18s, background .18s;
+  }
+  .actions button:hover{ transform:translateY(-1px); }
+  .actions button:disabled{ opacity:.45; cursor:default; transform:none; }
+  #newGameBtn{ background:linear-gradient(135deg,#f6c453,#f59e42); color:#4a2403; box-shadow:0 6px 18px rgba(246,196,83,.3); }
+  #peekBtn,#soundBtn{ background:rgba(255,255,255,.08); color:var(--blush); border-color:rgba(255,182,201,.45); }
+  button:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+
+  #message{ text-align:center; min-height:1.5em; margin:6px 0 10px; font-weight:800; color:#ffd9e4; }
+
+  /* Progress hearts */
+  .progress{ max-width:var(--board-max); margin:0 auto 12px; height:10px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; border:1px solid rgba(255,182,201,.25); }
+  .progress i{ display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#ff8fab,#e91e63,#f6c453); transition:width .45s ease; }
+
+  /* Board */
+  #board{
+    display:grid; grid-template-columns:repeat(var(--cols), 1fr);
+    gap:clamp(5px, 1.4vw, 10px);
+    width:min(96vw, var(--board-max)); margin:0 auto;
+  }
+  .card{
+    appearance:none; border:0; padding:0; margin:0; background:none; cursor:pointer;
+    aspect-ratio:1/1; perspective:640px; -webkit-tap-highlight-color:transparent;
+    font:inherit;
+  }
+  .card .inner{
+    position:relative; display:block; width:100%; height:100%;
+    transform-style:preserve-3d; transition:transform .45s cubic-bezier(.34,1.3,.5,1);
+  }
+  .card.flipped .inner{ transform:rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border-radius:14%; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden;
+  }
+  .face.back{
+    background:
+      radial-gradient(circle at 22% 20%, rgba(255,255,255,.35) 0 5%, transparent 6%),
+      radial-gradient(circle at 80% 78%, rgba(255,255,255,.22) 0 5%, transparent 6%),
+      radial-gradient(circle at 78% 22%, rgba(255,255,255,.18) 0 4%, transparent 5%),
+      radial-gradient(circle at 20% 80%, rgba(255,255,255,.18) 0 4%, transparent 5%),
+      linear-gradient(150deg,#ff7aa5 0%,#e91e63 55%,#b3124f 100%);
+    border:2px solid rgba(255,214,224,.85);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.22), 0 5px 14px rgba(0,0,0,.35);
+    color:#fff;
+  }
+  .face.back svg{ width:52%; height:52%; filter:drop-shadow(0 2px 5px rgba(90,0,40,.45)); }
+  .card:hover .face.back{ border-color:#fff; }
+  .face.front{
+    transform:rotateY(180deg);
+    background:linear-gradient(160deg,#fffaf2,#ffe9f0);
+    border:2px solid #f3b8cb;
+    box-shadow:0 5px 14px rgba(0,0,0,.3);
+    padding:7%;
+  }
+  .face.front svg{ width:86%; height:86%; max-height:100%; }
+  .face.front .label{
+    font-size:clamp(.55rem, 1.9vw, .78rem); font-weight:900; color:var(--ink);
+    line-height:1; margin-top:2px; letter-spacing:.01em; white-space:nowrap;
+  }
+  body[data-mode="hard"] .face.front .label,
+  body[data-mode="expert"] .face.front .label{ display:none; }
+  .card.matched{ cursor:default; }
+  .card.matched .face.front{
+    background:linear-gradient(160deg,#ffe3ec,#ffc9da);
+    border-color:var(--pink);
+    box-shadow:0 0 0 2px rgba(255,93,143,.55), 0 0 18px rgba(255,93,143,.65);
+    animation:pop .45s ease;
+  }
+  @keyframes pop{ 0%{ transform:rotateY(180deg) scale(1);} 45%{ transform:rotateY(180deg) scale(1.1);} 100%{ transform:rotateY(180deg) scale(1);} }
+  .card.shake .inner{ animation:shake .4s ease; }
+  @keyframes shake{
+    0%,100%{ transform:rotateY(180deg) translateX(0);} 25%{ transform:rotateY(180deg) translateX(-4px);}
+    55%{ transform:rotateY(180deg) translateX(4px);} 80%{ transform:rotateY(180deg) translateX(-2px);}
+  }
+
+  .combos{ text-align:center; margin:16px auto 0; max-width:640px; color:#eec3d2; font-size:.9rem; font-weight:700; }
+  .howto{ text-align:center; margin:6px auto 0; max-width:640px; color:#d9a7ba; font-size:.88rem; }
+  footer{ text-align:center; margin-top:22px; color:#d9a7ba; font-size:.9rem; line-height:1.6; }
+  footer a{ color:var(--gold); font-weight:800; text-decoration:none; padding:6px 2px; }
+  footer a:hover{ text-decoration:underline; }
+
+  /* Win overlay */
+  #winOverlay{
+    position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+    background:rgba(26,4,17,.72); backdrop-filter:blur(4px); padding:18px;
+    padding-bottom:max(18px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  #winOverlay.show{ display:flex; }
+  .win-panel{
+    position:relative; overflow:hidden; text-align:center; max-width:420px; width:100%;
+    background:linear-gradient(165deg,#fffaf2,#ffe3ec); color:var(--ink);
+    border-radius:26px; padding:30px 26px 26px; border:2px solid #ffb3c9;
+    box-shadow:0 24px 60px rgba(0,0,0,.5); animation:rise .45s cubic-bezier(.34,1.4,.5,1);
+  }
+  @keyframes rise{ from{ transform:translateY(26px) scale(.96); opacity:0;} to{ transform:none; opacity:1;} }
+  .win-panel h2{ font-family:"Great Vibes", cursive; font-weight:400; font-size:3rem; margin:0 0 2px; color:#c21847; line-height:1.1; }
+  .win-panel .hearts{ font-size:1.7rem; letter-spacing:.35em; color:#e91e63; margin:4px 0 8px; }
+  .win-panel .hearts .dim{ color:#e8c3d0; }
+  .win-panel p{ margin:6px 0; font-weight:800; }
+  .win-stats{ display:flex; justify-content:center; gap:10px; margin:14px 0 6px; }
+  .win-stats div{ background:rgba(233,30,99,.08); border:1px solid rgba(233,30,99,.25); border-radius:14px; padding:8px 16px; min-width:92px; }
+  .win-stats b{ display:block; font-size:1.3rem; font-variant-numeric:tabular-nums; }
+  .win-stats span{ font-size:.66rem; font-weight:900; letter-spacing:.09em; text-transform:uppercase; color:#a04a68; }
+  #bestNote{ color:#a04a68; font-size:.92rem; }
+  .win-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:16px; }
+  .win-actions button{
+    min-height:48px; padding:11px 24px; border-radius:999px; cursor:pointer; font:inherit; font-weight:900;
+    border:1.5px solid transparent; transition:transform .12s;
+  }
+  .win-actions button:hover{ transform:translateY(-1px); }
+  #playAgainBtn{ background:linear-gradient(135deg,#ff5d8f,#e91e63); color:#fff; box-shadow:0 8px 22px rgba(233,30,99,.4); }
+  #closeWinBtn{ background:#fff; color:#c21847; border-color:#f3b8cb; }
+  .burst-heart{ position:absolute; top:-8%; color:#ff5d8f; pointer-events:none; animation:burstFall linear forwards; }
+  @keyframes burstFall{ to{ transform:translateY(560px) rotate(300deg); opacity:0; } }
+
+  @media (max-width:560px){
+    .hero{ padding-top:6px; }
+    .hero h1{ font-size:clamp(2.5rem, 13vw, 3.4rem); }
+    .hero .rule{ margin-top:7px; }
+    .modes{ display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+    .modes button{ padding:8px 2px; font-size:.86rem; }
+    .modes button small{ font-size:.6rem; }
+    .stat{ min-width:0; }
+    .actions{ flex-wrap:nowrap; gap:6px; }
+    .actions button{ padding:9px 12px; font-size:.88rem; white-space:nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .petal{ display:none; }
+    .card .inner{ transition:none; }
+    .card.matched .face.front, .card.shake .inner, .win-panel{ animation:none; }
+    .progress i{ transition:none; }
+  }
+</style>
+</head>
+<body data-mode="easy">
+<script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js"></script>
+<site-header></site-header>
+
+<div id="petals" aria-hidden="true"></div>
+
+<main>
+  <div class="hero">
+    <h1>Valentine&rsquo;s Shuffle</h1>
+    <p>Flip the cards, find the pairs, follow your heart.</p>
+    <div class="rule" aria-hidden="true"><span>&#10084;</span></div>
+  </div>
+
+  <div class="modes" role="group" aria-label="Choose difficulty">
+    <button type="button" data-mode="easy" aria-pressed="true">Easy<small>4 &times; 4 &middot; 8 pairs</small></button>
+    <button type="button" data-mode="medium" aria-pressed="false">Medium<small>6 &times; 6 &middot; 18 pairs</small></button>
+    <button type="button" data-mode="hard" aria-pressed="false">Hard<small>6 &times; 8 &middot; 24 pairs</small></button>
+    <button type="button" data-mode="expert" aria-pressed="false">Expert<small>8 &times; 8 &middot; 32 pairs</small></button>
+  </div>
+
+  <div class="bar" aria-label="Game statistics">
+    <div class="stat"><b id="timeVal">0:00</b><span>Time</span></div>
+    <div class="stat"><b id="movesVal">0</b><span>Moves</span></div>
+    <div class="stat"><b id="pairsVal">0 / 8</b><span>Pairs</span></div>
+    <div class="stat"><b id="bestVal">&mdash;</b><span>Best time</span></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="newGameBtn">&#10084; New Shuffle</button>
+    <button type="button" id="peekBtn">Peek (3)</button>
+    <button type="button" id="soundBtn" aria-pressed="true">&#9834; Sound on</button>
+  </div>
+
+  <p id="message" aria-live="polite">Pick a card to begin.</p>
+
+  <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+
+  <section id="board" aria-label="Valentine's Shuffle card board"></section>
+
+  <p class="combos" id="combosText"></p>
+  <p class="howto">Tap two cards to flip them. Match a pair and they stay face up &mdash; miss, and they shuffle back into hiding. Peek shows the whole board for a moment, but costs 3 moves. Keyboard: Tab to a card, Enter to flip, arrow keys to move around the board.</p>
+
+  <footer>
+    Game by Warren Woodhouse<br />
+    &copy;2026 <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>
+  </footer>
+</main>
+
+<div id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="win-panel" id="winPanel">
+    <h2 id="winTitle">A perfect match!</h2>
+    <div class="hearts" id="winHearts" aria-hidden="true"></div>
+    <p id="winLine">Every pair found. Cupid would be proud.</p>
+    <div class="win-stats">
+      <div><b id="winTime">0:00</b><span>Time</span></div>
+      <div><b id="winMoves">0</b><span>Moves</span></div>
+    </div>
+    <p id="bestNote"></p>
+    <div class="win-actions">
+      <button type="button" id="playAgainBtn">&#10084; Play again</button>
+      <button type="button" id="closeWinBtn">Admire the board</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Original inline SVG pieces (32) ---------- */
+  var HEART = "M32 55S8 38.5 8 22.5C8 14.6 13.7 9 20.2 9c4.9 0 9.4 2.8 11.8 7.2C34.4 11.8 38.9 9 43.8 9 50.3 9 56 14.6 56 22.5 56 38.5 32 55 32 55z";
+  function svg(inner){ return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
+  function heart(fill, extra){ return '<path fill="' + fill + '" d="' + HEART + '"' + (extra || '') + '/>'; }
+
+  var PIECES = [
+    { id:"heart", name:"Heart", svg: svg(heart("#e91e63") + '<ellipse cx="21" cy="20" rx="5" ry="8" fill="#fff" opacity=".45" transform="rotate(-24 21 20)"/>') },
+    { id:"rose", name:"Rose", svg: svg('<path d="M32 34v24" stroke="#2e7d4f" stroke-width="4" stroke-linecap="round"/><path d="M32 48c-8 1-13-3-14-10 7-1 13 3 14 10z" fill="#43a35f"/><circle cx="32" cy="22" r="14" fill="#c21847"/><circle cx="25" cy="17" r="8" fill="#e75480"/><circle cx="39" cy="17" r="8" fill="#e75480"/><path d="M32 14a8 8 0 1 1-8 8 6 6 0 1 0 6-6 4 4 0 1 1-4 4" fill="none" stroke="#ffd6e0" stroke-width="2.6" stroke-linecap="round"/>') },
+    { id:"arrow", name:"Cupid Arrow", svg: svg('<g transform="translate(0 4) scale(.82) translate(7 0)">' + heart("#ff5d8f") + '</g><path d="M8 54L50 12" stroke="#c98a1b" stroke-width="4" stroke-linecap="round"/><path d="M50 12l-13 1 8 8z" fill="#f6c453"/><path d="M8 54l3-11 8 8z" fill="#e91e63"/><path d="M14 48l-9 2 6 7z" fill="#ff8fab"/>') },
+    { id:"chocolates", name:"Chocolates", svg: svg('<rect x="11" y="26" width="42" height="27" rx="5" fill="#7a3b2e"/><rect x="8" y="17" width="48" height="13" rx="5" fill="#c21847"/><rect x="29" y="17" width="6" height="36" fill="#f6c453"/><g transform="translate(19.5 12) scale(.4)">' + heart("#fff") + '</g>') },
+    { id:"teddy", name:"Teddy Bear", svg: svg('<circle cx="17" cy="15" r="8" fill="#a9713f"/><circle cx="47" cy="15" r="8" fill="#a9713f"/><circle cx="17" cy="15" r="4" fill="#e8c39a"/><circle cx="47" cy="15" r="4" fill="#e8c39a"/><ellipse cx="32" cy="47" rx="15" ry="13" fill="#b97f47"/><circle cx="32" cy="26" r="15" fill="#c68b52"/><ellipse cx="32" cy="31" rx="7.5" ry="5.5" fill="#f0d3ab"/><circle cx="26.5" cy="23" r="2.2" fill="#33200f"/><circle cx="37.5" cy="23" r="2.2" fill="#33200f"/><ellipse cx="32" cy="29" rx="3" ry="2.2" fill="#6b3f1d"/><g transform="translate(23.5 39) scale(.27)">' + heart("#e91e63") + '</g>') },
+    { id:"ring", name:"Ring", svg: svg('<circle cx="32" cy="40" r="15" fill="none" stroke="#e0a81c" stroke-width="6"/><path d="M32 6l10 10-10 12L22 16z" fill="#bfe9ff" stroke="#7cc4e8" stroke-width="2" stroke-linejoin="round"/><path d="M22 16h20M32 6l-4 10 4 12 4-12z" fill="none" stroke="#7cc4e8" stroke-width="1.8"/>') },
+    { id:"letter", name:"Love Letter", svg: svg('<rect x="8" y="16" width="48" height="34" rx="4" fill="#fff3e0" stroke="#e0a37e" stroke-width="2.5"/><path d="M9 18l23 17 23-17" fill="none" stroke="#e0a37e" stroke-width="2.5"/><g transform="translate(23 27) scale(.29)">' + heart("#e91e63") + '</g>') },
+    { id:"doves", name:"Doves", svg: svg('<g fill="#f4f7fb" stroke="#b9c9dd" stroke-width="2"><path d="M6 44c8-2 14-8 16-16l6-8c1 5 0 9-2 12 5-1 9 1 12 5-6 1-10 4-12 8-6 4-14 3-20-1z"/><path d="M58 44c-8-2-14-8-16-16l-6-8c-1 5 0 9 2 12-5-1-9 1-12 5 6 1 10 4 12 8 6 4 14 3 20-1z" transform="translate(0 10) scale(1 .82)"/></g><circle cx="29" cy="22" r="1.8" fill="#335"/><circle cx="35" cy="38" r="1.8" fill="#335"/><g transform="translate(25.5 2) scale(.22)">' + heart("#ff5d8f") + '</g>') },
+    { id:"cupcake", name:"Cupcake", svg: svg('<path d="M17 34h30l-4 22H21z" fill="#ff8fab"/><path d="M24 34l2 22M32 34v22M40 34l-2 22" stroke="#e75480" stroke-width="2.5"/><circle cx="22" cy="29" r="8" fill="#fff"/><circle cx="42" cy="29" r="8" fill="#fff"/><circle cx="32" cy="22" r="10" fill="#ffd6e0"/><g transform="translate(26.5 2) scale(.18)">' + heart("#c21847") + '</g>') },
+    { id:"balloon", name:"Balloon", svg: svg('<g transform="translate(6 -6) scale(.82)">' + heart("#7b4bb7") + '</g><path d="M32 40c-4 5 4 7 0 12s4 6 0 9" fill="none" stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="23" cy="16" rx="4" ry="7" fill="#fff" opacity=".4" transform="rotate(-24 23 16)"/>') },
+    { id:"key", name:"Heart Key", svg: svg('<circle cx="20" cy="32" r="13" fill="none" stroke="#e0a81c" stroke-width="6"/><g transform="translate(13.5 24.5) scale(.21)">' + heart("#e91e63") + '</g><path d="M32 32h24M48 32v10M56 32v13" stroke="#e0a81c" stroke-width="6" stroke-linecap="round"/>') },
+    { id:"lock", name:"Heart Lock", svg: svg('<path d="M21 28v-6a11 11 0 0 1 22 0v6" fill="none" stroke="#8a93a6" stroke-width="6"/><rect x="14" y="27" width="36" height="30" rx="7" fill="#e75480"/><g transform="translate(23.5 32) scale(.27)">' + heart("#fff") + '</g>') },
+    { id:"candle", name:"Candle", svg: svg('<path d="M32 5c5 7 8 11 8 16a8 8 0 1 1-16 0c0-5 3-9 8-16z" fill="#f59e42"/><path d="M32 14c2.6 3.6 4 5.8 4 8.4a4 4 0 1 1-8 0c0-2.6 1.4-4.8 4-8.4z" fill="#ffe08a"/><rect x="23" y="31" width="18" height="24" rx="3" fill="#fff3e0" stroke="#e8c39a" stroke-width="2"/><path d="M23 36c3 3 6-2 9 1s6-2 9 1v-7H23z" fill="#ffd6e0"/><rect x="16" y="55" width="32" height="4" rx="2" fill="#c98a1b"/>') },
+    { id:"bouquet", name:"Bouquet", svg: svg('<path d="M20 30h24l-7 27H27z" fill="#f2c14e"/><path d="M20 30l12 27 12-27" fill="none" stroke="#d99a26" stroke-width="2.5"/><path d="M32 30L20 16M32 30V12M32 30l12-14" stroke="#2e7d4f" stroke-width="3"/><circle cx="19" cy="15" r="8" fill="#e91e63"/><circle cx="32" cy="11" r="8.5" fill="#ff8fab"/><circle cx="45" cy="15" r="8" fill="#9b5de5"/><circle cx="19" cy="15" r="3" fill="#ffe08a"/><circle cx="32" cy="11" r="3" fill="#fff"/><circle cx="45" cy="15" r="3" fill="#ffe08a"/>') },
+    { id:"champagne", name:"Champagne", svg: svg('<g stroke="#c98a1b" stroke-width="2.5" fill="#ffe3a3"><path d="M12 8h18l-3 18a6.5 6.5 0 0 1-12 0z"/><path d="M34 8h18l-3 18a6.5 6.5 0 0 1-12 0z"/></g><path d="M21 33v17M43 33v17M13 54h16M35 54h16" stroke="#c98a1b" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="16" r="2" fill="#fff"/><circle cx="24" cy="21" r="1.6" fill="#fff"/><circle cx="41" cy="15" r="2" fill="#fff"/><circle cx="46" cy="21" r="1.6" fill="#fff"/><path d="M32 2l1.6 4.4L38 8l-4.4 1.6L32 14l-1.6-4.4L26 8l4.4-1.6z" fill="#ff5d8f"/>') },
+    { id:"strawberry", name:"Strawberry", svg: svg('<path d="M32 58S13 42 13 28c0-8 8-13 19-13s19 5 19 13c0 14-19 30-19 30z" fill="#e63946"/><path d="M32 16c-2-6-8-9-14-8 2 5 6 8 11 9-4-3-10-3-14 0 4 3 10 4 15 2 1 2 3 2 4 0 5 2 11 1 15-2-4-3-10-3-14 0 5-1 9-4 11-9-6-1-12 2-14 8z" fill="#43a35f"/><g fill="#ffe3e3"><ellipse cx="23" cy="30" rx="1.8" ry="2.6"/><ellipse cx="32" cy="27" rx="1.8" ry="2.6"/><ellipse cx="41" cy="30" rx="1.8" ry="2.6"/><ellipse cx="27" cy="40" rx="1.8" ry="2.6"/><ellipse cx="37" cy="40" rx="1.8" ry="2.6"/><ellipse cx="32" cy="49" rx="1.8" ry="2.6"/></g>') },
+    { id:"cherries", name:"Cherries", svg: svg('<path d="M22 34C26 20 36 12 48 8M44 38c0-12 1-22 4-30" fill="none" stroke="#2e7d4f" stroke-width="3.5" stroke-linecap="round"/><path d="M48 8c-8-3-15 0-18 7 7 3 15 0 18-7z" fill="#43a35f"/><circle cx="21" cy="45" r="13" fill="#c21847"/><circle cx="45" cy="48" r="12" fill="#e63946"/><ellipse cx="16" cy="40" rx="3.5" ry="5.5" fill="#fff" opacity=".5" transform="rotate(-24 16 40)"/><ellipse cx="40" cy="43" rx="3" ry="5" fill="#fff" opacity=".5" transform="rotate(-24 40 43)"/>') },
+    { id:"perfume", name:"Perfume", svg: svg('<rect x="25" y="6" width="14" height="10" rx="3" fill="#f6c453"/><rect x="28" y="16" width="8" height="7" fill="#c98a1b"/><rect x="16" y="23" width="32" height="34" rx="9" fill="#ffb3c9" stroke="#e75480" stroke-width="2.5"/><g transform="translate(23.5 30) scale(.27)">' + heart("#c21847") + '</g>') },
+    { id:"necklace", name:"Necklace", svg: svg('<path d="M12 8c2 20 10 30 20 30S50 28 52 8" fill="none" stroke="#e0a81c" stroke-width="3" stroke-dasharray="0.1 6" stroke-linecap="round"/><g transform="translate(21 34) scale(.35)">' + heart("#e91e63") + '</g>') },
+    { id:"bow", name:"Bow", svg: svg('<path d="M30 32L10 16c-4 10-4 22 0 32z" fill="#ff5d8f"/><path d="M34 32l20-16c4 10 4 22 0 32z" fill="#e91e63"/><path d="M28 38l-6 18 9-4 3 6 2-18z" fill="#ff8fab"/><path d="M36 38l6 18-9-4-3 6-2-18z" fill="#f06a96"/><circle cx="32" cy="32" r="7" fill="#c21847"/>') },
+    { id:"kiss", name:"Kiss", svg: svg('<path d="M6 32c7-13 17-16 26-6 9-10 19-7 26 6-7 13-17 18-26 16C23 50 13 45 6 32z" fill="#d90452"/><path d="M6 32c9 3 17 3 26 0 9 3 17 3 26 0-9 4-17 5-26 3-9 2-17 1-26-3z" fill="#8f0336"/><path d="M16 25c4-4 9-5 13-2" fill="none" stroke="#ff8fab" stroke-width="3" stroke-linecap="round"/>') },
+    { id:"music", name:"Love Song", svg: svg('<path d="M42 8v30" stroke="#5b3a8e" stroke-width="5" stroke-linecap="round"/><path d="M42 8c7 1 12 5 13 12-4-4-8-6-13-6z" fill="#9b5de5"/><g transform="translate(17 34) scale(.42)">' + heart("#e91e63") + '</g><circle cx="16" cy="18" r="2.4" fill="#f6c453"/><circle cx="54" cy="34" r="2.4" fill="#f6c453"/>') },
+    { id:"moon", name:"Moonlight", svg: svg('<path d="M44 6a26 26 0 1 0 14 38A21 21 0 0 1 44 6z" fill="#f6c453"/><g transform="translate(33 30) scale(.3)">' + heart("#e91e63") + '</g><path d="M14 12l1.4 3.8L19 17l-3.6 1.2L14 22l-1.4-3.8L9 17l3.6-1.2z" fill="#ff8fab"/>') },
+    { id:"umbrella", name:"Umbrella", svg: svg('<path d="M6 34a26 22 0 0 1 52 0c-5-4-9-4-13 0-4-4-9-4-13 0-4-4-9-4-13 0-4-4-8-4-13 0z" fill="#e75480"/><path d="M32 12v34a7 7 0 0 1-14 0" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><g transform="translate(25 15) scale(.22)">' + heart("#fff") + '</g><circle cx="14" cy="44" r="2.2" fill="#7cc4e8"/><circle cx="52" cy="44" r="2.2" fill="#7cc4e8"/><circle cx="47" cy="54" r="2.2" fill="#7cc4e8"/>') },
+    { id:"gift", name:"Gift", svg: svg('<rect x="13" y="28" width="38" height="28" rx="3" fill="#9b5de5"/><rect x="9" y="19" width="46" height="11" rx="3" fill="#7b4bb7"/><rect x="29" y="19" width="6" height="37" fill="#f6c453"/><path d="M32 19c-9 1-14-3-13-9 6-2 12 2 13 9zm0 0c9 1 14-3 13-9-6-2-12 2-13 9z" fill="#ff5d8f"/>') },
+    { id:"cake", name:"Cake", svg: svg('<path d="M10 26l40-9v30L10 54z" fill="#fff3e0"/><path d="M10 26l40-9v9L10 35z" fill="#ffb3c9"/><path d="M10 42l40-7v6L10 48z" fill="#ff8fab"/><path d="M50 17v30l-8 2V20z" fill="#f2d5b8"/><circle cx="24" cy="20" r="5.5" fill="#c21847"/><path d="M24 15c1-4 4-6 8-6" fill="none" stroke="#2e7d4f" stroke-width="2.5" stroke-linecap="round"/>') },
+    { id:"tulip", name:"Tulip", svg: svg('<path d="M32 34v24" stroke="#2e7d4f" stroke-width="4" stroke-linecap="round"/><path d="M32 52c-9 0-15-6-16-15 8 0 14 6 16 15zm0 0c9 0 15-6 16-15-8 0-14 6-16 15z" fill="#43a35f"/><path d="M19 8c4 5 8 7 13 7s9-2 13-7c2 12-2 24-13 26C21 32 17 20 19 8z" fill="#ff5d8f"/><path d="M32 15v18M24 12c1 8 3 14 8 21M40 12c-1 8-3 14-8 21" fill="none" stroke="#c21847" stroke-width="2.2"/>') },
+    { id:"butterfly", name:"Butterfly", svg: svg('<ellipse cx="18" cy="22" rx="13" ry="10" fill="#9b5de5" transform="rotate(-28 18 22)"/><ellipse cx="46" cy="22" rx="13" ry="10" fill="#ff5d8f" transform="rotate(28 46 22)"/><ellipse cx="20" cy="42" rx="11" ry="9" fill="#c39bd3" transform="rotate(24 20 42)"/><ellipse cx="44" cy="42" rx="11" ry="9" fill="#ff8fab" transform="rotate(-24 44 42)"/><ellipse cx="32" cy="33" rx="4" ry="15" fill="#4a2a5e"/><path d="M30 19C26 12 21 9 16 8M34 19c4-7 9-10 14-11" fill="none" stroke="#4a2a5e" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="22" r="3.4" fill="#fff" opacity=".75"/><circle cx="46" cy="22" r="3.4" fill="#fff" opacity=".75"/>') },
+    { id:"swan", name:"Swan", svg: svg('<path d="M14 50c10 6 28 6 38-3-8 1-14-2-17-8-4-8-1-17 5-22 3-3 2-8-2-9-5-1-9 4-8 9 0 4 2 6 1 10-1 5-6 7-11 8-7 2-9 10-6 15z" fill="#f7fbff" stroke="#b9c9dd" stroke-width="2.5"/><path d="M38 9l9 3-8 4z" fill="#f59e42"/><circle cx="36" cy="12" r="1.8" fill="#335"/><path d="M20 44c6-6 15-7 22-2-6 5-15 6-22 2z" fill="#dcebf7"/><path d="M8 57c6-3 12-3 18 0s12 3 18 0 10-3 14-1" fill="none" stroke="#7cc4e8" stroke-width="3" stroke-linecap="round"/>') },
+    { id:"diamond", name:"Diamond", svg: svg('<path d="M18 12h28l10 14-24 30L8 26z" fill="#bfe9ff" stroke="#5aa9d6" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 26h48M18 12l8 14 6 30M46 12l-8 14-6 30M26 26h12" fill="none" stroke="#5aa9d6" stroke-width="2"/><path d="M14 6l1.2 3.2L18 10l-2.8.8L14 14l-1.2-3.2L10 10l2.8-.8z" fill="#f6c453"/>') },
+    { id:"crown", name:"Crown", svg: svg('<path d="M10 46L7 20l15 11L32 12l10 19 15-11-3 26z" fill="#f6c453" stroke="#d99a26" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="46" width="44" height="8" rx="3" fill="#e0a81c"/><g transform="translate(25.5 30) scale(.21)">' + heart("#e91e63") + '</g><circle cx="17" cy="44" r="3" fill="#9b5de5"/><circle cx="47" cy="44" r="3" fill="#2a9d8f"/>') },
+    { id:"twohearts", name:"Two Hearts", svg: svg('<g transform="translate(-4 6) scale(.78)">' + heart("#ff8fab") + '</g><g transform="translate(17 -4) scale(.78)">' + heart("#c21847") + '</g><ellipse cx="38" cy="13" rx="3.6" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 38 13)"/>') }
+  ];
+
+  var MODES = {
+    easy:   { label:"Easy",   cols:4, rows:4, pairs:8,  max:"520px" },
+    medium: { label:"Medium", cols:6, rows:6, pairs:18, max:"640px" },
+    hard:   { label:"Hard",   cols:6, rows:8, pairs:24, max:"600px" },
+    expert: { label:"Expert", cols:8, rows:8, pairs:32, max:"720px" }
+  };
+
+  var boardEl = document.getElementById("board");
+  var timeEl = document.getElementById("timeVal");
+  var movesEl = document.getElementById("movesVal");
+  var pairsEl = document.getElementById("pairsVal");
+  var bestEl = document.getElementById("bestVal");
+  var msgEl = document.getElementById("message");
+  var progressEl = document.getElementById("progressFill");
+  var combosEl = document.getElementById("combosText");
+  var peekBtn = document.getElementById("peekBtn");
+  var soundBtn = document.getElementById("soundBtn");
+  var overlay = document.getElementById("winOverlay");
+
+  var mode = "easy";
+  var first = null, lock = false, moves = 0, matched = 0, peeks = 3;
+  var started = false, finished = false, startAt = 0, elapsed = 0, timerId = null;
+  var soundOn = true, audioCtx = null;
+
+  /* ---------- Helpers ---------- */
+  function fmtTime(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function combinationsText(pairs){
+    var n = BigInt(pairs * 2), fact = 1n;
+    for (var i = 2n; i <= n; i++) fact *= i;
+    var total = fact / (2n ** BigInt(pairs));
+    var digits = total.toString();
+    var pretty;
+    if (digits.length <= 15){
+      pretty = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    } else {
+      pretty = digits.charAt(0) + "." + digits.slice(1, 3) + " \u00D7 10^" + (digits.length - 1) +
+               " (" + digits.length + " digits of lovely chaos)";
+    }
+    return "This " + MODES[mode].label + " board has " + pretty + " possible shuffles \u2014 every game is one of them.";
+  }
+  function bestKey(){ return "valentines-shuffle-best-" + mode; }
+  function loadBest(){
+    try {
+      var raw = localStorage.getItem(bestKey());
+      return raw ? JSON.parse(raw) : null;
+    } catch(e){ return null; }
+  }
+  function saveBest(time, mv){
+    try { localStorage.setItem(bestKey(), JSON.stringify({ time: time, moves: mv })); } catch(e){}
+  }
+  function say(text){ msgEl.textContent = text; }
+
+  /* ---------- Sound (synthesised, no audio files) ---------- */
+  function tone(freq, dur, delay, type, gain){
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type || "sine"; osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain || 0.12, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur + 0.05);
+    } catch(e){}
+  }
+  function sndFlip(){ tone(620, 0.12, 0, "sine", 0.06); }
+  function sndMatch(){ tone(659, 0.22, 0, "sine", 0.11); tone(880, 0.3, 0.1, "sine", 0.11); }
+  function sndMiss(){ tone(233, 0.22, 0, "triangle", 0.07); }
+  function sndWin(){ [523,659,784,1047,1319].forEach(function(f,i){ tone(f, 0.38, i*0.13, "sine", 0.12); }); }
+
+  /* ---------- Timer ---------- */
+  function startTimer(){
+    if (started) return;
+    started = true; startAt = Date.now() - elapsed * 1000;
+    timerId = setInterval(function(){
+      elapsed = (Date.now() - startAt) / 1000;
+      timeEl.textContent = fmtTime(elapsed);
+    }, 200);
+  }
+  function stopTimer(){
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+    if (started) elapsed = (Date.now() - startAt) / 1000;
+    timeEl.textContent = fmtTime(elapsed);
+  }
+
+  /* ---------- Deal ---------- */
+  function deal(newMode){
+    if (newMode) mode = newMode;
+    var cfg = MODES[mode];
+    document.body.setAttribute("data-mode", mode);
+    document.documentElement.style.setProperty("--cols", cfg.cols);
+    document.documentElement.style.setProperty("--board-max", cfg.max);
+    document.querySelectorAll(".modes button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+    });
+
+    var chosen = PIECES.slice(0, cfg.pairs);
+    var deck = shuffle(chosen.concat(chosen));
+
+    /* Verify: every piece exactly twice */
+    var counts = {};
+    deck.forEach(function(p){ counts[p.id] = (counts[p.id] || 0) + 1; });
+    var ok = deck.length === cfg.pairs * 2 && chosen.every(function(p){ return counts[p.id] === 2; });
+    if (!ok) { console.error("Valentine's Shuffle: deck verification failed"); return; }
+
+    first = null; lock = false; moves = 0; matched = 0; peeks = 3;
+    started = false; finished = false; elapsed = 0;
+    if (timerId) clearInterval(timerId); timerId = null;
+    overlay.classList.remove("show");
+
+    timeEl.textContent = "0:00";
+    movesEl.textContent = "0";
+    pairsEl.textContent = "0 / " + cfg.pairs;
+    progressEl.style.width = "0%";
+    peekBtn.textContent = "Peek (" + peeks + ")";
+    peekBtn.disabled = false;
+    var best = loadBest();
+    bestEl.textContent = best ? fmtTime(best.time) : "\u2014";
+    combosEl.textContent = combinationsText(cfg.pairs);
+    say(cfg.label + " board shuffled. Pick a card to begin.");
+
+    boardEl.innerHTML = "";
+    deck.forEach(function(piece, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card";
+      btn.dataset.piece = piece.id;
+      btn.dataset.name = piece.name;
+      btn.dataset.index = idx;
+      btn.setAttribute("aria-label", "Card " + (idx + 1) + ", face down");
+      btn.innerHTML =
+        '<span class="inner" aria-hidden="true">' +
+          '<span class="face back">' + svg(heart("#ffffff")) + '</span>' +
+          '<span class="face front">' + piece.svg + '<span class="label">' + piece.name + '</span></span>' +
+        '</span>';
+      btn.addEventListener("click", function(){ flip(btn); });
+      boardEl.appendChild(btn);
+    });
+  }
+
+  function setFace(card, up){
+    card.classList.toggle("flipped", up);
+    var n = Number(card.dataset.index) + 1;
+    if (card.classList.contains("matched")){
+      card.setAttribute("aria-label", "Card " + n + ", " + card.dataset.name + ", matched");
+    } else {
+      card.setAttribute("aria-label", "Card " + n + (up ? ", " + card.dataset.name : ", face down"));
+    }
+  }
+
+  function flip(card){
+    if (lock || finished) return;
+    if (card.classList.contains("flipped") || card.classList.contains("matched")) return;
+    startTimer();
+    setFace(card, true);
+    sndFlip();
+
+    if (!first){ first = card; return; }
+
+    var a = first, b = card;
+    first = null;
+    moves++;
+    movesEl.textContent = moves;
+
+    if (a.dataset.piece === b.dataset.piece){
+      a.classList.add("matched"); b.classList.add("matched");
+      setFace(a, true); setFace(b, true);
+      matched++;
+      pairsEl.textContent = matched + " / " + MODES[mode].pairs;
+      progressEl.style.width = (matched / MODES[mode].pairs * 100) + "%";
+      sndMatch();
+      if (matched === MODES[mode].pairs){
+        win();
+      } else {
+        say("A match \u2014 " + a.dataset.name + "! " + (MODES[mode].pairs - matched) + " pairs to go.");
+      }
+    } else {
+      lock = true;
+      sndMiss();
+      say("Not a pair \u2014 remember where they hide.");
+      setTimeout(function(){ a.classList.add("shake"); b.classList.add("shake"); }, 320);
+      setTimeout(function(){
+        a.classList.remove("shake"); b.classList.remove("shake");
+        setFace(a, false); setFace(b, false);
+        lock = false;
+      }, 950);
+    }
+  }
+
+  function win(){
+    finished = true;
+    stopTimer();
+    sndWin();
+    say("Every pair found \u2014 a perfect match!");
+    var cfg = MODES[mode];
+    var best = loadBest();
+    var isBest = !best || elapsed < best.time;
+    if (isBest){
+      saveBest(Math.round(elapsed), moves);
+      bestEl.textContent = fmtTime(elapsed);
+    }
+    var ratio = moves / cfg.pairs;
+    var hearts = ratio <= 1.7 ? 3 : (ratio <= 2.6 ? 2 : 1);
+    document.getElementById("winHearts").innerHTML =
+      "\u2764".repeat(hearts) + '<span class="dim">' + "\u2764".repeat(3 - hearts) + "</span>";
+    document.getElementById("winLine").textContent =
+      hearts === 3 ? "Flawless \u2014 Cupid himself could not have shuffled better." :
+      hearts === 2 ? "Every pair found. Cupid would be proud." :
+                     "Every pair found \u2014 love takes patience, and you had it.";
+    document.getElementById("winTime").textContent = fmtTime(elapsed);
+    document.getElementById("winMoves").textContent = moves;
+    document.getElementById("bestNote").textContent = isBest
+      ? "New best time for " + cfg.label + "!"
+      : "Best " + cfg.label + " time: " + fmtTime(best.time) + " in " + best.moves + " moves.";
+    setTimeout(function(){
+      overlay.classList.add("show");
+      burstHearts();
+      document.getElementById("playAgainBtn").focus();
+    }, 650);
+  }
+
+  function burstHearts(){
+    var panel = document.getElementById("winPanel");
+    panel.querySelectorAll(".burst-heart").forEach(function(h){ h.remove(); });
+    for (var i = 0; i < 26; i++){
+      var s = document.createElement("span");
+      s.className = "burst-heart";
+      s.textContent = "\u2764";
+      s.style.left = (Math.random() * 96) + "%";
+      s.style.fontSize = (10 + Math.random() * 18) + "px";
+      s.style.opacity = 0.35 + Math.random() * 0.6;
+      s.style.animationDuration = (1.6 + Math.random() * 1.8) + "s";
+      s.style.animationDelay = (Math.random() * 0.7) + "s";
+      panel.appendChild(s);
+    }
+  }
+
+  /* ---------- Controls ---------- */
+  document.querySelectorAll(".modes button").forEach(function(b){
+    b.addEventListener("click", function(){ deal(b.getAttribute("data-mode")); });
+  });
+  document.getElementById("newGameBtn").addEventListener("click", function(){ deal(mode); });
+  document.getElementById("playAgainBtn").addEventListener("click", function(){ deal(mode); });
+  document.getElementById("closeWinBtn").addEventListener("click", function(){
+    overlay.classList.remove("show");
+  });
+  overlay.addEventListener("click", function(e){
+    if (e.target === overlay) overlay.classList.remove("show");
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") overlay.classList.remove("show");
+  });
+
+  peekBtn.addEventListener("click", function(){
+    if (lock || finished || peeks <= 0) return;
+    peeks--;
+    peekBtn.textContent = "Peek (" + peeks + ")";
+    if (peeks <= 0) peekBtn.disabled = true;
+    startTimer();
+    moves += 3;
+    movesEl.textContent = moves;
+    if (first){ setFace(first, false); first = null; }
+    lock = true;
+    say("Peeking\u2026 memorise, memorise! (+3 moves)");
+    var hidden = [];
+    boardEl.querySelectorAll(".card").forEach(function(c){
+      if (!c.classList.contains("flipped") && !c.classList.contains("matched")){
+        setFace(c, true); hidden.push(c);
+      }
+    });
+    setTimeout(function(){
+      hidden.forEach(function(c){ setFace(c, false); });
+      lock = false;
+      say("Cards hidden again. Trust your heart \u2014 and your memory.");
+    }, 1500);
+  });
+
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    soundBtn.innerHTML = soundOn ? "\u266A Sound on" : "\u266A Sound off";
+    if (soundOn) sndMatch();
+  });
+
+  /* Arrow-key navigation around the board */
+  boardEl.addEventListener("keydown", function(e){
+    var card = e.target.closest ? e.target.closest(".card") : null;
+    if (!card) return;
+    var cols = MODES[mode].cols;
+    var idx = Number(card.dataset.index);
+    var total = MODES[mode].pairs * 2;
+    var next = null;
+    if (e.key === "ArrowRight") next = idx + 1;
+    else if (e.key === "ArrowLeft") next = idx - 1;
+    else if (e.key === "ArrowDown") next = idx + cols;
+    else if (e.key === "ArrowUp") next = idx - cols;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = total - 1;
+    if (next === null) return;
+    e.preventDefault();
+    if (next < 0 || next >= total) return;
+    var target = boardEl.children[next];
+    if (target) target.focus();
+  });
+
+  /* ---------- Falling petals ---------- */
+  (function petals(){
+    var wrap = document.getElementById("petals");
+    for (var i = 0; i < 18; i++){
+      var p = document.createElement("span");
+      p.className = "petal";
+      var size = 9 + Math.random() * 13;
+      p.style.width = size + "px";
+      p.style.height = size + "px";
+      p.style.left = (Math.random() * 100) + "vw";
+      p.style.animationDuration = (11 + Math.random() * 12) + "s";
+      p.style.animationDelay = (-Math.random() * 18) + "s";
+      wrap.appendChild(p);
+    }
+  })();
+
+  deal("easy");
+
+  /* ---------- Offline (service worker beside this file on GitHub Pages) ---------- */
+  if ("serviceWorker" in navigator && window.top === window.self &&
+      (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+    navigator.serviceWorker.register("serviceworker.js").catch(function(){ /* no worker file here yet */ });
+  }
+})();
+</script>
+</body>
+</html>
