@@ -1,18 +1,13 @@
 /*
- * Halloween Puzzle Expert Generator — offline service worker.
+ * Offline Service Worker Plugin
  *
- * Following Warren's maps (warrenwoodhouse.github.io/maps): a copy of
- * serviceworker.js lives in each page's own folder, and index.html
- * registers it from that folder. Upload this file in the SAME folder
- * as the generator's index.html on GitHub Pages. A first visit online
- * installs the offline copy; after that the generator works with no
- * connection. Online visits are network-first, so updates are picked
- * up straight away and the cache is refreshed in passing.
+ * Author: Warren Woodhouse - github.com/warrenwoodhouse
+ * Documentation: github.com/warrenwoodhouse/offlinefunctionality
  */
 
-// Cache name scoped by this folder's pathname, as on the maps, so each
+// Cache name scoped by this folder's pathname, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "halloween-puzzle-generator-";
+var CACHE_PREFIX = "valentinesshuffle-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself, Warren's sticky header plugin and
@@ -21,7 +16,7 @@ var PRECACHE_URLS = [
   self.registration.scope,
   new URL("index.html", self.registration.scope).href,
   "https://warrenwoodhouse.github.io/games/plugins/header/plugin.js",
-  "https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico"
+  "https://warrenwoodhouse.github.io/games/valentinesshuffle/favicon.ico"
 ];
 
 self.addEventListener("install", function (event) {
@@ -58,7 +53,7 @@ self.addEventListener("fetch", function (event) {
   var request = event.request;
   if (request.method !== "GET") return;
 
-  // Network-first with cache fallback, as on the maps.
+  // Network-first with cache fallback.
   event.respondWith(
     fetch(request).then(function (response) {
       if (response && (response.status === 200 || response.type === "opaque")) {
@@ -80,7 +75,7 @@ self.addEventListener("fetch", function (event) {
             })
             .then(function (shell) {
               return shell || new Response(
-                "Offline, and no saved copy of the Halloween Puzzle Expert Generator yet. " +
+                "Offline, and no saved copy of the Generator yet. " +
                 "Visit the page once while online and it will work offline after that.",
                 { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
               );
