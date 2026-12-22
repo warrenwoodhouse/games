@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
 <!-- ICONS META DATA -->
-<link rel="icon" href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" type="image/ico"/>
-<link rel="shortcut icon" href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" type="image/ico"/>
+<link rel="icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico"/>
+<link rel="shortcut icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico"/>
 
 <!-- OPENGRAPH META DATA -->
 <meta name="og:title" content="Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse">
 <meta name="og:type" content="application">
 <meta name="og:url" content="https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator">
-<meta name="og:image" content="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico">
+<meta name="og:image" content="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico">
 <meta name="og:site_name" content="Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse">
 <meta name="og:description" content="Generator by Warren Woodhouse. Expert Mode Guide for the Halloween Puzzle game by Erik Games, along with the Game Board which has millions of possible solutions for you and the ability to solve them with ease.">
 <script type="application/ld+json">{"@context":"https://schema.org/","@type":"Video Game","name":"Erik Games’ Halloween Puzzle Expert Mode Generator - GotGames Interactive - Warren Woodhouse","url":"https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator"}</script>
@@ -23,17 +23,17 @@
 <!-- New in iOS6 -->
 <link rel="apple-mobile-web-app" href="https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="mask-icon" href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" color="#1c2420">
+<link rel="mask-icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" color="#1c2420">
 <meta name="theme-color" content="#e8ebe4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10161a" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="https://raw.githubusercontent.com/warrenwoodhouse/warrenwoodhouse/master/site/site.webmanifest" crossorigin="use-credentials" id="manifest-link" />
-<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" sizes="96x96" />
+<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" sizes="96x96" />
 <meta name="apple-mobile-web-app-status-bar-style" content="#0e6e5c">
 <meta name="apple-touch-fullscreen" content="yes">
-<link href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" rel="apple-touch-icon" type="image/ico">
-<link href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" rel="apple-ipad-icon" type="image/ico" sizes="72x72">
-<link href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" rel="apple-touch-startup-image" type="image/ico" sizes="152x152">
-<link rel="mask-icon" href="https://raw.githubusercontent.com/warrenwoodhouse/games/main/halloweenpuzzlegenerator/favicon.ico" type="image/ico"/>
+<link href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" rel="apple-touch-icon" type="image/ico">
+<link href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" rel="apple-ipad-icon" type="image/ico" sizes="72x72">
+<link href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" rel="apple-touch-startup-image" type="image/ico" sizes="152x152">
+<link rel="mask-icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico"/>
 
 <!-- MICROSOFT META DATA -->
 <meta name="mssmarttagspreventparsing" content="true">
@@ -57,9 +57,10 @@
   from its own folder. Upload serviceworker.js in the SAME folder as
   this index.html on GitHub Pages; a first visit online installs the
   offline copy, then the generator works without a connection.
-  Rename the unconfirmed pieces P11-P32 in the PIECES list in the script
-  below once their real faces are known in-game; every board, the legend
-  and the icon palette will follow.
+  All 32 pieces are the real faces Warren revealed in-game on the full
+  Expert board (21 December 2026), each exactly twice. Icons are original
+  redraws in the PIECES / ICONS lists below; every board, the legend and
+  the icon palette follow from those lists.
 -->
 <style>
   * { box-sizing: border-box; }
@@ -257,6 +258,7 @@
   }
   .palette-btn .icon{ width:30px; height:30px; display:block; }
   .palette-btn .code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.7rem; font-weight:700; }
+  .palette-btn .pname{ font-size:.62rem; font-weight:600; line-height:1.15; padding:0 2px; }
   .palette-btn .placed{
     position:absolute; top:4px; right:6px; font-size:.68rem; font-weight:700;
     color:#6b4fa1;
@@ -354,7 +356,7 @@
 </head>
 <body>
 <script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js"></script>
-<site-header data-brand="halloweenpuzzle"></site-header>
+<site-header></site-header>
 <div class="wrap">
 
   <header class="hero">
@@ -448,8 +450,10 @@
         </svg>
       </h1>
       <p class="tagline">Expert Mode boards for the card-matching game: an <strong>8&times;8 board</strong>,
-      <strong>32 matching pairs</strong> (P01&ndash;P32), columns <strong>A&ndash;H</strong>, rows <strong>1&ndash;8</strong>.
-      Generate a board, tap any card to find its twin, or track a live game on the blank chart.</p>
+      <strong>32 matching pairs</strong> (P01&ndash;P32) &mdash; every real piece Warren revealed in-game, from
+      Candles and Flower skull to Zombie hand and Bow &mdash; columns <strong>A&ndash;H</strong>, rows <strong>1&ndash;8</strong>.
+      Start from Warren&rsquo;s revealed board, generate any other combination, tap any card to find its twin,
+      or track a live game on the blank chart.</p>
       <div class="top-credit">
         <p>Game by <a href="https://warrenwoodhouse.github.io/">Warren Woodhouse</a>.</p>
         <p>&copy;2026 <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>.</p>
@@ -500,7 +504,7 @@
     <p class="muted" id="count-summary">That is an 80-digit number, approximately 2.954 &times; 10<sup>79</sup>.</p>
     <div class="facts">
       <div class="fact"><span class="n">64</span><span class="l">cells on the Expert board (8&times;8)</span></div>
-      <div class="fact"><span class="n">32</span><span class="l">matching pairs, P01&ndash;P32, each exactly twice</span></div>
+      <div class="fact"><span class="n">32</span><span class="l">real confirmed pairs, P01&ndash;P32, each exactly twice</span></div>
       <div class="fact"><span class="n">2,016</span><span class="l">position-sets for any one named pair: C(64,2)</span></div>
       <div class="fact"><span class="n">~10<sup>80</sup></span><span class="l">atoms in the observable universe &mdash; the same order of magnitude</span></div>
     </div>
@@ -514,7 +518,8 @@
   <section class="panel" id="game-board" aria-labelledby="gen-heading">
     <h2 id="gen-heading">Board generator</h2>
     <div class="tabs" role="tablist" aria-label="Generator mode">
-      <button class="tab" role="tab" id="tab-random" aria-selected="true" data-mode="random">Random boards</button>
+      <button class="tab" role="tab" id="tab-preset" aria-selected="true" data-mode="preset">Warren&rsquo;s revealed board</button>
+      <button class="tab" role="tab" id="tab-random" aria-selected="false" data-mode="random">Random boards</button>
       <button class="tab" role="tab" id="tab-enumerate" aria-selected="false" data-mode="enumerate">Enumerate in order</button>
       <button class="tab" role="tab" id="tab-blank" aria-selected="false" data-mode="blank">Blank tracking chart</button>
     </div>
@@ -543,7 +548,7 @@
       <div class="type-row">
         <div class="field">
           <label for="type-code">Type a code for the selected cell <span id="selected-cell-label">(none selected)</span></label>
-          <input type="text" id="type-code" placeholder="P01 to P32, or a name like Ghost" autocomplete="off" />
+          <input type="text" id="type-code" placeholder="P01 to P32, or a name like Zombie hand" autocomplete="off" />
         </div>
         <button class="btn secondary" id="apply-code" type="button">Place code</button>
         <button class="btn secondary" id="clear-chart" type="button">Clear whole chart</button>
@@ -563,11 +568,10 @@
 
   <section class="panel" aria-labelledby="legend-heading">
     <h2 id="legend-heading">Piece legend</h2>
-    <p class="muted">P01&ndash;P10 are the confirmed piece names (from the game&rsquo;s trophies and store description).
-    P11&ndash;P32 are <strong>unconfirmed placeholders</strong>: no public guide names those faces yet, so each carries an
-    original placeholder motif icon until the real face is seen in-game. They are renameable in the
-    <span class="mono">PIECES</span> list in this file&rsquo;s script &mdash; rename there and every board, the legend
-    and the palette follow.</p>
+    <p class="muted">All <strong>32 real pieces</strong>, confirmed from Warren&rsquo;s full Expert board revealed
+    in-game &mdash; no placeholders left. Each piece appears exactly twice; the note under each name gives the two
+    squares it occupies on <strong>Warren&rsquo;s revealed board</strong> (the first tab above). Icons are original
+    redraws for this generator, not Erik Games artwork.</p>
     <div class="legend-grid" id="legend"></div>
   </section>
 
@@ -602,8 +606,8 @@
       card-matching game with Easy, Medium, Hard and Expert modes, and cards featuring ghosts, witches and cauldrons.
       The individual icon and board designers are not publicly credited in the sources checked.</p>
     <p><strong>Logo and icons on this page:</strong> an original logo and original inline SVG icons drawn for this generator by Cirrus for
-      Warren Woodhouse, inspired by the game&rsquo;s piece themes. They are not extracted game artwork, and no
-      game screenshots or logos are used here. The logo lettering is fixed outline paths traced from
+      Warren Woodhouse, one for each of the 32 real pieces Warren revealed in-game. They are redesigned artwork,
+      not extracted game artwork, and no game screenshots or logos are used here. The logo lettering is fixed outline paths traced from
       Noto Serif Bold (an open-licensed font), so the logo looks identical on every device.</p>
     <p><strong>Generator page:</strong> by Cirrus for Warren.</p>
     <p class="muted">Unofficial fan tool. Not affiliated with Erik Games or PlayStation.</p>
@@ -622,47 +626,68 @@
    Single self-contained file: no server. The one intentional external
    script is Warren's sticky header plugin, just below <body>.
 
-   PIECES: P01-P10 are source-confirmed names; P11-P32 are unconfirmed
-   placeholders with original placeholder-motif icons. Rename P11-P32
-   here once the real faces are known in-game.
+   PIECES: all 32 real faces from Warren's full Expert board revealed
+   in-game (21 December 2026), each exactly twice. P01-P10 keep their
+   earlier codes; P11-P32 follow in first-appearance order on that board.
+   REVEALED_ROWS below is that exact board, rows 1-8, columns A-H.
    ===================================================================== */
 var PIECES = [
-  { code:"P01", name:"Pumpkin",    motif:"Pumpkin",    confirmed:true  },
-  { code:"P02", name:"Witch Hat",  motif:"Witch hat",  confirmed:true  },
-  { code:"P03", name:"Ghost",      motif:"Ghost",      confirmed:true  },
-  { code:"P04", name:"Skull",      motif:"Skull",      confirmed:true  },
-  { code:"P05", name:"Bat",        motif:"Bat",        confirmed:true  },
-  { code:"P06", name:"Mop",        motif:"Mop / broom",confirmed:true  },
-  { code:"P07", name:"Bone",       motif:"Bone",       confirmed:true  },
-  { code:"P08", name:"Owl",        motif:"Owl",        confirmed:true  },
-  { code:"P09", name:"Witch",      motif:"Witch",      confirmed:true  },
-  { code:"P10", name:"Cauldron",   motif:"Cauldron",   confirmed:true  },
-  { code:"P11", name:"Unknown piece 11", motif:"Moon",        confirmed:false },
-  { code:"P12", name:"Unknown piece 12", motif:"Star",        confirmed:false },
-  { code:"P13", name:"Unknown piece 13", motif:"Spider",      confirmed:false },
-  { code:"P14", name:"Unknown piece 14", motif:"Web",         confirmed:false },
-  { code:"P15", name:"Unknown piece 15", motif:"Candle",      confirmed:false },
-  { code:"P16", name:"Unknown piece 16", motif:"Potion",      confirmed:false },
-  { code:"P17", name:"Unknown piece 17", motif:"Key",         confirmed:false },
-  { code:"P18", name:"Unknown piece 18", motif:"Coffin",      confirmed:false },
-  { code:"P19", name:"Unknown piece 19", motif:"Tombstone",   confirmed:false },
-  { code:"P20", name:"Unknown piece 20", motif:"Black cat",   confirmed:false },
-  { code:"P21", name:"Unknown piece 21", motif:"Raven",       confirmed:false },
-  { code:"P22", name:"Unknown piece 22", motif:"Eye",         confirmed:false },
-  { code:"P23", name:"Unknown piece 23", motif:"Moon phase",  confirmed:false },
-  { code:"P24", name:"Unknown piece 24", motif:"Lightning",   confirmed:false },
-  { code:"P25", name:"Unknown piece 25", motif:"Mushroom",    confirmed:false },
-  { code:"P26", name:"Unknown piece 26", motif:"Crystal ball",confirmed:false },
-  { code:"P27", name:"Unknown piece 27", motif:"Scroll",      confirmed:false },
-  { code:"P28", name:"Unknown piece 28", motif:"Bell",        confirmed:false },
-  { code:"P29", name:"Unknown piece 29", motif:"Lantern",     confirmed:false },
-  { code:"P30", name:"Unknown piece 30", motif:"Mask",        confirmed:false },
-  { code:"P31", name:"Unknown piece 31", motif:"Fang",        confirmed:false },
-  { code:"P32", name:"Unknown piece 32", motif:"Claw",        confirmed:false }
+  { code:"P01", name:"Pumpkin" },
+  { code:"P02", name:"Witch hat" },
+  { code:"P03", name:"Ghost" },
+  { code:"P04", name:"Skull" },
+  { code:"P05", name:"Bat" },
+  { code:"P06", name:"Broom" },
+  { code:"P07", name:"Bone" },
+  { code:"P08", name:"Owl" },
+  { code:"P09", name:"Witch" },
+  { code:"P10", name:"Cauldron" },
+  { code:"P11", name:"Candles" },
+  { code:"P12", name:"Flower skull" },
+  { code:"P13", name:"Spider web" },
+  { code:"P14", name:"Tombstone (crow)" },
+  { code:"P15", name:"RIP tombstone" },
+  { code:"P16", name:"Crystal ball" },
+  { code:"P17", name:"Lollipop" },
+  { code:"P18", name:"Coffin & ghosts" },
+  { code:"P19", name:"Wooden coffin" },
+  { code:"P20", name:"Bow" },
+  { code:"P21", name:"Jar" },
+  { code:"P22", name:"Spell book" },
+  { code:"P23", name:"Pink spider" },
+  { code:"P24", name:"Frankenstein bucket" },
+  { code:"P25", name:"Potion" },
+  { code:"P26", name:"Vampire" },
+  { code:"P27", name:"Gingerbread" },
+  { code:"P28", name:"Skull candle" },
+  { code:"P29", name:"Eyeball" },
+  { code:"P30", name:"Orange coffin" },
+  { code:"P31", name:"Dragon" },
+  { code:"P32", name:"Zombie hand" }
 ];
 var COLS = "ABCDEFGH";
 var PIECE_BY_CODE = {};
 PIECES.forEach(function(p){ PIECE_BY_CODE[p.code] = p; });
+var PIECE_BY_NAME = {};
+PIECES.forEach(function(p){ PIECE_BY_NAME[p.name] = p; });
+
+/* Warren's revealed board: the complete Expert layout he uncovered
+   in-game, rows 1-8 top to bottom, columns A-H left to right.
+   32 distinct pieces, each exactly twice. */
+var REVEALED_ROWS = [
+  ["Candles","Flower skull","Spider web","Tombstone (crow)","RIP tombstone","Crystal ball","Ghost","Lollipop"],
+  ["Broom","Candles","Cauldron","Coffin & ghosts","Wooden coffin","Bow","Jar","Witch hat"],
+  ["Jar","Cauldron","Spell book","Witch hat","Pink spider","Skull","Frankenstein bucket","Bone"],
+  ["Potion","Vampire","Pink spider","Crystal ball","Potion","Gingerbread","Skull candle","Wooden coffin"],
+  ["Lollipop","Flower skull","Skull","Bone","Eyeball","Orange coffin","Frankenstein bucket","Dragon"],
+  ["Ghost","Pumpkin","Dragon","Zombie hand","RIP tombstone","Eyeball","Orange coffin","Owl"],
+  ["Tombstone (crow)","Spider web","Vampire","Coffin & ghosts","Skull candle","Gingerbread","Spell book","Witch"],
+  ["Witch","Bat","Pumpkin","Owl","Zombie hand","Bat","Broom","Bow"]
+];
+var REVEALED_BOARD = [];
+REVEALED_ROWS.forEach(function(row){
+  row.forEach(function(name){ REVEALED_BOARD.push(PIECE_BY_NAME[name].code); });
+});
 
 /* Original inline SVG icons, drawn in code for this generator.
    viewBox 0 0 48 48. Not extracted game artwork. */
@@ -672,33 +697,33 @@ P02:'<path d="M15 35Q19 17 31 6q-2 13 3 29Z" fill="#5e2f96" stroke="#2a1545" str
 P03:'<path d="M12 42V25a12 12 0 0 1 24 0v17l-4-4-4 4-4-4-4 4-4-4Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="19" cy="24" r="2.4" fill="#2a1545"/><circle cx="29" cy="24" r="2.4" fill="#2a1545"/><ellipse cx="24" cy="30" rx="2.6" ry="3.4" fill="#2a1545"/><circle cx="15.5" cy="29" r="2.4" fill="#ffb3c2" opacity=".8"/><circle cx="32.5" cy="29" r="2.4" fill="#ffb3c2" opacity=".8"/>',
 P04:'<ellipse cx="24" cy="21" rx="14" ry="13" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><path d="M17 30h14v8a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><circle cx="18" cy="22" r="4.2" fill="#2a1545"/><circle cx="30" cy="22" r="4.2" fill="#2a1545"/><path d="M24 26l-2.6 5h5.2Z" fill="#2a1545"/><path d="M20 34v5M24 34v6M28 34v5" stroke="#2a1545" stroke-width="1.8" stroke-linecap="round"/>',
 P05:'<path d="M24 17Q15 6 3 10q5 5 3 11 6-2 8 4 4-4 10 1 6-5 10-1 2-6 8-4-2-6 3-11Q33 6 24 17Z" fill="#35205e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M19 14l-2-6 6 4M29 14l2-6-6 4" fill="#35205e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="23" rx="6" ry="8" fill="#4b237a"/><circle cx="21.8" cy="20" r="1.5" fill="#ffb347"/><circle cx="26.2" cy="20" r="1.5" fill="#ffb347"/><path d="M21.5 25l1.5 3 1.5-3 1.5 3 1.5-3" fill="#fff"/>',
-P06:'<path d="M34 4L23 25" stroke="#8a5a2b" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23q-11 2-12 18 6-3 8 2 1-6 4-9 2 5 5 9 2-5 8-2-1-16-13-18Z" fill="#a9bed6" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M17 30q-1 6-2 9M23 29v11M29 30q1 6 2 9" fill="none" stroke="#5f7d9c" stroke-width="1.8" stroke-linecap="round"/><path d="M17 25q6-3 12 0l-1 4q-5-2-10 0Z" fill="#f5821f"/>',
+P06:'<path d="M34 4L23 25" stroke="#8a5a2b" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23q-11 2-12 18 6-3 8 2 1-6 4-9 2 5 5 9 2-5 8-2-1-16-13-18Z" fill="#e8a33d" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M17 30q-1 6-2 9M23 29v11M29 30q1 6 2 9" fill="none" stroke="#b06f14" stroke-width="1.8" stroke-linecap="round"/><path d="M17 25q6-3 12 0l-1 4q-5-2-10 0Z" fill="#f5821f"/>',
 P07:'<path d="M16 32L32 16" stroke="#2a1545" stroke-width="13" stroke-linecap="round"/><path d="M16 32L32 16" stroke="#f7ecd2" stroke-width="8.5" stroke-linecap="round"/><g fill="#f7ecd2" stroke="#2a1545" stroke-width="2"><circle cx="12" cy="29" r="6"/><circle cx="18" cy="37" r="6"/><circle cx="30" cy="11" r="6"/><circle cx="37" cy="18" r="6"/></g>',
 P08:'<path d="M13 15l-3-8 9 5M35 15l3-8-9 5" fill="#5e3a1e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="28" rx="14" ry="16" fill="#7a4a2b" stroke="#2a1545" stroke-width="2"/><ellipse cx="24" cy="34" rx="8" ry="9" fill="#f3dfae"/><circle cx="18" cy="23" r="5.5" fill="#fff"/><circle cx="30" cy="23" r="5.5" fill="#fff"/><circle cx="18" cy="23" r="2.6" fill="#2a1545"/><circle cx="30" cy="23" r="2.6" fill="#2a1545"/><path d="M21 28h6l-3 4Z" fill="#f5821f" stroke="#2a1545" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 38q2 2 4 0M24 41q2 2 4 0" fill="none" stroke="#b98a52" stroke-width="1.8" stroke-linecap="round"/>',
 P09:'<path d="M13 20q-4 14 2 24l4-2q-4-12-2-22Z M35 20q4 14-2 24l-4-2q4-12 2-22Z" fill="#2e1a57"/><path d="M14 44q10-9 20 0Z" fill="#5e2f96" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="28" r="10" fill="#f2c49b" stroke="#2a1545" stroke-width="2"/><path d="M17 21Q20 8 30 3q-1 9 2 18Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="24" cy="21" rx="15" ry="4" fill="#3a2170" stroke="#2a1545" stroke-width="2"/><circle cx="20.5" cy="28" r="1.4" fill="#2a1545"/><circle cx="27.5" cy="28" r="1.4" fill="#2a1545"/><path d="M21 33q3 2.4 6 0" fill="none" stroke="#2a1545" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.5" cy="31.5" r="1.8" fill="#ffb3c2" opacity=".85"/><circle cx="30.5" cy="31.5" r="1.8" fill="#ffb3c2" opacity=".85"/>',
 P10:'<path d="M33 6L26 19" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><ellipse cx="24" cy="19" rx="14" ry="4.5" fill="#57cc5e" stroke="#2a1545" stroke-width="2"/><circle cx="18" cy="16" r="2.6" fill="#8fe388" stroke="#2a1545" stroke-width="1.4"/><circle cx="27" cy="14.5" r="2" fill="#8fe388" stroke="#2a1545" stroke-width="1.4"/><path d="M10 20h28q0 17-14 17T10 20Z" fill="#241533" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M16 38l-3 6M32 38l3 6" stroke="#241533" stroke-width="4" stroke-linecap="round"/><path d="M15 26q1 6 6 8" fill="none" stroke="#7d63ad" stroke-width="2.4" stroke-linecap="round"/>',
-P11:'<path d="M34 4A20 20 0 1 0 34 44 15.5 15.5 0 1 1 34 4Z" fill="#ffd94d" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M38 10l1.4 3.6L43 15l-3.6 1.4L38 20l-1.4-3.6L33 15l3.6-1.4Z" fill="#f5821f"/>',
-P12:'<path d="M24 4l5.6 12.4L43 18l-10 9 2.8 13.2L24 33.4 12.2 40.2 15 27 5 18l13.4-1.6Z" fill="#ffb347" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="23" r="3" fill="#f5821f"/>',
-P13:'<g fill="none" stroke="#2a1545" stroke-width="2.6" stroke-linecap="round"><path d="M18 22Q8 16 5 6M17 27Q6 26 3 18M17 33Q7 36 5 44M19 38q-7 4-8 8M30 22q10-6 13-16M31 27q11-1 14-9M31 33q10 3 12 11M29 38q7 4 8 8"/></g><ellipse cx="24" cy="32" rx="8.5" ry="11" fill="#4b237a" stroke="#2a1545" stroke-width="2"/><circle cx="24" cy="19" r="6.5" fill="#35205e" stroke="#2a1545" stroke-width="2"/><circle cx="21.6" cy="18" r="1.5" fill="#ff6b6b"/><circle cx="26.4" cy="18" r="1.5" fill="#ff6b6b"/><path d="M24 27l3 5-3 5-3-5Z" fill="#f5821f"/>',
-P14:'<g fill="none" stroke="#8f7bb5" stroke-width="2"><path d="M24 24L24 5M24 24L37.5 10.5M24 24L43 24M24 24L37.5 37.5M24 24L24 43M24 24L10.5 37.5M24 24L5 24M24 24L10.5 10.5"/><polygon points="30.5,24 28.6,28.6 24,30.5 19.4,28.6 17.5,24 19.4,19.4 24,17.5 28.6,19.4"/><polygon points="37,24 33.2,33.2 24,37 14.8,33.2 11,24 14.8,14.8 24,11 33.2,14.8"/><polygon points="43,24 37.5,37.5 24,43 10.5,37.5 5,24 10.5,10.5 24,5 37.5,10.5"/></g><circle cx="24" cy="24" r="2.4" fill="#4b237a"/>',
-P15:'<circle cx="24" cy="13" r="10" fill="#ffd94d" opacity=".35"/><path d="M24 3q5 6 0 12-5-6 0-12Z" fill="#f5821f" stroke="#2a1545" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 9q2.6 3.2 0 6-2.6-2.8 0-6Z" fill="#ffd94d"/><path d="M24 15v4" stroke="#2a1545" stroke-width="2" stroke-linecap="round"/><path d="M16 20h16v20a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3Z" fill="#fff3d6" stroke="#2a1545" stroke-width="2"/><path d="M16 20q4 6 7 2 3 5 9-2v6q-8 4-16 0Z" fill="#ffe3ae"/><ellipse cx="24" cy="44" rx="13" ry="3" fill="#4b237a" stroke="#2a1545" stroke-width="1.8"/>',
-P16:'<rect x="20" y="4" width="8" height="7" rx="2" fill="#c98d4e" stroke="#2a1545" stroke-width="2"/><path d="M20 11h8v7q10 4 10 13a14 13 0 1 1-28 0q0-9 10-13Z" fill="#cfe8ff" opacity=".75" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M12 30q6-4 12 0t12 0q1 12-12 12T12 30Z" fill="#8b3fd9"/><circle cx="19" cy="35" r="2.2" fill="#d9b8ff"/><circle cx="27" cy="38" r="1.7" fill="#d9b8ff"/><circle cx="25" cy="32" r="1.3" fill="#d9b8ff"/><path d="M16 24q-3 4-2 9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>',
-P17:'<circle cx="15" cy="15" r="9" fill="none" stroke="#e8a91c" stroke-width="5.5"/><path d="M21.5 21.5L39 39" stroke="#e8a91c" stroke-width="5.5" stroke-linecap="round"/><path d="M32 32l7-2M37 37l6-2" stroke="#e8a91c" stroke-width="4.5" stroke-linecap="round"/><circle cx="15" cy="15" r="9" fill="none" stroke="#2a1545" stroke-width="1.6" stroke-dasharray="3 53" stroke-linecap="round"/>',
-P18:'<path d="M18 4h12l7 13-4 27H15L11 17Z" fill="#6b3f22" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 9h9l5 9.5-3.2 20.5H17.7L14.5 18.5Z" fill="none" stroke="#a06a3a" stroke-width="2" stroke-linejoin="round"/><path d="M24 16v15M18.5 21h11" stroke="#ffb347" stroke-width="3.4" stroke-linecap="round"/>',
-P19:'<path d="M13 43V21a11 11 0 0 1 22 0v22Z" fill="#9aa3b2" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M24 14v12M19 19h10" stroke="#4b5568" stroke-width="3" stroke-linecap="round"/><path d="M18 33h12M20 38h8" stroke="#6b7686" stroke-width="2.2" stroke-linecap="round"/><path d="M7 45h34" stroke="#3e7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 45q-1-5-4-7M37 45q1-5 4-7" fill="none" stroke="#57cc5e" stroke-width="2.2" stroke-linecap="round"/>',
-P20:'<path d="M35 40q11 1 10-11" fill="none" stroke="#1d122e" stroke-width="5" stroke-linecap="round"/><ellipse cx="23" cy="36" rx="12" ry="9" fill="#1d122e"/><circle cx="23" cy="20" r="11" fill="#1d122e"/><path d="M14 14l-2-9 9 5M32 14l2-9-9 5" fill="#1d122e" stroke="#1d122e" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 11.5L13.6 8l3.8 2.2M31.5 11.5l.9-3.5-3.8 2.2" fill="#ff9db0"/><ellipse cx="19" cy="20" rx="2.2" ry="2.9" fill="#57cc5e"/><ellipse cx="27" cy="20" rx="2.2" ry="2.9" fill="#57cc5e"/><circle cx="19" cy="20" r="1" fill="#1d122e"/><circle cx="27" cy="20" r="1" fill="#1d122e"/><path d="M21.8 25h2.4l-1.2 1.6Z" fill="#ff9db0"/><path d="M10 24l7 1M11 28l6.5-1.4M36 24l-7 1M35 28l-6.5-1.4" stroke="#cdbce8" stroke-width="1.4" stroke-linecap="round"/>',
-P21:'<path d="M14 42l4-13-8 3 8-9q-2-12 8-16 9-3 14 5l9-1-7 6q1 12-8 18l3 9-8-5-5 6-2-7Z" fill="#241533" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M22 24q8-6 14 1-5 9-14 8Z" fill="#4b237a"/><circle cx="33" cy="13" r="1.9" fill="#ffd94d"/><path d="M20 40l-2 5M27 41l0 5" stroke="#e8a91c" stroke-width="2.2" stroke-linecap="round"/>',
-P22:'<path d="M4 24Q24 7 44 24 24 41 4 24Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.5" fill="#8b3fd9" stroke="#2a1545" stroke-width="1.8"/><circle cx="24" cy="24" r="3.8" fill="#1d122e"/><circle cx="27" cy="20.5" r="1.8" fill="#fff"/><path d="M13 14l-3-5M24 11V5M35 14l3-5" stroke="#2a1545" stroke-width="2.4" stroke-linecap="round"/>',
-P23:'<circle cx="24" cy="24" r="15" fill="#ffd94d"/><circle cx="30.5" cy="24" r="13" fill="#3b2163"/><circle cx="24" cy="24" r="15" fill="none" stroke="#2a1545" stroke-width="2"/><circle cx="16" cy="19" r="2" fill="#e8b93b"/><circle cx="14" cy="28" r="1.5" fill="#e8b93b"/><path d="M7 8l1 2.6L10.6 11.6 8 12.6 7 15.2 6 12.6 3.4 11.6 6 10.6Z M41 33l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="#f5821f"/>',
-P24:'<path d="M27 3L10 27h10l-4 18L35 19H24Z" fill="#ffd94d" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/>',
-P25:'<path d="M7 25a17 14 0 0 1 34 0Z" fill="#c93b4a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="#fff3d6"/><circle cx="29" cy="14" r="2.4" fill="#fff3d6"/><circle cx="34" cy="21" r="2" fill="#fff3d6"/><circle cx="12" cy="22" r="1.8" fill="#fff3d6"/><path d="M18 25h12l2.5 16a3 3 0 0 1-3 3.4h-11a3 3 0 0 1-3-3.4Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M8 45h32" stroke="#3e7d3a" stroke-width="3.2" stroke-linecap="round"/>',
-P26:'<circle cx="24" cy="21" r="15" fill="#b79ced" stroke="#2a1545" stroke-width="2"/><path d="M14 27q7-9 16-6-4 8-13 9Z" fill="#8b3fd9" opacity=".65"/><path d="M17 13q4-3 9-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2Z" fill="#fff"/><path d="M15 39h18l3 6H12Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="42" r="1.8" fill="#ffb347"/>',
-P27:'<path d="M14 8h20v32H14Z" fill="#f3dfae" stroke="#2a1545" stroke-width="2"/><ellipse cx="14" cy="8" rx="5" ry="3.4" fill="#e3c98d" stroke="#2a1545" stroke-width="2"/><ellipse cx="34" cy="40" rx="5" ry="3.4" fill="#e3c98d" stroke="#2a1545" stroke-width="2"/><path d="M19 16h11M19 21h11M19 26h7" stroke="#8a6a35" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="33" r="4" fill="#c93b4a" stroke="#2a1545" stroke-width="1.6"/><path d="M28 30.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z" fill="#ffd94d"/>',
-P28:'<circle cx="24" cy="7" r="3.4" fill="#e8a91c" stroke="#2a1545" stroke-width="1.8"/><path d="M15 35q0-18 9-20 9 2 9 20l3.5 5h-25Z" fill="#ffb347" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M14 32h20" stroke="#c97e10" stroke-width="2.4"/><circle cx="24" cy="43" r="3.4" fill="#e8a91c" stroke="#2a1545" stroke-width="1.8"/><path d="M19 20q-2 5-2 10" fill="none" stroke="#ffe3ae" stroke-width="2.6" stroke-linecap="round"/>',
-P29:'<path d="M17 10a7 6 0 0 1 14 0" fill="none" stroke="#2a1545" stroke-width="2.6"/><path d="M13 16l4-6h14l4 6Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="16" width="20" height="24" rx="3" fill="#ffd94d" stroke="#2a1545" stroke-width="2"/><path d="M24 21q4.5 5.5 0 11-4.5-5.5 0-11Z" fill="#f5821f"/><path d="M20 16v24M28 16v24" stroke="#4b237a" stroke-width="2.2"/><path d="M12 40h24l2 5H10Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/>',
-P30:'<path d="M5 17Q24 9 43 17q-1 14-11 17-5-4-8-4t-8 4Q6 31 5 17Z" fill="#5e2f96" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><ellipse cx="16" cy="21" rx="5" ry="3" fill="#fff6e3" transform="rotate(-8 16 21)"/><ellipse cx="32" cy="21" rx="5" ry="3" fill="#fff6e3" transform="rotate(8 32 21)"/><path d="M8 15q16-6 32 0" fill="none" stroke="#ffb347" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="14" r="2.4" fill="#ffb347"/><path d="M13 30q3 2 6 0M29 30q3 2 6 0" fill="none" stroke="#ffb347" stroke-width="1.8" stroke-linecap="round"/><path d="M5 19q-3 8 1 14M43 19q3 8-1 14" fill="none" stroke="#f5821f" stroke-width="2" stroke-linecap="round"/>',
-P31:'<path d="M8 12q16-7 32 0-2 6-8 7H16q-6-1-8-7Z" fill="#c93b4a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M13 18q1 14 6 22 3-9 2-21Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M35 18q-1 14-6 22-3-9-2-21Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M21.5 19h5l-1 6h-3Z" fill="#ffffff" stroke="#2a1545" stroke-width="1.6" stroke-linejoin="round"/>',
-P32:'<g fill="none" stroke-linecap="round"><path d="M13 6q7 16 2 36" stroke="#2a1545" stroke-width="8"/><path d="M25 4q7 17 2 38" stroke="#2a1545" stroke-width="8"/><path d="M37 6q7 16 2 36" stroke="#2a1545" stroke-width="8"/><path d="M13 6q7 16 2 36" stroke="#f5821f" stroke-width="4.6"/><path d="M25 4q7 17 2 38" stroke="#ffb347" stroke-width="4.6"/><path d="M37 6q7 16 2 36" stroke="#f5821f" stroke-width="4.6"/></g>'
+P11:'<circle cx="15" cy="12" r="7" fill="#ffd94d" opacity=".35"/><circle cx="33" cy="9" r="7" fill="#ffd94d" opacity=".35"/><circle cx="24" cy="17" r="7" fill="#ffd94d" opacity=".3"/><path d="M15 6q3.4 4 0 8-3.4-4 0-8Z M33 3q3.4 4 0 8-3.4-4 0-8Z M24 11q3.4 4 0 8-3.4-4 0-8Z" fill="#f5821f" stroke="#2a1545" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 19h10v23H10Z M28 16h10v26H28Z M19 24h10v18H19Z" fill="#fff3d6" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M10 19q2.5 4 5 1 2.5 3 5-1v4q-5 2.4-10 0Z M28 16q2.5 4 5 1 2.5 3 5-1v4q-5 2.4-10 0Z M19 24q2.5 4 5 1 2.5 3 5-1v4q-5 2.4-10 0Z" fill="#ffe3ae"/><path d="M6 44h36" stroke="#4b237a" stroke-width="3.4" stroke-linecap="round"/>',
+P12:'<ellipse cx="24" cy="23" rx="13" ry="12" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><path d="M17.5 31h13v7a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><circle cx="18.5" cy="24" r="3.8" fill="#2a1545"/><circle cx="29.5" cy="24" r="3.8" fill="#2a1545"/><path d="M24 27.5l-2.2 4.2h4.4Z" fill="#2a1545"/><path d="M20.5 34v4.5M24 34v5.5M27.5 34v4.5" stroke="#2a1545" stroke-width="1.6" stroke-linecap="round"/><g stroke="#2a1545" stroke-width="1.4"><circle cx="11" cy="13" r="4.4" fill="#ff8fb3"/><circle cx="19" cy="8.5" r="4.8" fill="#ffb347"/><circle cx="28" cy="8" r="4.4" fill="#ff8fb3"/><circle cx="36.5" cy="12.5" r="4.6" fill="#c39bff"/></g><circle cx="11" cy="13" r="1.5" fill="#ffd94d"/><circle cx="19" cy="8.5" r="1.6" fill="#c93b4a"/><circle cx="28" cy="8" r="1.5" fill="#ffd94d"/><circle cx="36.5" cy="12.5" r="1.5" fill="#ffd94d"/><path d="M8 20q-4 1-5 5 4 0 6-2M40 19q4 1 5 5-4 0-6-2" fill="#57cc5e" stroke="#2a1545" stroke-width="1.4" stroke-linejoin="round"/>',
+P13:'<g fill="none" stroke="#8f7bb5" stroke-width="2"><path d="M24 24L24 5M24 24L37.5 10.5M24 24L43 24M24 24L37.5 37.5M24 24L24 43M24 24L10.5 37.5M24 24L5 24M24 24L10.5 10.5"/><polygon points="30.5,24 28.6,28.6 24,30.5 19.4,28.6 17.5,24 19.4,19.4 24,17.5 28.6,19.4"/><polygon points="37,24 33.2,33.2 24,37 14.8,33.2 11,24 14.8,14.8 24,11 33.2,14.8"/><polygon points="43,24 37.5,37.5 24,43 10.5,37.5 5,24 10.5,10.5 24,5 37.5,10.5"/></g><ellipse cx="24" cy="27" rx="4.6" ry="6" fill="#35205e" stroke="#2a1545" stroke-width="1.6"/><circle cx="24" cy="19.5" r="3.6" fill="#35205e" stroke="#2a1545" stroke-width="1.6"/><circle cx="22.7" cy="19" r="0.9" fill="#ff6b6b"/><circle cx="25.3" cy="19" r="0.9" fill="#ff6b6b"/>',
+P14:'<path d="M14 44V24a10 10 0 0 1 20 0v20Z" fill="#7d8798" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M20 27h8M21.5 32h5M20 37h8" stroke="#4b5568" stroke-width="2.2" stroke-linecap="round"/><path d="M8 45h32" stroke="#3e7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M17 16q-1-8 6-10 6-1.6 9 3l6-1-4.4 4q.4 5-4 6.4L24 21l-1.4-4.6Q19 16.8 17 16Z" fill="#1d122e" stroke="#2a1545" stroke-width="1.6" stroke-linejoin="round"/><circle cx="29" cy="10.5" r="1.3" fill="#ffd94d"/><path d="M22 20l-1 3M27 20l1 3" stroke="#e8a91c" stroke-width="1.8" stroke-linecap="round"/>',
+P15:'<path d="M13 43V21a11 11 0 0 1 22 0v22Z" fill="#b9c1cf" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><text x="24" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="10.5" fill="#3d4657">RIP</text><path d="M18 35h12M20.5 39.5h7" stroke="#6b7686" stroke-width="2.2" stroke-linecap="round"/><path d="M7 45h34" stroke="#3e7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 45q-1-5-4-7M37 45q1-5 4-7" fill="none" stroke="#57cc5e" stroke-width="2.2" stroke-linecap="round"/><circle cx="35" cy="40" r="2.6" fill="#ff8fb3" stroke="#2a1545" stroke-width="1.2"/>',
+P16:'<circle cx="24" cy="21" r="15" fill="#b79ced" stroke="#2a1545" stroke-width="2"/><path d="M14 27q7-9 16-6-4 8-13 9Z" fill="#8b3fd9" opacity=".65"/><path d="M17 13q4-3 9-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M33 10l1.2 3 3 1.2-3 1.2L33 18.4l-1.2-3-3-1.2 3-1.2Z" fill="#fff"/><path d="M15 39h18l3 6H12Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="42" r="1.8" fill="#ffb347"/>',
+P17:'<path d="M27 27L13 43" stroke="#f7ecd2" stroke-width="4.6" stroke-linecap="round"/><path d="M27 27L13 43" stroke="#2a1545" stroke-width="1.4" stroke-dasharray="2 44" stroke-linecap="round"/><circle cx="31" cy="17" r="14" fill="#f5821f" stroke="#2a1545" stroke-width="2"/><path d="M31 17a4 4 0 1 1 4 4 7.5 7.5 0 1 1-7.5-7.5A11 11 0 1 1 42 24" fill="none" stroke="#c85a10" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="17" r="2.2" fill="#ffd94d"/>',
+P18:'<path d="M19 6h10l6 12-3.4 26H16.4L13 18Z" fill="#4b237a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M20.4 11h7.2l4.4 8.6-2.6 19.4H18.6L16 19.6Z" fill="none" stroke="#8f7bb5" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 40V31a5.5 5.5 0 0 1 11 0v9l-2.8-2.6L15.5 40l-2.7-2.6Z" fill="#ffffff" stroke="#2a1545" stroke-width="1.7" stroke-linejoin="round"/><circle cx="13" cy="30.5" r="1.1" fill="#2a1545"/><circle cx="18" cy="30.5" r="1.1" fill="#2a1545"/><path d="M28 44V36a5 5 0 0 1 10 0v8l-2.5-2.4L33 44l-2.5-2.4Z" fill="#ffe9f2" stroke="#2a1545" stroke-width="1.7" stroke-linejoin="round"/><circle cx="31.2" cy="35.6" r="1" fill="#2a1545"/><circle cx="34.8" cy="35.6" r="1" fill="#2a1545"/>',
+P19:'<path d="M18 4h12l7 13-4 27H15L11 17Z" fill="#6b3f22" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 9h9l5 9.5-3.2 20.5H17.7L14.5 18.5Z" fill="none" stroke="#a06a3a" stroke-width="2" stroke-linejoin="round"/><path d="M24 16v15M18.5 21h11" stroke="#ffb347" stroke-width="3.4" stroke-linecap="round"/>',
+P20:'<path d="M22 24L7 13q-4 11 0 22Z M26 24l15-11q4 11 0 22Z" fill="#c39bff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M21 27l-4 13 6-3.4L27 40l-2-13Z" fill="#8b3fd9" stroke="#2a1545" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="24" cy="24" rx="6" ry="7" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><circle cx="21.8" cy="23" r="1.7" fill="#2a1545"/><circle cx="26.2" cy="23" r="1.7" fill="#2a1545"/><path d="M24 25.6l-1.2 2.2h2.4Z" fill="#2a1545"/>',
+P21:'<rect x="15" y="5" width="18" height="6" rx="2.4" fill="#c98d4e" stroke="#2a1545" stroke-width="2"/><path d="M14 14h20v24a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6Z" fill="#ffd7e8" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M14 24q5-3.4 10 0t10 0v14a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6Z" fill="#ff8fb3"/><circle cx="20" cy="33" r="2" fill="#fff"/><circle cx="28" cy="38" r="1.6" fill="#fff"/><circle cx="27" cy="29" r="1.3" fill="#fff"/><path d="M18 18v18" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>',
+P22:'<path d="M9 10q7.5-4 15 0 7.5-4 15 0v30q-7.5-4-15 0-7.5-4-15 0Z" fill="#7a4ae0" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M13 14q5.5-2.8 11 0 5.5-2.8 11 0v22q-5.5-2.8-11 0-5.5-2.8-11 0Z" fill="#f3dfae"/><path d="M24 14v22" stroke="#c9a86a" stroke-width="2"/><path d="M16.5 20h4.5M16.5 25h4.5M27 20h4.5M27 25h4.5" stroke="#8a6a35" stroke-width="1.9" stroke-linecap="round"/><path d="M24 4l1.2 3 3 1.2-3 1.2L24 12.4l-1.2-3-3-1.2 3-1.2Z" fill="#ffd94d"/><path d="M33 38l4 7-4.6-1.8L29 45l1.4-6Z" fill="#c93b4a" stroke="#2a1545" stroke-width="1.5" stroke-linejoin="round"/>',
+P23:'<g fill="none" stroke="#8a3a5c" stroke-width="2.6" stroke-linecap="round"><path d="M18 22Q8 16 5 6M17 27Q6 26 3 18M17 33Q7 36 5 44M19 38q-7 4-8 8M30 22q10-6 13-16M31 27q11-1 14-9M31 33q10 3 12 11M29 38q7 4 8 8"/></g><ellipse cx="24" cy="32" rx="8.5" ry="11" fill="#ff8fb3" stroke="#2a1545" stroke-width="2"/><circle cx="24" cy="19" r="6.5" fill="#ffb3c9" stroke="#2a1545" stroke-width="2"/><circle cx="21.6" cy="18" r="1.5" fill="#2a1545"/><circle cx="26.4" cy="18" r="1.5" fill="#2a1545"/><path d="M24 27l3 5-3 5-3-5Z" fill="#c93b6e"/>',
+P24:'<path d="M11 15h26l-2.6 27a4 4 0 0 1-4 3.6H17.6a4 4 0 0 1-4-3.6Z" fill="#57a64b" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M9 15q15-7 30 0-15 5-30 0Z" fill="#2e5c2a" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M15 9h18v6H15Z" fill="#1d122e"/><path d="M11 22H5v5h6.6M37 22h6v5h-6.6" fill="#9aa3b2" stroke="#2a1545" stroke-width="1.8" stroke-linejoin="round"/><circle cx="19" cy="28" r="2.6" fill="#1d122e"/><circle cx="29" cy="28" r="2.6" fill="#1d122e"/><path d="M18 37h12" stroke="#1d122e" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 37v3M24 37v3M27.5 37v3" stroke="#1d122e" stroke-width="1.8" stroke-linecap="round"/><path d="M17 41q3 2 6 0" fill="none" stroke="#2e5c2a" stroke-width="2" stroke-linecap="round"/>',
+P25:'<rect x="20" y="4" width="8" height="7" rx="2" fill="#c98d4e" stroke="#2a1545" stroke-width="2"/><path d="M20 11h8v7q10 4 10 13a14 13 0 1 1-28 0q0-9 10-13Z" fill="#cfe8ff" opacity=".75" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M12 30q6-4 12 0t12 0q1 12-12 12T12 30Z" fill="#3fae5a"/><circle cx="19" cy="35" r="2.2" fill="#b9f2bc"/><circle cx="27" cy="38" r="1.7" fill="#b9f2bc"/><circle cx="25" cy="32" r="1.3" fill="#b9f2bc"/><path d="M16 24q-3 4-2 9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>',
+P26:'<path d="M8 44q2-16 8-22l8 6 8-6q6 6 8 22Z" fill="#7a1f2e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M17 40l7-9 7 9-7 4Z" fill="#f7ecd2"/><circle cx="24" cy="19" r="11" fill="#f2d7c4" stroke="#2a1545" stroke-width="2"/><path d="M13.5 16q1-10 10.5-10t10.5 10l-4.5-3.4q-1 4-6 4t-6-4Z" fill="#1d122e"/><circle cx="19.8" cy="20" r="1.6" fill="#c93b4a"/><circle cx="28.2" cy="20" r="1.6" fill="#c93b4a"/><path d="M19 26q5 3.4 10 0l-1.6 5-2-3.4h-2.8l-2 3.4Z" fill="#ffffff" stroke="#2a1545" stroke-width="1.5" stroke-linejoin="round"/><circle cx="24" cy="37" r="2" fill="#c93b4a"/>',
+P27:'<circle cx="24" cy="11" r="7.5" fill="#b06a32" stroke="#2a1545" stroke-width="2"/><path d="M18 20q-9-3-12 3 4 5 10 4l-1 17h6.4l2.6-10 2.6 10H33l-1-17q6 1 10-4-3-6-12-3a9 9 0 0 1-12 0Z" fill="#b06a32" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="21.4" cy="10.4" r="1.2" fill="#fff"/><circle cx="26.6" cy="10.4" r="1.2" fill="#fff"/><path d="M20.8 14q3.2 2.4 6.4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M18.4 22q5.6 3 11.2 0M16.6 40h5M26.4 40h5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="27" r="1.9" fill="#c93b4a"/><circle cx="24" cy="33" r="1.9" fill="#57cc5e"/>',
+P28:'<circle cx="24" cy="9" r="8" fill="#ffd94d" opacity=".35"/><path d="M24 2q4.4 5.4 0 10.6Q19.6 7.4 24 2Z" fill="#f5821f" stroke="#2a1545" stroke-width="1.7" stroke-linejoin="round"/><path d="M24 13v4" stroke="#2a1545" stroke-width="2" stroke-linecap="round"/><path d="M18 17h12q2 3 1 6H17q-1-3 1-6Z" fill="#fff3d6" stroke="#2a1545" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="24" cy="32" rx="12.5" ry="11" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><path d="M18 40h12v4.4a2.6 2.6 0 0 1-2.6 2.6h-6.8A2.6 2.6 0 0 1 18 44.4Z" fill="#f7ecd2" stroke="#2a1545" stroke-width="2"/><circle cx="19.4" cy="32" r="3.6" fill="#2a1545"/><circle cx="28.6" cy="32" r="3.6" fill="#2a1545"/><path d="M24 35.4l-2 3.8h4Z" fill="#2a1545"/><path d="M20.8 41.6v3.6M24 41.6v4.2M27.2 41.6v3.6" stroke="#2a1545" stroke-width="1.5" stroke-linecap="round"/>',
+P29:'<path d="M4 24Q24 7 44 24 24 41 4 24Z" fill="#ffffff" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.5" fill="#3f8fd9" stroke="#2a1545" stroke-width="1.8"/><circle cx="24" cy="24" r="3.8" fill="#1d122e"/><circle cx="27" cy="20.5" r="1.8" fill="#fff"/><path d="M9 15q-2 3-1.6 6M39 15q2 3 1.6 6M12 34q2 2.4 5 3.4M36 34q-2 2.4-5 3.4" fill="none" stroke="#c93b4a" stroke-width="1.7" stroke-linecap="round"/><path d="M13 13l-3-5M24 10V4M35 13l3-5" stroke="#2a1545" stroke-width="2.4" stroke-linecap="round"/>',
+P30:'<path d="M18 4h12l7 13-4 27H15L11 17Z" fill="#f5821f" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 9h9l5 9.5-3.2 20.5H17.7L14.5 18.5Z" fill="none" stroke="#c85a10" stroke-width="2" stroke-linejoin="round"/><path d="M18.6 21l5 0-2.5-5Z M24.4 21l5 0-2.5-5Z" fill="#2a1545"/><path d="M18 29l3 2.4 3-2.4 3 2.4 3-2.4q-1.4 5.6-6 5.6t-6-5.6Z" fill="#2a1545"/>',
+P31:'<path d="M14 42q-4-14 4-22l-5-9 10 4q3-8 12-9l-2 7 9 2-8 6q3 10-4 16l4 7-10-4q-5 3-10 2Z" fill="#57a64b" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><path d="M20 24q-9-8-16-6 3 9 10 13Z" fill="#8fe388" stroke="#2a1545" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 15l-3-8 8 4M33 12l1-8 6 7" fill="#ffd94d" stroke="#2a1545" stroke-width="1.7" stroke-linejoin="round"/><circle cx="33" cy="19" r="2.2" fill="#1d122e"/><circle cx="33.8" cy="18.2" r=".8" fill="#fff"/><path d="M38 25q3 1.4 3 4-3.4.4-5.4-1.6Z" fill="#ffffff" stroke="#2a1545" stroke-width="1.4" stroke-linejoin="round"/><circle cx="42" cy="31" r="2.6" fill="#ffb347" opacity=".85"/><path d="M22 33q4 3 9 1" fill="none" stroke="#2e5c2a" stroke-width="2.2" stroke-linecap="round"/>',
+P32:'<path d="M19 44v-9q-7-1-8-8l-1.6-13q-.4-4 3-4.4 3-.4 3.8 3L17.6 20V7q0-4 3.4-4T24.4 7v11V5.4q0-4 3.4-4t3.4 4V18l1-9.4q.4-3.6 3.6-3.2 3 .4 2.6 4L37 22q4.6-4.4 7.6-2.2 2.6 2-.6 6L37 34q-1 7-8 8v2Z" fill="#6fae4e" stroke="#2a1545" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="31" r="5" fill="#ffffff" stroke="#2a1545" stroke-width="1.8"/><circle cx="24" cy="31" r="2.3" fill="#5e2f96"/><circle cx="24.9" cy="30" r=".8" fill="#fff"/><path d="M15 38q4 2.4 8 1M31 40q3.4-.4 5.4-3" fill="none" stroke="#2e5c2a" stroke-width="2" stroke-linecap="round"/><path d="M19 44h10" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/>'
 };
 function iconSVG(code){
   return '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + (ICONS[code] || "") + '</svg>';
@@ -787,9 +812,10 @@ function validateBoard(board){
 }
 
 /* ---------- state ---------- */
-var mode = "random";
+var mode = "preset";
 var currentBoards = [];       /* arrays of 64 codes */
 var currentMeta = "";         /* description line for copy text */
+var currentTitles = [];       /* board titles for copy text */
 var blankCells = new Array(64).fill(null);
 var blankTool = null;         /* code, "clear", or null = select/type */
 var blankSelected = null;     /* index */
@@ -816,7 +842,7 @@ function boardGridHTML(board, boardIndex, interactive){
       if (code){
         var piece = PIECE_BY_CODE[code];
         html += '<button type="button" class="cell" data-board="' + boardIndex + '" data-index="' + i +
-          '" data-code="' + code + '" aria-pressed="false" aria-label="' + coord + ': ' + code + ' ' + esc(piece.name) + '">' +
+          '" data-code="' + code + '" aria-pressed="false" title="' + coord + ': ' + esc(piece.name) + '" aria-label="' + coord + ': ' + code + ' ' + esc(piece.name) + '">' +
           iconSVG(code) + '<span class="code">' + code + '</span></button>';
       } else {
         html += '<button type="button" class="cell empty" data-board="' + boardIndex + '" data-index="' + i +
@@ -898,14 +924,14 @@ function allBoardsText(){
   }
   var parts = ["Halloween Puzzle Expert — " + currentMeta];
   currentBoards.forEach(function(board, i){
-    parts.push(boardText(board, "Board " + (i + 1)));
+    parts.push(boardText(board, currentTitles[i] || ("Board " + (i + 1))));
   });
   parts.push(legendText());
   return parts.join("\n\n");
 }
 function legendText(){
   return "Legend:\n" + PIECES.map(function(p){
-    return "  " + p.code + " = " + p.name + (p.confirmed ? "" : " (placeholder motif: " + p.motif + ")");
+    return "  " + p.code + " = " + p.name;
   }).join("\n");
 }
 function copyText(text, doneMessage){
@@ -937,6 +963,16 @@ function clampedCount(){
   return n;
 }
 function generate(){
+  if (mode === "preset"){
+    currentBoards = [REVEALED_BOARD.slice()];
+    currentTitles = ["Warren's revealed board"];
+    currentMeta = "Warren's revealed board — the complete Expert layout uncovered in-game";
+    renderBoards(currentBoards, currentTitles, "Rows 1-8, columns A-H · tap a card to find its twin");
+    setStatus("<strong>Warren&rsquo;s revealed board</strong> &mdash; the exact Expert layout uncovered in-game, " +
+      "all 32 real pieces each exactly twice (checked). Tap any card to highlight its pair, " +
+      "or switch to Random / Enumerate for every other combination.");
+    return;
+  }
   var n = clampedCount();
   if (mode === "random"){
     var seedInput = document.getElementById("seed").value.trim();
@@ -946,6 +982,7 @@ function generate(){
     for (var i = 0; i < n; i++) currentBoards.push(randomBoard(rng));
     currentMeta = n + " random board" + (n > 1 ? "s" : "") + ", seed \"" + seedUsed + "\"";
     var titles = currentBoards.map(function(_, i){ return "Random board " + (i + 1); });
+    currentTitles = titles;
     renderBoards(currentBoards, titles, "Seed: " + seedUsed);
     var allOk = currentBoards.every(validateBoard);
     setStatus("<strong>Generated " + n + " random board" + (n > 1 ? "s" : "") + "</strong> with seed <strong>" +
@@ -955,6 +992,7 @@ function generate(){
     currentBoards = enumerateBoards(n);
     currentMeta = "first " + n + " board" + (n > 1 ? "s" : "") + " in pair-placement order (capped at " + n + ")";
     var titles2 = currentBoards.map(function(_, i){ return "Enumerated board " + (i + 1); });
+    currentTitles = titles2;
     renderBoards(currentBoards, titles2, "Pair-placement order, capped");
     setStatus("<strong>Showing the first " + n + " layout" + (n > 1 ? "s" : "") + "</strong> in deterministic " +
       "pair-placement order (P01 placed first, then P02, and so on). Enumeration is capped at 50 boards here: " +
@@ -1034,8 +1072,8 @@ function buildPalette(){
     '<span style="font-size:1.3rem;line-height:1" aria-hidden="true">&#9003;</span><span class="code">CLEAR CELL</span></button>';
   PIECES.forEach(function(p){
     html += '<button type="button" class="palette-btn" data-code="' + p.code + '" aria-pressed="false" ' +
-      'aria-label="Place ' + p.code + ' ' + esc(p.name) + '">' + iconSVG(p.code) +
-      '<span class="code">' + p.code + '</span><span class="placed">0/2</span></button>';
+      'title="Place ' + esc(p.name) + '" aria-label="Place ' + p.code + ' ' + esc(p.name) + '">' + iconSVG(p.code) +
+      '<span class="code">' + p.code + '</span><span class="pname">' + esc(p.name) + '</span><span class="placed">0/2</span></button>';
   });
   palette.innerHTML = html;
   palette.querySelectorAll(".palette-btn").forEach(function(btn){
@@ -1074,14 +1112,16 @@ function applyTypedCode(){
   if (!code){
     var lower = raw.toLowerCase();
     var found = PIECES.filter(function(p){
-      return p.name.toLowerCase() === lower || p.motif.toLowerCase() === lower;
+      return p.name.toLowerCase() === lower;
     })[0] || PIECES.filter(function(p){
-      return p.name.toLowerCase().indexOf(lower) === 0 && p.confirmed;
+      return p.name.toLowerCase().indexOf(lower) === 0;
+    })[0] || PIECES.filter(function(p){
+      return p.name.toLowerCase().indexOf(lower) !== -1;
     })[0];
     if (found) code = found.code;
   }
   if (!code){
-    setStatus("Couldn&rsquo;t read &ldquo;" + esc(raw) + "&rdquo; &mdash; use a code from <strong>P01</strong> to <strong>P32</strong>, or a confirmed name like Ghost.");
+    setStatus("Couldn&rsquo;t read &ldquo;" + esc(raw) + "&rdquo; &mdash; use a code from <strong>P01</strong> to <strong>P32</strong>, or a piece name like Ghost or Zombie hand.");
     return;
   }
   blankCells[blankSelected] = code;
@@ -1094,10 +1134,11 @@ function applyTypedCode(){
 /* ---------- legend ---------- */
 function buildLegend(){
   document.getElementById("legend").innerHTML = PIECES.map(function(p){
+    var spots = [];
+    REVEALED_BOARD.forEach(function(code, i){ if (code === p.code) spots.push(coordOf(i)); });
     return '<div class="legend-item"><span class="swatch">' + iconSVG(p.code) + '</span>' +
       '<span><span class="code">' + p.code + '</span><br><span class="name">' + esc(p.name) + '</span><br>' +
-      '<span class="note">' + (p.confirmed ? "Confirmed piece &middot; 2 cards"
-        : "Unconfirmed &middot; placeholder motif: " + esc(p.motif)) + '</span></span></div>';
+      '<span class="note">Revealed board: ' + spots.join(" &amp; ") + ' &middot; 2 cards</span></span></div>';
   }).join("");
 }
 
@@ -1115,12 +1156,12 @@ function setMode(next){
     tab.setAttribute("aria-selected", tab.getAttribute("data-mode") === next ? "true" : "false");
   });
   var isBlank = next === "blank";
-  document.getElementById("gen-controls").hidden = isBlank;
+  document.getElementById("gen-controls").hidden = isBlank || next === "preset";
   document.getElementById("blank-controls").hidden = !isBlank;
   document.getElementById("boards").hidden = isBlank;
   document.getElementById("blank-board").hidden = !isBlank;
   document.getElementById("seed-field").hidden = next !== "random";
-  if (!isBlank) document.getElementById("mode-note").textContent = MODE_NOTES[next];
+  if (!isBlank && MODE_NOTES[next]) document.getElementById("mode-note").textContent = MODE_NOTES[next];
   if (isBlank){
     renderBlank();
     setStatus("Blank tracking chart ready. Pick a piece from the palette, then tap cells to place it.");
@@ -1222,7 +1263,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
 /* ---------- init ---------- */
 buildLegend();
 buildPalette();
-setMode("random");
+setMode("preset");
 </script>
 </body>
 </html>
