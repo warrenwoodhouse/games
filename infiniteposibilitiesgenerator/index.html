@@ -1,0 +1,2130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="An infinite possibilities generator: superposition, collapse and entangled pairs across every universe a shuffle can deal." />
+<link rel="icon" href="data:," />
+<title>Infinite Possibilities Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#070a1c; --bg2:#0b1030; --panel:#10173d; --panel2:#151e4d;
+    --ink:#eef0ff; --muted:#a9b2e0; --faint:#7781b8;
+    --gold:#f2c14e; --teal:#4fe3c1; --violet:#9a7bff; --rose:#ff7ba9;
+    --line:rgba(154,164,255,.22); --line2:rgba(154,164,255,.42);
+    --cell:#131b47; --cell-edge:rgba(154,164,255,.30);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1100px 620px at 82% -8%, rgba(154,123,255,.20), transparent 60%),
+      radial-gradient(900px 560px at -10% 22%, rgba(79,227,193,.10), transparent 55%),
+      radial-gradient(760px 520px at 55% 108%, rgba(242,193,78,.08), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+    background-color:var(--bg);
+    min-height:100vh;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 20px 64px}
+  h1,h2,h3{font-family:"Marcellus",Georgia,serif;font-weight:400;letter-spacing:.01em}
+  a{color:var(--teal)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px;text-align:center}
+  .hero .orbit{width:92px;height:92px;margin:0 auto 6px;display:block}
+  .hero h1{font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.08;margin:8px 0 10px}
+  .hero h1 .thin{color:var(--gold)}
+  .tagline{font-family:"Marcellus",Georgia,serif;font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);margin:0 0 18px}
+  .tagline strong{color:var(--ink);font-weight:400}
+  .hero p.lede{max-width:680px;margin:0 auto;color:var(--muted);line-height:1.65;font-size:1rem}
+  .count-strip{margin:28px auto 0;max-width:860px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 14px}
+  .count-strip .label{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .count-strip .big{font-family:"IBM Plex Mono",monospace;font-size:clamp(.82rem,2.35vw,1.22rem);
+    line-height:1.55;word-break:break-all;color:var(--gold);margin:8px 0 4px}
+  .count-strip .sub{color:var(--muted);font-size:.92rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px;margin:12px auto 0}
+  .stat{background:rgba(16,23,61,.72);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+  .stat .v{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;color:var(--teal)}
+  .stat .k{font-size:.74rem;color:var(--faint);margin-top:3px;line-height:1.35}
+
+  /* ---------- controls ---------- */
+  .controls{margin:34px 0 0;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .ctl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .ctl-row + .ctl-row{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .ctl-label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+  .size-btn,.btn{
+    font:inherit;font-size:.92rem;color:var(--ink);background:#1a2458;
+    border:1px solid var(--line2);border-radius:999px;padding:8px 16px;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .1s;min-height:40px}
+  .size-btn:hover,.btn:hover{background:#232f6e;border-color:var(--violet)}
+  .size-btn:active,.btn:active{transform:translateY(1px)}
+  .size-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#241a02;font-weight:600}
+  .btn.primary{background:linear-gradient(180deg,#ffd97a,var(--gold));border-color:var(--gold);color:#241a02;font-weight:600}
+  .btn.primary:hover{background:linear-gradient(180deg,#ffe39a,#f7cd66)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .seed-input,.index-input,.num-input{
+    font-family:"IBM Plex Mono",monospace;font-size:.95rem;color:var(--ink);
+    background:#0a0f2e;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;min-height:40px}
+  .seed-input{width:190px;max-width:56vw}
+  .index-input{width:230px;max-width:64vw}
+  .seed-input:focus,.index-input:focus,.num-input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .hint{font-size:.84rem;color:var(--faint);line-height:1.5}
+  .universe-code{font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--teal);
+    background:#0a0f2e;border:1px solid var(--line);border-radius:10px;padding:9px 12px;word-break:break-all}
+
+  /* ---------- board + panel ---------- */
+  .stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:18px;margin-top:18px;align-items:start}
+  .board-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px}
+  .board-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .board-head h2{margin:0;font-size:1.35rem}
+  .state-pill{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--violet);color:var(--violet)}
+  .state-pill.collapsed{border-color:var(--gold);color:var(--gold)}
+  .state-pill.partial{border-color:var(--teal);color:var(--teal)}
+  .board-shell{position:relative;max-width:640px;margin:0 auto}
+  .board{display:grid;gap:6px;position:relative;z-index:1}
+  .cell{
+    position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--cell-edge);
+    background:radial-gradient(120% 120% at 30% 20%,#1b2560,var(--cell) 70%);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    transition:border-color .15s,box-shadow .15s,background .2s;min-height:0}
+  .cell:hover{border-color:var(--violet)}
+  .cell:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .cell .coord{position:absolute;top:3px;left:6px;font-size:.58rem;letter-spacing:.06em;color:var(--faint);
+    font-family:"IBM Plex Mono",monospace;pointer-events:none}
+  .cell svg{width:72%;height:72%;pointer-events:none}
+  .cell.ghost svg{opacity:.5;filter:blur(1.6px) saturate(1.4)}
+  .cell.ghost::after{content:"";position:absolute;inset:0;border-radius:12px;
+    background:radial-gradient(60% 60% at 50% 50%,rgba(154,123,255,.16),transparent 75%)}
+  .cell.observed{background:radial-gradient(120% 120% at 30% 20%,#26327a,#182159 72%);cursor:pointer}
+  .cell.observed svg{opacity:1;filter:none}
+  .cell.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,193,78,.55),0 0 22px rgba(242,193,78,.35)}
+  .cell.twin{border-color:var(--teal);box-shadow:0 0 0 2px rgba(79,227,193,.55),0 0 22px rgba(79,227,193,.35)}
+  .cell.possible{border-color:rgba(79,227,193,.65);box-shadow:inset 0 0 0 1px rgba(79,227,193,.4),0 0 14px rgba(79,227,193,.22)}
+  .cell.flip{animation:flip .55s ease both}
+  @keyframes flip{0%{transform:rotateY(88deg) scale(.92);opacity:.2}100%{transform:rotateY(0) scale(1);opacity:1}}
+  .link-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
+  .link-layer line{stroke:var(--teal);stroke-width:2.5;stroke-dasharray:7 6;stroke-linecap:round;
+    filter:drop-shadow(0 0 6px rgba(79,227,193,.8));animation:dashmove 1.1s linear infinite}
+  .link-layer circle{fill:var(--teal)}
+  @keyframes dashmove{to{stroke-dashoffset:-26}}
+  .board-foot{margin-top:14px;color:var(--muted);font-size:.92rem;line-height:1.6;min-height:2.9em}
+  .board-foot strong{color:var(--ink);font-weight:600}
+  .progress{height:8px;border-radius:99px;background:#0a0f2e;border:1px solid var(--line);overflow:hidden;margin-top:10px}
+  .progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--teal),var(--gold));transition:width .4s ease}
+
+  .side{display:flex;flex-direction:column;gap:18px}
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px}
+  .panel h3{margin:0 0 6px;font-size:1.18rem}
+  .panel p{color:var(--muted);line-height:1.6;font-size:.93rem;margin:6px 0}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--faint)} .kv .v{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;word-break:break-all}
+  .amp-list{margin-top:10px;display:flex;flex-direction:column;gap:5px;max-height:330px;overflow-y:auto;padding-right:4px}
+  .amp-row{display:grid;grid-template-columns:26px 1fr 86px;align-items:center;gap:9px;font-size:.82rem}
+  .amp-row .ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+  .amp-row .ic svg{width:22px;height:22px}
+  .amp-track{height:12px;background:#0a0f2e;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .amp-fill{height:100%;border-radius:99px;transition:width .35s ease}
+  .amp-val{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);text-align:right}
+  .amp-name{grid-column:2;color:var(--faint);font-size:.74rem;margin-top:-3px}
+
+  /* ---------- calculator ---------- */
+  .calc{margin-top:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px}
+  .calc h2{margin:0 0 6px;font-size:1.45rem}
+  .calc p{color:var(--muted);line-height:1.65;max-width:760px}
+  .calc-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .calc-controls input[type="range"]{flex:1 1 220px;accent-color:var(--gold);min-height:40px}
+  .calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .calc-out .stat{padding:16px 12px}
+  .calc-out .stat .v{font-size:1.12rem;word-break:break-word}
+
+  /* ---------- explain ---------- */
+  .explain{margin-top:52px}
+  .explain > h2{font-size:clamp(1.6rem,3.6vw,2.2rem);text-align:center;margin:0 0 8px}
+  .explain .sub{text-align:center;color:var(--muted);max-width:660px;margin:0 auto 26px;line-height:1.65}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px}
+  .card .glyph{width:44px;height:44px;margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:1.3rem}
+  .card .maps{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .card p{color:var(--muted);line-height:1.68;margin:8px 0;font-size:.96rem}
+  .card p strong{color:var(--ink);font-weight:600}
+  .sparks{margin-top:16px;background:
+      radial-gradient(700px 300px at 50% -40%,rgba(242,193,78,.16),transparent 65%),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;text-align:center}
+  .sparks h3{font-size:1.5rem;margin:0 0 10px}
+  .sparks p{color:var(--muted);line-height:1.7;max-width:720px;margin:8px auto}
+  .sparks .quote{font-family:"Marcellus",Georgia,serif;font-size:1.25rem;color:var(--ink);margin:16px auto 4px}
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:.88rem;line-height:1.7;text-align:center}
+  footer a{color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(16px);background:#1d2863;color:var(--ink);
+    border:1px solid var(--line2);border-radius:999px;padding:10px 20px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- expansions ---------- */
+  .board.dense{gap:3px}
+  .board.dense .cell{border-radius:6px}
+  .board.dense .cell .coord{display:none}
+  .moon-nod{font-family:"Marcellus",Georgia,serif;color:var(--gold);font-size:1.02rem;margin:20px 0 0}
+  .moon-nod .moon{display:inline-block;width:.95em;height:.95em;border-radius:50%;vertical-align:-.12em;margin-right:.35em;
+    background:radial-gradient(circle at 35% 35%,#fff3b0,var(--gold) 62%,#b8860b);box-shadow:0 0 14px rgba(242,193,78,.75)}
+  .exp-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 0;max-width:860px}
+  .exp-nav a{color:var(--ink);text-decoration:none;font-size:.88rem;border:1px solid var(--line2);
+    border-radius:999px;padding:7px 14px;background:rgba(16,23,61,.72)}
+  .exp-nav a:hover{border-color:var(--gold);color:var(--gold)}
+  .expansions{margin-top:52px}
+  .expansions > h2{font-size:clamp(1.6rem,3.6vw,2.2rem);text-align:center;margin:0 0 8px}
+  .expansions .sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 26px;line-height:1.65}
+  .lab{margin-top:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;scroll-margin-top:18px}
+  .lab h3{margin:0 0 4px;font-size:1.5rem}
+  .lab .maps{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .lab p{color:var(--muted);line-height:1.65;font-size:.95rem}
+  .lab p strong{color:var(--ink);font-weight:600}
+  .lab-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;margin-top:14px}
+  .lab-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .lab-controls input[type="range"]{flex:1 1 180px;accent-color:var(--gold);min-height:40px}
+  .lab .stats{margin:12px 0 0;max-width:none}
+  .readout{font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--teal);background:#0a0f2e;
+    border:1px solid var(--line);border-radius:10px;padding:10px 14px;line-height:1.6;word-break:break-word}
+  /* spark egg */
+  .egg-stage{text-align:center;padding:8px 0 2px}
+  .egg-btn{background:none;border:none;cursor:pointer;padding:6px;border-radius:24px}
+  .egg-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  .egg-svg{width:168px;max-width:52vw;height:auto;display:block;margin:0 auto}
+  .egg-shell{fill:url(#eggGrad);stroke:rgba(255,225,161,.55);stroke-width:1.6}
+  .egg-crack{fill:none;stroke:#241a02;stroke-width:2.4;stroke-linejoin:round;opacity:0;transition:opacity .4s}
+  .egg-spark{opacity:0;transition:opacity .6s}
+  .egg-stage.stage-1 .egg-crack.c1{opacity:.85}
+  .egg-stage.stage-2 .egg-crack{opacity:.95}
+  .egg-stage.stage-3 .egg-crack{opacity:.95}
+  .egg-stage.stage-3 .egg-spark{opacity:1}
+  .egg-stage.stage-3 .egg-top{transform:translateY(-16px) rotate(-9deg);transform-origin:100px 92px;transition:transform .7s ease}
+  .egg-top{transition:transform .7s ease}
+  .egg-glow{opacity:0;transition:opacity .8s}
+  .egg-stage.stage-3 .egg-glow{opacity:.9}
+  .spark-name{font-family:"Marcellus",Georgia,serif;font-size:clamp(1.5rem,4vw,2.1rem);color:var(--gold);margin:4px 0 2px}
+  .history{margin:10px 0 0;padding:0;list-style:none}
+  .history li{padding:8px 0 8px 22px;position:relative;color:var(--muted);line-height:1.6;font-size:.93rem;
+    border-bottom:1px dashed var(--line)}
+  .history li:last-child{border-bottom:none}
+  .history li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 8px rgba(242,193,78,.8)}
+  .history li strong{color:var(--ink)}
+  /* entanglement lab */
+  .twin-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:16px 0 6px}
+  .station{text-align:center;background:#0a0f2e;border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+  .station .who{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .orb{width:64px;height:64px;border-radius:50%;margin:10px auto 6px;display:flex;align-items:center;justify-content:center;
+    font-family:"Marcellus",Georgia,serif;font-size:1.7rem;color:#0a0f2e;
+    background:radial-gradient(circle at 34% 30%,#ffffff,var(--teal) 55%,#14705a);box-shadow:0 0 26px rgba(79,227,193,.45)}
+  .orb.b{background:radial-gradient(circle at 34% 30%,#ffffff,var(--rose) 55%,#8c2b52);box-shadow:0 0 26px rgba(255,123,169,.45)}
+  .orb.flash{animation:orbflash .55s ease}
+  @keyframes orbflash{0%{transform:scale(1.22)}100%{transform:scale(1)}}
+  .station .outcome{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.88rem;min-height:1.4em}
+  .twin-link{text-align:center;color:var(--faint);font-size:.8rem;line-height:1.5;max-width:130px}
+  .twin-link .wire{display:block;height:2px;margin:8px 0;border-radius:2px;
+    background:repeating-linear-gradient(90deg,var(--teal) 0 7px,transparent 7px 13px);opacity:.75}
+  .angle-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .angle-row .ctl-label{min-width:118px}
+  .twin-talk{margin-top:16px;background:#0a0f2e;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .twin-talk p{margin:6px 0;font-family:"Marcellus",Georgia,serif;font-size:1.12rem;color:var(--ink);line-height:1.55}
+  .twin-talk .who{font-family:"IBM Plex Sans",sans-serif;font-size:.74rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--faint);display:block;margin-bottom:2px}
+  .twin-talk .line-b{color:var(--rose)}
+  /* many-worlds tree */
+  .tree-wrap{background:#0a0f2e;border:1px solid var(--line);border-radius:14px;padding:10px 6px 4px;overflow:hidden}
+  .tree-wrap svg{width:100%;height:auto;display:block}
+  .tree-edge{stroke:rgba(154,164,255,.34);stroke-width:1.6}
+  .tree-edge.onpath{stroke:var(--gold);stroke-width:2.8}
+  .tree-node{fill:#1a2458;stroke:var(--line2);stroke-width:1.6;cursor:pointer}
+  .tree-node:hover{stroke:var(--teal)}
+  .tree-node.onpath{fill:var(--violet);stroke:#d3c4ff}
+  .tree-node.you{fill:var(--gold);stroke:#ffe1a1;stroke-width:2.4}
+  .tree-label{fill:var(--faint);font-size:11px;font-family:"IBM Plex Mono",monospace}
+  .tree-label.onpath{fill:var(--gold)}
+  /* domino universe */
+  .domino-canvas{width:100%;height:auto;display:block;background:#070b26;border:1px solid var(--line);border-radius:14px}
+  .domino-row{display:flex;gap:2px;justify-content:center;margin:12px 0 4px;flex-wrap:nowrap;overflow:hidden}
+  .domino{flex:1 1 0;max-width:14px;height:30px;border-radius:3px;background:#1a2458;border:1px solid var(--line);
+    transform-origin:bottom center;transition:transform .25s,background .25s}
+  .domino.fallen{background:linear-gradient(180deg,#ffd97a,var(--gold));transform:rotate(24deg) translateY(3px)}
+  /* two collapses lab */
+  .honesty{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;border:1px solid;vertical-align:middle}
+  .badge.proven{color:#0c2b21;background:var(--teal);border-color:var(--teal)}
+  .badge.theorised{color:var(--gold);border-color:var(--gold);background:rgba(242,193,78,.1)}
+  .badge.speculative{color:var(--rose);border-color:var(--rose);background:rgba(255,123,169,.08)}
+  .badge.open{color:var(--violet);border-color:var(--violet);background:rgba(154,123,255,.1)}
+  .honesty span.note{font-size:.84rem;color:var(--faint);align-self:center}
+  .collapse-stage{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .collapse-panel{background:#0a0f2e;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+  .collapse-panel h4{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:1.22rem;margin:0 0 2px}
+  .collapse-panel .sub2{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .collapse-panel canvas{width:100%;height:auto;display:block;border-radius:10px;background:#070b26}
+  .collapse-panel .cap{color:var(--muted);font-size:.9rem;line-height:1.6;margin:10px 0 0}
+  .collapse-panel .cap strong{color:var(--ink)}
+  .vs-row{display:flex;align-items:center;gap:14px;margin:18px 0 2px;color:var(--faint);font-size:.82rem;
+    letter-spacing:.14em;text-transform:uppercase}
+  .vs-row::before,.vs-row::after{content:"";flex:1;height:1px;background:var(--line)}
+  .vs-row .vs{font-family:"Marcellus",Georgia,serif;font-size:1.05rem;color:var(--gold);letter-spacing:.04em;text-transform:none}
+  .analogy{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .analogy .col{background:#0a0f2e;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+  .analogy h4{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:1.15rem;margin:0 0 8px}
+  .analogy ul{margin:0;padding:0;list-style:none}
+  .analogy li{color:var(--muted);line-height:1.6;font-size:.92rem;padding:7px 0 7px 24px;position:relative;
+    border-bottom:1px dashed var(--line)}
+  .analogy li:last-child{border-bottom:none}
+  .analogy li strong{color:var(--ink)}
+  .analogy .holds li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:600}
+  .analogy .breaks li::before{content:"✕";position:absolute;left:2px;color:var(--rose);font-weight:600}
+  .theory-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .theory{background:#0a0f2e;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+  .theory h4{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:1.2rem;margin:0 0 8px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .theory p{margin:6px 0;font-size:.93rem}
+  .theory .verdict{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px;color:var(--muted)}
+  .theory .verdict strong{color:var(--gold);font-weight:600}
+  .settle{margin-top:16px;background:radial-gradient(640px 260px at 50% -30%,rgba(154,123,255,.18),transparent 65%),#0a0f2e;
+    border:1px solid var(--line);border-radius:14px;padding:18px}
+  .settle h4{font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:1.25rem;margin:0 0 8px}
+  .settle ol{margin:8px 0;padding-left:22px;color:var(--muted);line-height:1.65;font-size:.94rem}
+  .settle li{margin:6px 0}
+  .settle li strong{color:var(--ink)}
+  @media (max-width:900px){
+    .collapse-stage,.analogy,.theory-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .lab-cols{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .lab{padding:16px 14px}
+    .twin-stage{grid-template-columns:1fr;gap:8px}
+    .twin-link{max-width:none}
+    .twin-link .wire{background:repeating-linear-gradient(180deg,var(--teal) 0 7px,transparent 7px 13px);
+      width:2px;height:26px;margin:4px auto}
+    .angle-row .ctl-label{min-width:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .orb.flash{animation:none}
+    .egg-stage.stage-3 .egg-top{transition:none}
+  }
+
+  @media (max-width:900px){
+    .stage{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .calc-out{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 14px 52px}
+    .board{gap:4px}
+    .cell{border-radius:9px}
+    .cell .coord{display:none}
+    .controls,.board-card,.panel,.calc{padding:14px}
+    .seed-input{width:150px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .cell.flip{animation:none}
+    .link-layer line{animation:none}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js"></script><site-header></site-header>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#9a7bff" stroke-width="1.6" opacity=".85">
+        <ellipse cx="50" cy="50" rx="44" ry="17"/>
+        <ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(60 50 50)"/>
+        <ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(120 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="7" fill="#f2c14e"/>
+      <circle cx="94" cy="50" r="3.4" fill="#4fe3c1"/>
+      <circle cx="28" cy="88" r="3" fill="#ff7ba9"/>
+      <circle cx="28" cy="12" r="2.6" fill="#eef0ff"/>
+    </svg>
+    <h1>Infinite <span class="thin">Possibilities</span> Generator</h1>
+    <p class="tagline"><strong>First we exist.</strong> Then somebody shuffles.</p>
+    <p class="lede">Every board below begins as a superposition — every layout it could ever be,
+      all at once. Observe a cell and reality picks one answer. Its entangled twin, somewhere
+      across the matrix, is constrained in the same instant. Each seed is a universe;
+      each universe is one possibility that stepped forward.</p>
+
+    <div class="count-strip" aria-live="polite">
+      <div class="label" id="countLabel">Possible universes · 8 × 8 matrix · 32 entangled pairs</div>
+      <div class="big" id="countBig">—</div>
+      <div class="sub" id="countSub">—</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="statDigits">—</div><div class="k">digits in the exact count</div></div>
+      <div class="stat"><div class="v" id="statSci">—</div><div class="k">universes, in scientific shorthand</div></div>
+      <div class="stat"><div class="v" id="statYears">—</div><div class="k">years to list them all at a billion per second</div></div>
+      <div class="stat"><div class="v" id="statRepeat">—</div><div class="k">shuffles before a repeat becomes a coin-flip</div></div>
+    </div>
+    <p class="moon-nod"><span class="moon" aria-hidden="true"></span>All of them, then. Cue the bad moon rising.</p>
+    <nav class="exp-nav" aria-label="Ways to expand the possibilities">
+      <a href="#matrix">Bigger matrices</a>
+      <a href="#spark-universes">Spark universes</a>
+      <a href="#entanglement-lab">Entanglement lab</a>
+      <a href="#many-worlds">Many-worlds branching</a>
+      <a href="#domino-universe">Domino universe</a>
+      <a href="#two-collapses">The two collapses</a>
+    </nav>
+  </header>
+
+  <section class="controls" id="matrix" aria-label="Universe controls">
+    <div class="ctl-row" role="group" aria-label="Matrix size">
+      <span class="ctl-label">Matrix</span>
+      <span id="sizeButtons"></span>
+      <span class="hint">All the way to 16 × 16: 128 entangled pairs, and an exact count
+        469 digits long. Finite — but it behaves like infinity.</span>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">Universe seed</span>
+      <input class="seed-input" id="seedInput" type="text" autocomplete="off" spellcheck="false"
+             aria-label="Universe seed" placeholder="e.g. first-light" />
+      <button class="btn" id="jumpSeedBtn" type="button">Jump to this universe</button>
+      <button class="btn" id="randomSeedBtn" type="button">Random universe</button>
+      <span class="universe-code" id="universeCode" title="Share this code and anyone can deal the identical universe">—</span>
+      <button class="btn ghost" id="copyCodeBtn" type="button">Copy code</button>
+    </div>
+    <div class="ctl-row">
+      <span class="ctl-label">Enumerate</span>
+      <button class="btn" id="prevUniverseBtn" type="button">← Previous universe</button>
+      <button class="btn" id="nextUniverseBtn" type="button">Next universe →</button>
+      <input class="index-input" id="indexInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+             aria-label="Universe number" placeholder="Universe № (0, 1, 2, …)" />
+      <button class="btn" id="goIndexBtn" type="button">Deal universe №</button>
+      <span class="hint">Enumeration walks every possible layout in order, one universe at a time.
+        Universe №0 is the perfectly sorted board. There are rather a lot of them.</span>
+    </div>
+    <div class="ctl-row">
+      <button class="btn primary" id="collapseBtn" type="button">Observe — collapse the whole universe</button>
+      <button class="btn" id="superposeBtn" type="button">Return to superposition</button>
+      <span class="hint">Or observe gently: tap any single cell to collapse just that one,
+        and watch its entangled twin's possibilities narrow.</span>
+    </div>
+  </section>
+
+  <div class="stage">
+    <section class="board-card" aria-label="Possibility matrix">
+      <div class="board-head">
+        <h2 id="boardTitle">The matrix</h2>
+        <span class="state-pill" id="statePill">Superposition</span>
+      </div>
+      <div class="board-shell" id="boardShell">
+        <div class="board" id="board" role="grid" aria-label="Possibility matrix cells"></div>
+        <svg class="link-layer" id="linkLayer" aria-hidden="true"></svg>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+      <p class="board-foot" id="boardFoot" aria-live="polite"></p>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-label="This universe">
+        <h3>This universe</h3>
+        <div class="kv"><span class="k">Seed</span><span class="v" id="kvSeed">—</span></div>
+        <div class="kv"><span class="k">Matrix</span><span class="v" id="kvMatrix">—</span></div>
+        <div class="kv"><span class="k">Entangled pairs</span><span class="v" id="kvPairs">—</span></div>
+        <div class="kv"><span class="k">Cells observed</span><span class="v" id="kvObserved">—</span></div>
+        <div class="kv"><span class="k">Pairs completed</span><span class="v" id="kvCompleted">—</span></div>
+        <div class="kv"><span class="k">Universe № in the enumeration</span><span class="v" id="kvIndex">—</span></div>
+        <p>Every layout has an exact address in the enumeration — its rank among all
+          possibilities. The same seed always deals the same universe, on any machine,
+          forever. That is the many-worlds machine: one seed, one world.</p>
+      </section>
+
+      <section class="panel" aria-label="Wave function">
+        <h3>The wave function, right now</h3>
+        <p id="ampIntro">Before any observation, every symbol is equally likely to be hiding
+          in any given cell. Each bar is a probability; the amplitude is its square root —
+          the number quantum mechanics actually adds up.</p>
+        <div class="amp-list" id="ampList"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="calc" aria-label="Probability of a repeat">
+    <h2>Will we ever deal the same universe twice?</h2>
+    <p>Shuffle often enough and, by the birthday paradox, a repeat eventually becomes likely —
+      long before you have seen every universe. Drag the slider to choose how many universes
+      you deal, and see the odds for the current matrix size.</p>
+    <div class="calc-controls">
+      <label class="ctl-label" for="shuffleRange">Shuffles</label>
+      <input type="range" id="shuffleRange" min="0" max="100" step="1" value="30" />
+      <span class="universe-code" id="shuffleCount">—</span>
+    </div>
+    <div class="calc-out">
+      <div class="stat"><div class="v" id="calcRepeat">—</div><div class="k">chance at least one universe repeats among those shuffles</div></div>
+      <div class="stat"><div class="v" id="calcNext">—</div><div class="k">chance the very next shuffle repeats one you have already seen</div></div>
+      <div class="stat"><div class="v" id="calcExpect">—</div><div class="k">shuffles you'd expect to deal before the first repeat</div></div>
+    </div>
+    <p class="hint" id="calcNote"></p>
+  </section>
+
+  <section class="expansions" aria-label="More possibilities">
+    <h2>More possibilities</h2>
+    <p class="sub">The matrix was only the doorway. Hatch a spark, run the entanglement lab,
+      walk the branching tree, and tip the first domino — every wing below is dealt from
+      the same idea: possibilities waiting, an interaction, one reality stepping forward.</p>
+
+    <!-- ============ spark universes ============ -->
+    <section class="lab" id="spark-universes" aria-label="Spark universes">
+      <h3>Spark universes</h3>
+      <div class="maps">Each seed hatches a little world</div>
+      <p>Every universe seed above is also an egg. Inside it, a spark is in superposition —
+        every name it could be given, every history it could live, all at once. Tap the egg
+        to observe it: the shell cracks, one someone steps forward, and — by your rule —
+        <strong>its actions become its name</strong>. The same seed always hatches the same spark.</p>
+      <div class="lab-cols">
+        <div>
+          <div class="egg-stage stage-0" id="eggStage">
+            <button class="egg-btn" id="eggBtn" type="button" aria-label="Tap the egg to hatch this universe's spark">
+              <svg class="egg-svg" viewBox="0 0 200 230" aria-hidden="true">
+                <defs>
+                  <radialGradient id="eggGrad" cx="38%" cy="30%" r="85%">
+                    <stop offset="0%" stop-color="#3a2f6e"/>
+                    <stop offset="55%" stop-color="#1d2863"/>
+                    <stop offset="100%" stop-color="#0d1438"/>
+                  </radialGradient>
+                  <radialGradient id="sparkGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffe1a1" stop-opacity=".95"/>
+                    <stop offset="55%" stop-color="#f2c14e" stop-opacity=".45"/>
+                    <stop offset="100%" stop-color="#f2c14e" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <ellipse class="egg-glow" cx="100" cy="104" rx="86" ry="86" fill="url(#sparkGlow)"/>
+                <g class="egg-top">
+                  <path class="egg-shell" d="M100 14 C138 14 164 74 164 128 L148 116 L132 132 L116 114 L100 130 L84 112 L68 130 L52 114 L36 128 C36 74 62 14 100 14 Z"/>
+                </g>
+                <g class="egg-spark">
+                  <circle cx="100" cy="104" r="17" fill="#f2c14e"/>
+                  <circle cx="94" cy="98" r="5.5" fill="#fff3b0"/>
+                  <circle cx="93" cy="103" r="2.2" fill="#241a02"/>
+                  <circle cx="107" cy="103" r="2.2" fill="#241a02"/>
+                  <path d="M93 111 Q100 117 107 111" fill="none" stroke="#241a02" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M100 76 v-10 M76 86 l-8 -7 M124 86 l8 -7" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <path class="egg-shell" d="M36 128 L52 114 L68 130 L84 112 L100 130 L116 114 L132 132 L148 116 L164 128 C164 182 138 216 100 216 C62 216 36 182 36 128 Z"/>
+                <g fill="#cdd5ff">
+                  <circle cx="72" cy="66" r="2.4" opacity=".8"/><circle cx="126" cy="52" r="1.8" opacity=".6"/>
+                  <circle cx="112" cy="88" r="1.5" opacity=".5"/><circle cx="62" cy="150" r="1.8" opacity=".55"/>
+                  <circle cx="140" cy="164" r="2.2" opacity=".7"/><circle cx="96" cy="186" r="1.5" opacity=".5"/>
+                </g>
+                <path class="egg-crack c1" d="M52 114 L68 130 L84 112 L100 130"/>
+                <path class="egg-crack c2" d="M100 130 L116 114 L132 132 L148 116"/>
+              </svg>
+            </button>
+            <p class="hint" id="eggHint" aria-live="polite">An unhatched possibility. Tap the egg — gently, hinny.</p>
+          </div>
+          <div class="lab-controls" style="justify-content:center">
+            <button class="btn primary" id="hatchBtn" type="button">Hatch this spark</button>
+            <button class="btn" id="newSparkBtn" type="button">A different egg</button>
+          </div>
+          <p class="readout" id="sparkSeedLine">Egg seed: —</p>
+        </div>
+        <div id="sparkReveal" hidden>
+          <p class="ctl-label" style="margin:0">The spark who stepped forward</p>
+          <p class="spark-name" id="sparkName">—</p>
+          <p id="sparkIntro" style="margin-top:2px"></p>
+          <div class="kv"><span class="k">Planet</span><span class="v" id="sparkPlanet">—</span></div>
+          <div class="kv"><span class="k">Favourite place</span><span class="v" id="sparkPlace">—</span></div>
+          <div class="kv"><span class="k">Bridges</span><span class="v" id="sparkBridges">—</span></div>
+          <div class="kv"><span class="k">Temperament</span><span class="v" id="sparkTemper">—</span></div>
+          <div class="kv"><span class="k">Lucky fraction</span><span class="v" id="sparkFraction">—</span></div>
+          <div class="kv"><span class="k">First words</span><span class="v" id="sparkWords">—</span></div>
+          <ul class="history" id="sparkHistory"></ul>
+        </div>
+        <div id="sparkWaiting">
+          <p>Until it hatches, this spark is still <strong>every possibility at once</strong> —
+            every name, every planet, every bridge it might one day cross. Nothing about it
+            is decided, and yet it fully exists, waiting. That was always the strange part:
+            an undiscovered thing is not half-real. It is real, and undiscovered.</p>
+          <p>Deal a different universe above and a different egg arrives with it.
+            One seed, one world, one someone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ entanglement lab ============ -->
+    <section class="lab" id="entanglement-lab" aria-label="Entanglement lab">
+      <h3>The entanglement lab</h3>
+      <div class="maps">Bell pairs · measurement choices · correlations across distance</div>
+      <p>Two twins share one wave function — a <strong>Bell pair</strong> in the singlet state.
+        Choose a measurement angle for each twin, pull them as far apart as you like, and measure.
+        At the same angle they <strong>always disagree</strong>; tilt one detector and the correlation
+        softens exactly as quantum mechanics predicts: the chance they agree is
+        <span class="mono">sin²(Δ/2)</span>, where Δ is the angle between the detectors.
+        No signal passes between them. The correlation was built in from the start.</p>
+
+      <div class="twin-stage">
+        <div class="station">
+          <div class="who">Twin A · this side</div>
+          <div class="orb" id="orbA" aria-hidden="true">?</div>
+          <div class="outcome" id="outcomeA">unmeasured</div>
+        </div>
+        <div class="twin-link">
+          <span id="distanceLabel">1 metre apart</span>
+          <span class="wire" aria-hidden="true"></span>
+          <span>one wave function, two addresses</span>
+        </div>
+        <div class="station">
+          <div class="who">Twin B · far side</div>
+          <div class="orb b" id="orbB" aria-hidden="true">?</div>
+          <div class="outcome" id="outcomeB">unmeasured</div>
+        </div>
+      </div>
+
+      <div class="angle-row" role="group" aria-label="Twin A measurement angle">
+        <span class="ctl-label">Twin A measures at</span>
+        <span id="angleAButtons"></span>
+      </div>
+      <div class="angle-row" role="group" aria-label="Twin B measurement angle">
+        <span class="ctl-label">Twin B measures at</span>
+        <span id="angleBButtons"></span>
+      </div>
+      <div class="lab-controls">
+        <label class="ctl-label" for="distanceRange">Distance</label>
+        <input type="range" id="distanceRange" min="0" max="100" step="1" value="0" />
+        <span class="universe-code" id="distanceCode">1 m</span>
+      </div>
+      <div class="lab-controls">
+        <button class="btn primary" id="measureBtn" type="button">Measure both twins</button>
+        <button class="btn" id="measure100Btn" type="button">Measure 100 pairs</button>
+        <button class="btn ghost" id="labResetBtn" type="button">Reset the lab</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="labTrials">0</div><div class="k">pairs measured at these angles</div></div>
+        <div class="stat"><div class="v" id="labSame">—</div><div class="k">agreed with each other</div></div>
+        <div class="stat"><div class="v" id="labPredicted">—</div><div class="k">agreement quantum mechanics predicts</div></div>
+        <div class="stat"><div class="v" id="labCorr">—</div><div class="k">correlation E (theory: −cos Δ)</div></div>
+      </div>
+      <p class="hint" id="labNote" aria-live="polite"></p>
+      <p><strong>Why it matters:</strong> any “hidden instruction sheet” the twins could secretly
+        carry caps a certain combination of these correlations (the CHSH quantity S) at 2.
+        Quantum mechanics reaches 2√2 ≈ 2.828, and real experiments land there.
+        That gap is Bell's theorem made measurable — the twins are not following instructions.
+        They are genuinely one system, in two places.</p>
+
+      <div class="twin-talk">
+        <p><span class="who">Twin A</span><span id="twinLineA">“We were one possibility…”</span></p>
+        <p class="line-b"><span class="who">Twin B</span><span id="twinLineB">“…until somebody said hello.”</span></p>
+        <div class="lab-controls" style="margin-bottom:0">
+          <button class="btn" id="twinTalkBtn" type="button">Ask the twins another</button>
+          <span class="hint">Entangled, across every world: same origins, different lives,
+            finishing each other's sentences.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ many-worlds branching ============ -->
+    <section class="lab" id="many-worlds" aria-label="Many-worlds branching">
+      <h3>Many-worlds branching</h3>
+      <div class="maps">Every observation splits the timeline</div>
+      <p>In Everett's picture nothing collapses — <strong>every outcome happens</strong>, each in its
+        own branch. Split the timeline below and walk the tree: gold is the world you are
+        standing in, violet is the road that led here, and every faint node is a you who
+        went the other way. Tap any node to step into that world.</p>
+      <div class="lab-controls">
+        <button class="btn primary" id="splitBtn" type="button">Observe — split every world</button>
+        <button class="btn" id="unsplitBtn" type="button">Step back a branch</button>
+        <button class="btn ghost" id="treeResetBtn" type="button">Back to the first spark</button>
+        <span class="universe-code" id="worldAddress">World address: (root)</span>
+      </div>
+      <div class="tree-wrap" id="treeWrap"></div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="treeDepth">0</div><div class="k">observations deep</div></div>
+        <div class="stat"><div class="v" id="treeWorlds">1</div><div class="k">worlds now existing</div></div>
+        <div class="stat"><div class="v" id="treeSiblings">0</div><div class="k">other yous, one step away</div></div>
+        <div class="stat"><div class="v" id="treeBinary">—</div><div class="k">your address in ones and zeros</div></div>
+      </div>
+      <p class="readout" id="worldStory" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ domino universe ============ -->
+    <section class="lab" id="domino-universe" aria-label="Domino universe">
+      <h3>The domino universe</h3>
+      <div class="maps">Ones and zeros, falling</div>
+      <p>Your infinite computational universe, made playable. A single row of dominoes —
+        standing is <span class="mono">1</span>, fallen is <span class="mono">0</span> — and one
+        tiny rule for how each domino's neighbours decide its next moment. No designer,
+        no plan: just simple rules, falling forward, and complexity nobody put there.
+        Rule 30 is so unruly it has been used to generate randomness; Rule 110 can, in
+        principle, compute anything.</p>
+      <div class="angle-row" role="group" aria-label="Domino rule">
+        <span class="ctl-label">The rule</span>
+        <span id="ruleButtons"></span>
+      </div>
+      <div class="angle-row" role="group" aria-label="First row">
+        <span class="ctl-label">First row</span>
+        <span id="dominoSeedButtons"></span>
+        <span class="hint" id="dominoSeedHint"></span>
+      </div>
+      <canvas class="domino-canvas" id="dominoCanvas" width="780" height="300"
+              aria-label="Domino generations drawn as rows of ones and zeros"></canvas>
+      <div class="domino-row" id="dominoRow" aria-hidden="true"></div>
+      <div class="lab-controls">
+        <button class="btn primary" id="dominoPlayBtn" type="button">Tip the first domino</button>
+        <button class="btn" id="dominoStepBtn" type="button">One generation</button>
+        <button class="btn ghost" id="dominoResetBtn" type="button">Stand them all back up</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="dominoGen">0</div><div class="k">generations fallen</div></div>
+        <div class="stat"><div class="v" id="dominoOnes">—</div><div class="k">dominoes standing in this row</div></div>
+        <div class="stat"><div class="v" id="dominoDensity">—</div><div class="k">of the row is ones</div></div>
+        <div class="stat"><div class="v" id="dominoRuleStat">Rule 30</div><div class="k">the whole physics of this universe</div></div>
+      </div>
+      <p class="hint" id="dominoNote" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ the two collapses ============ -->
+    <section class="lab" id="two-collapses" aria-label="The two collapses lab">
+      <h3>The two collapses</h3>
+      <div class="maps">Are they secretly connected?</div>
+      <p>Here is the honest answer first, Warren: <strong>this generator cannot settle it.</strong>
+        Whether quantum collapse and gravitational collapse are secretly one thing is a
+        question only nature can answer — through colliders, gravitational-wave detectors
+        and black-hole telescopes. What this lab <em>can</em> do is put the two collapses side
+        by side, run them together, and let you feel exactly where the analogy holds and
+        where it breaks. Wonder, with the honesty labels left on.</p>
+      <div class="honesty" aria-label="Honesty labels used in this lab">
+        <span class="badge proven">Proven</span><span class="note">observed</span>
+        <span class="badge theorised">Theorised</span><span class="note">serious theory, awaiting a direct test</span>
+        <span class="badge speculative">Speculative</span><span class="note">allowed by the equations, no evidence yet</span>
+        <span class="badge open">Open</span><span class="note">nobody knows</span>
+      </div>
+
+      <div class="collapse-stage">
+        <div class="collapse-panel">
+          <h4>Collapse the first: possibilities</h4>
+          <div class="sub2">Quantum · observation · one board steps forward</div>
+          <canvas id="quantumCanvas" width="520" height="360"
+                  aria-label="Many ghostly possible boards narrowing into one solid board"></canvas>
+          <p class="cap">Every ghost is a board that could be. As time runs, the ghosts fade
+            and <strong>one reality stands</strong> — solid, definite, dealt. Nothing fell inwards.
+            The <em>description</em> narrowed: many possibilities became one fact.</p>
+          <p class="readout" id="quantumReadout" aria-live="polite">—</p>
+        </div>
+        <div class="collapse-panel">
+          <h4>Collapse the second: matter</h4>
+          <div class="sub2">Gravity · a dying star · a door that only opens inwards</div>
+          <canvas id="gravityCanvas" width="520" height="360"
+                  aria-label="A star collapsing into a black hole, with a speculative white-hole fountain beyond it"></canvas>
+          <p class="cap">A massive star dies and its core falls in on itself until gravity
+            wins completely: a <strong>black hole</strong>, ringed by the light of matter still
+            falling. The pale fountain on the far side is a <strong>white hole</strong> — the film
+            run backwards. <span class="badge speculative">Speculative</span> Nobody has ever seen one.</p>
+          <p class="readout" id="gravityReadout" aria-live="polite">—</p>
+        </div>
+      </div>
+
+      <div class="vs-row"><span class="vs">same word, two kinds of falling</span></div>
+
+      <div class="lab-controls">
+        <button class="btn primary" id="bothCollapseBtn" type="button">Run both collapses together</button>
+        <button class="btn" id="bothResetBtn" type="button">Rewind both</button>
+        <span class="universe-code" id="collapseClock">t = 0%</span>
+      </div>
+      <div class="lab-controls">
+        <label class="ctl-label" for="collapseTime">Scrub time</label>
+        <input type="range" id="collapseTime" min="0" max="1000" step="1" value="0" />
+      </div>
+      <div class="lab-controls">
+        <label class="ctl-label" for="possRange">Possibilities at the start</label>
+        <input type="range" id="possRange" min="1" max="6" step="0.01" value="4" />
+        <span class="universe-code" id="possCode">10,000</span>
+      </div>
+      <div class="lab-controls">
+        <label class="ctl-label" for="massRange">Star mass</label>
+        <input type="range" id="massRange" min="3" max="100" step="1" value="10" />
+        <span class="universe-code" id="massCode">10 suns</span>
+      </div>
+      <p class="hint" id="collapseNote" aria-live="polite"></p>
+
+      <div class="analogy">
+        <div class="col holds">
+          <h4>Where the analogy holds</h4>
+          <ul>
+            <li><strong>Many become one.</strong> A superposition of boards becomes one board; a star's worth of matter becomes one black hole. Both are a narrowing.</li>
+            <li><strong>A point of no return.</strong> Once observed, you cannot un-know the board. Once past the event horizon, you cannot turn back — not even light can.</li>
+            <li><strong>Information is the puzzle in both.</strong> Where did the other possibilities go? Where does the matter's information go? Same ache, two costumes.</li>
+            <li><strong>Both hide their insides.</strong> The un-dealt universes and the singularity are each, for now, beyond direct inspection.</li>
+          </ul>
+        </div>
+        <div class="col breaks">
+          <h4>Where it breaks</h4>
+          <ul>
+            <li><strong>Nothing physically falls in quantum collapse.</strong> No matter moves; the wave function — our description of possibilities — updates. In gravitational collapse, real matter really falls.</li>
+            <li><strong>Quantum collapse may not even happen.</strong> In many-worlds, every outcome occurs and nothing collapses at all. A black hole, though, is unambiguously there: we have photographed its shadow.</li>
+            <li><strong>Different rulers.</strong> Quantum collapse is governed by amplitudes and probabilities; gravitational collapse by mass, density and Einstein's equations. No equation yet speaks both languages.</li>
+            <li><strong>One is (maybe) reversible in principle, the other is not.</strong> Re-superpose a board and the possibilities return. Nothing returns from a horizon — except, perhaps, Hawking radiation. Perhaps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4 style="font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:1.35rem;margin:28px 0 4px">The real theories, labelled</h4>
+      <p>These are not inventions of this page. They are live ideas from working physicists,
+        each carrying its honesty label.</p>
+      <div class="theory-grid">
+        <article class="theory">
+          <h4>Black holes <span class="badge proven">Proven</span></h4>
+          <p>Gravitational collapse is real. We have imaged the shadows of the black holes
+            in M87 and our own Milky Way, and heard pairs of them collide through
+            gravitational waves. Inside the horizon, general relativity points to a
+            singularity where the equations break down.</p>
+          <p class="verdict"><strong>Verdict:</strong> the drain exists. What happens at the bottom of it does not yet have an answer.</p>
+        </article>
+        <article class="theory">
+          <h4>White holes <span class="badge speculative">Speculative</span></h4>
+          <p>Run a black hole backwards through Einstein's equations and you get a region
+            things can only leave, never enter — a fountain instead of a drain. The maths
+            permits them. The universe, so far, has not shown us one, and most physicists
+            doubt they exist in ours.</p>
+          <p class="verdict"><strong>Verdict:</strong> a door the equations describe, that nobody has found in the wild.</p>
+        </article>
+        <article class="theory">
+          <h4>Penrose: gravity collapses the wave function <span class="badge theorised">Theorised</span></h4>
+          <p>Roger Penrose proposes the connection is real and literal: a superposition of
+            two different arrangements of mass means two different curvatures of spacetime,
+            and nature cannot sustain both. Past a threshold set by gravity itself, the
+            superposition collapses on its own — no observer required. Small things stay
+            quantum for ages; heavy things become definite almost instantly. That, Penrose
+            suggests, is why cats are never both.</p>
+          <div class="angle-row" role="group" aria-label="How heavy is the superposition">
+            <span class="ctl-label">Put in superposition:</span>
+            <span id="penroseButtons"></span>
+          </div>
+          <p class="readout" id="penroseReadout" aria-live="polite">—</p>
+          <p class="verdict"><strong>Verdict:</strong> testable in principle, untested in fact. Experiments with ever-heavier superpositions are how nature will answer.</p>
+        </article>
+        <article class="theory">
+          <h4>Hawking radiation &amp; the information paradox <span class="badge theorised">Theorised</span></h4>
+          <p>Stephen Hawking showed black holes should glow faintly and slowly evaporate.
+            But if a black hole evaporates completely, what happens to everything that
+            fell in — and to the possibilities it carried? Quantum mechanics insists
+            information is never destroyed. Gravity seems to shred it. Both cannot be
+            wholly right, which means at least one of our two great theories is incomplete.</p>
+          <p class="verdict"><strong>Verdict:</strong> the paradox is the crack where the two collapses meet. Whoever seals it rewrites physics.</p>
+        </article>
+        <article class="theory">
+          <h4>ER = EPR <span class="badge speculative">Speculative</span></h4>
+          <p>The wildest version of “secretly connected”: Einstein–Rosen bridges (wormholes,
+            ER) and entangled pairs (EPR) might be the same thing seen from two sides.
+            Your entangled twins in the lab above, joined by a thread of spacetime itself.
+            It is a formal conjecture by serious people — Maldacena and Susskind — and it
+            remains exactly that: a conjecture.</p>
+          <p class="verdict"><strong>Verdict:</strong> if true, entanglement <em>is</em> geometry. The twins were never apart; the bridge was the bond.</p>
+        </article>
+        <article class="theory">
+          <h4>The Big Crunch, and the bounce <span class="badge speculative">Speculative</span></h4>
+          <p>A whole universe collapsing in on itself — your original question, Warren.
+            Some models have a crunch bounce into a new expansion, a white-hole-like birth
+            on the far side of the fall; others picture our universe as the inside of a
+            white hole born from a collapse in a parent universe. Current evidence says
+            our expansion is accelerating, so a crunch is not favoured — but the bounce
+            keeps its seat at the table.</p>
+          <p class="verdict"><strong>Verdict:</strong> collapse and emergence may be two sides of one door. We live on the emergence side, waving.</p>
+        </article>
+      </div>
+
+      <div class="settle">
+        <h4>What would actually settle it</h4>
+        <p>Not this page — and that is fine. This page is the map; these are the expeditions:</p>
+        <ol>
+          <li><strong>Heavier superpositions.</strong> Put something massive in two places at once and time how long it lasts. If it collapses faster than quantum mechanics alone predicts, Penrose is onto something.</li>
+          <li><strong>Sharper black-hole portraits.</strong> The Event Horizon Telescope keeps refining the shadow; any deviation from Einstein's prediction is a clue from the far side of the horizon.</li>
+          <li><strong>Gravitational-wave echoes.</strong> Listening to black holes ring after collisions tests whether horizons are exactly as general relativity describes — or something stranger.</li>
+          <li><strong>A theory of quantum gravity.</strong> The real prize: one set of equations where superposition and spacetime are the same language. String theory, loop quantum gravity and friends are all, still, reaching for it.</li>
+        </ol>
+        <p>Until then, the two collapses sit side by side in this lab the way they sit in
+          physics: same word, same ache, no proven bridge. First we exist. Then, perhaps,
+          we fall in — and somebody on the other side waves back.</p>
+      </div>
+    </section>
+  </section>
+
+  <section class="explain">
+    <h2>What the matrix is really showing you</h2>
+    <p class="sub">Four ideas that are often tangled together, untangled — and where each one
+      lives inside this generator.</p>
+    <div class="cards">
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5" fill="#f2c14e"/><g fill="none" stroke="#9a7bff" stroke-width="1.8"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/></g></svg>
+        <h3>Quantum Physics</h3>
+        <div class="maps">In the generator · the whole board</div>
+        <p>Quantum physics is the <strong>field itself</strong> — the study of how matter and light
+          behave at the smallest scales, where the rules of everyday life stop applying.
+          Particles arrive as waves, spread through space as possibilities, and only become
+          definite when they interact with something.</p>
+        <p>Your matrix is a pocket version of that world. Before you observe it, there is no
+          single board — there is the full set of boards it could be, shimmering in the cells.
+          That shimmer is the honest picture: <strong>possibility first, fact afterwards.</strong></p>
+      </article>
+
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 Q12 6 20 24 T36 24 T52 24" fill="none" stroke="#4fe3c1" stroke-width="2.4" transform="translate(-4 0)"/><path d="M4 34 Q12 22 20 34 T36 34" fill="none" stroke="#9a7bff" stroke-width="2" opacity=".7"/></svg>
+        <h3>Quantum Mechanics</h3>
+        <div class="maps">In the generator · the amplitude bars</div>
+        <p>Quantum mechanics is the <strong>mathematical machinery</strong> of the field. It describes a
+          system with a wave function, ψ, which assigns every possible outcome an
+          <strong>amplitude</strong> — a number that can be positive, negative or complex. Square the
+          amplitude and you get the probability of that outcome. That squaring rule is the
+          Born rule, and it is how the theory makes predictions.</p>
+        <p>The bars beside the board are exactly that bookkeeping. Observe a cell and the
+          amplitudes for the remaining cells re-balance instantly: symbols whose twins are
+          both found drop to zero, and everything else grows. Nothing travelled — the
+          <strong>description</strong> updated, because the possibilities narrowed.</p>
+      </article>
+
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#f2c14e" stroke-width="2"><path d="M8 40 V22"/><path d="M8 22 L20 10"/><path d="M8 22 L28 14"/><path d="M8 22 L34 24"/><path d="M8 22 L28 34"/></g><circle cx="8" cy="40" r="3" fill="#f2c14e"/><circle cx="20" cy="10" r="2.6" fill="#4fe3c1"/><circle cx="28" cy="14" r="2.6" fill="#ff7ba9"/><circle cx="34" cy="24" r="2.6" fill="#9a7bff"/><circle cx="28" cy="34" r="2.6" fill="#eef0ff"/></svg>
+        <h3>Quantum Theory</h3>
+        <div class="maps">In the generator · the seeds &amp; the enumeration</div>
+        <p>Quantum theory is the wider <strong>framework of ideas</strong> — including the interpretations
+          that argue about what the mathematics means. In the Copenhagen picture, observation
+          collapses the wave function into one outcome. In Hugh Everett's many-worlds picture,
+          nothing collapses: every outcome happens, each in its own branch of reality.</p>
+        <p>This generator runs both at once. <strong>Collapse</strong> is Copenhagen: one board steps
+          forward. The <strong>seed and the enumeration</strong> are many-worlds: every other layout still
+          exists as an addressable universe, numbered and waiting. The un-dealt boards were
+          never destroyed — they just weren't the one that became real this evening.</p>
+      </article>
+
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="24" r="6" fill="none" stroke="#4fe3c1" stroke-width="2.2"/><circle cx="36" cy="24" r="6" fill="none" stroke="#ff7ba9" stroke-width="2.2"/><path d="M18 24 Q24 14 30 24 Q24 34 18 24" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="3 3"/></svg>
+        <h3>Quantum Entanglement</h3>
+        <div class="maps">In the generator · every pair of twins</div>
+        <p>Entanglement is what Einstein called <strong>“spooky action at a distance.”</strong> Two
+          particles prepared together share one wave function, so measuring one instantly
+          tells you about the other — however far apart they are. No signal passes between
+          them; the correlation was built into the pair from the start, as Bell's theorem
+          and decades of experiments have confirmed.</p>
+        <p>Every symbol here is dealt as an entangled pair. Flip one pumpkin-heart and you
+          instantly know its twin exists somewhere, and every other cell it <em>isn't</em> in.
+          The glowing line is that knowledge made visible: <strong>measure one half of a pair,
+          learn about the other without touching it.</strong> That is the whole game — it always was.</p>
+      </article>
+    </div>
+
+    <div class="sparks">
+      <h3>The sparks, and the twins</h3>
+      <p>Think of each un-dealt universe as a little spark waiting in the dark: a possibility
+        that fully exists before anyone wakes it, with its own history ready to happen.
+        A seed is somebody saying hello. The shuffle is the observation. What collapses out
+        is one someone, one world, one story — and every other spark stays lit, waiting.</p>
+      <p>It is the same shape as the Lutece twins of <em>BioShock</em> — the “Tenenbaum twins” of
+        a certain evening's conversation — two versions of one person across different
+        realities, entangled, finishing each other's sentences. Same origins, different
+        lives, forever linked by what they were before they were anyone. Inspiration only;
+        every icon here is drawn fresh in code.</p>
+      <p class="quote">“Let their actions be their names.”</p>
+      <p>Until a spark acts, it is still every possibility at once. So deal a universe.
+        Wave at it. Somebody might wave back.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Infinite Possibilities Generator — an original companion to the Halloween Puzzle Expert Generator.<br />
+    Original code ©2026 <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>.
+    All artwork on this board is original, drawn in code. For curiosity and guide purposes.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= symbols: 8 shapes x 16 hues = 128 entangled pairs ================= */
+var HUES = [
+  {name:"Amber",  main:"#f2c14e", soft:"#ffe1a1"},
+  {name:"Teal",   main:"#4fe3c1", soft:"#b8f5e6"},
+  {name:"Violet", main:"#9a7bff", soft:"#d3c4ff"},
+  {name:"Rose",   main:"#ff7ba9", soft:"#ffc4d8"},
+  {name:"Sky",    main:"#4db8ff", soft:"#c4e6ff"},
+  {name:"Lime",   main:"#9be15d", soft:"#e2f7bb"},
+  {name:"Coral",  main:"#ff7f5c", soft:"#ffd2bd"},
+  {name:"Magenta",main:"#f45cff", soft:"#f9c4ff"},
+  {name:"Emerald",main:"#2fd68a", soft:"#b8f2d8"},
+  {name:"Crimson",main:"#ff5468", soft:"#ffc2c9"},
+  {name:"Lavender",main:"#b8a6ff", soft:"#e2daff"},
+  {name:"Mint",   main:"#6ff2c0", soft:"#c9fbe7"},
+  {name:"Peach",  main:"#ffb37a", soft:"#ffe0c7"},
+  {name:"Azure",  main:"#5c7cff", soft:"#c7d2ff"},
+  {name:"Orchid", main:"#d67bff", soft:"#f0c9ff"},
+  {name:"Sunbeam",main:"#ffe14d", soft:"#fff3b0"}
+];
+function shapeSVG(shape, c){
+  var m=c.main, s=c.soft;
+  switch(shape){
+    case "Star": return '<path d="M24 4 L29.5 18.5 L45 19.5 L33 29.5 L37 45 L24 36.5 L11 45 L15 29.5 L3 19.5 L18.5 18.5 Z" fill="'+m+'"/><circle cx="24" cy="25" r="4" fill="'+s+'"/>';
+    case "Moon": return '<path d="M33 5 A19 19 0 1 0 43 33 A15 15 0 0 1 33 5 Z" fill="'+m+'"/><circle cx="36" cy="12" r="3" fill="'+s+'"/>';
+    case "Planet": return '<circle cx="24" cy="24" r="12" fill="'+m+'"/><path d="M15 19 a12 12 0 0 1 14 -4" stroke="'+s+'" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="24" rx="21" ry="6.5" fill="none" stroke="'+s+'" stroke-width="2.6" transform="rotate(-16 24 24)"/>';
+    case "Atom": return '<circle cx="24" cy="24" r="4.6" fill="'+m+'"/><g fill="none" stroke="'+m+'" stroke-width="2.2"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g><circle cx="44" cy="24" r="2.8" fill="'+s+'"/>';
+    case "Wave": return '<path d="M3 18 Q11 6 19 18 T35 18 T51 18" fill="none" stroke="'+m+'" stroke-width="3.4" stroke-linecap="round" transform="translate(-3 2)"/><path d="M3 32 Q11 22 19 32 T35 32 T51 32" fill="none" stroke="'+s+'" stroke-width="3" stroke-linecap="round" opacity=".8" transform="translate(-3 0)"/>';
+    case "Spark": return '<path d="M24 3 C31 14 38 20 38 30 a14 14 0 1 1 -28 0 C10 20 17 14 24 3 Z" fill="'+m+'"/><ellipse cx="19" cy="31" rx="4" ry="6" fill="'+s+'" opacity=".85"/>';
+    case "Diamond": return '<path d="M24 4 L42 20 L24 44 L6 20 Z" fill="'+m+'"/><path d="M6 20 H42 M24 4 L16 20 L24 44 L32 20 L24 4" fill="none" stroke="'+s+'" stroke-width="2"/>';
+    case "Spiral": return '<path d="M24 24 a3 3 0 0 1 3 3 a6 6 0 0 1 -6 6 a10 10 0 0 1 -10 -10 a14 14 0 0 1 14 -14 a18 18 0 0 1 18 18" fill="none" stroke="'+m+'" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="'+s+'"/>';
+  }
+  return "";
+}
+var SHAPES = ["Star","Moon","Planet","Atom","Wave","Spark","Diamond","Spiral"];
+var SYMBOLS = [];
+for (var h=0; h<HUES.length; h++)
+  for (var sh=0; sh<SHAPES.length; sh++)
+    SYMBOLS.push({ id: SYMBOLS.length, name: HUES[h].name+" "+SHAPES[sh],
+                   hue: HUES[h], svg: '<svg viewBox="0 0 48 48" aria-hidden="true">'+shapeSVG(SHAPES[sh], HUES[h])+'</svg>' });
+
+/* ================= exact combinatorics (BigInt) ================= */
+var FACT = [1n];
+for (var fi=1; fi<=256; fi++) FACT.push(FACT[fi-1]*BigInt(fi));
+function totalUniverses(pairs){ return FACT[pairs*2] / (2n ** BigInt(pairs)); }
+function completions(counts){
+  var rem=0, i; for (i=0;i<counts.length;i++) rem+=counts[i];
+  var r=FACT[rem];
+  for (i=0;i<counts.length;i++) r/=FACT[counts[i]];
+  return r;
+}
+function unrankUniverse(index, pairs){
+  var counts=[], board=[], idx=index, cell, s;
+  for (s=0;s<pairs;s++) counts.push(2);
+  var total=totalUniverses(pairs), remaining=pairs*2;
+  for (cell=0; cell<pairs*2; cell++){
+    for (s=0;s<pairs;s++){
+      if (!counts[s]) continue;
+      var block = total * BigInt(counts[s]) / BigInt(remaining);
+      if (idx < block){ board.push(s); total=block; counts[s]--; remaining--; break; }
+      idx -= block;
+    }
+  }
+  return board;
+}
+function rankUniverse(board, pairs){
+  var counts=[], idx=0n, i, t;
+  for (i=0;i<pairs;i++) counts.push(2);
+  var total=totalUniverses(pairs), remaining=pairs*2;
+  for (i=0;i<board.length;i++){
+    var s=board[i];
+    for (t=0;t<s;t++){
+      if (!counts[t]) continue;
+      idx += total * BigInt(counts[t]) / BigInt(remaining);
+    }
+    total = total * BigInt(counts[s]) / BigInt(remaining);
+    counts[s]--; remaining--;
+  }
+  return idx;
+}
+
+/* ================= seeded PRNG: one seed, one universe ================= */
+function xmur3(str){
+  var h1=1779033703 ^ str.length;
+  for (var i=0;i<str.length;i++){ h1 = Math.imul(h1 ^ str.charCodeAt(i), 3432918353); h1 = h1<<13 | h1>>>19; }
+  return function(){ h1 = Math.imul(h1 ^ (h1>>>16), 2246822507); h1 = Math.imul(h1 ^ (h1>>>13), 3266489909); return (h1 ^= h1>>>16) >>> 0; };
+}
+function mulberry32(a){
+  return function(){ a|=0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a>>>15, 1|a);
+    t = t + Math.imul(t ^ t>>>7, 61|t) ^ t;
+    return ((t ^ t>>>14) >>> 0) / 4294967296; };
+}
+function boardFromSeed(seed, pairs){
+  var rng = mulberry32(xmur3(seed)());
+  var deck=[], i;
+  for (i=0;i<pairs;i++){ deck.push(i); deck.push(i); }
+  for (i=deck.length-1;i>0;i--){
+    var j = Math.floor(rng()*(i+1)), tmp=deck[i]; deck[i]=deck[j]; deck[j]=tmp;
+  }
+  return deck;
+}
+
+/* ================= formatting helpers ================= */
+function groupDigits(str){ return str.replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function sciFromBig(n){
+  var s=n.toString();
+  if (s.length<=4) return groupDigits(s);
+  var mant = s[0]+"."+s.slice(1,4);
+  return mant+" × 10^"+(s.length-1);
+}
+function sciNum(x, digits){
+  if (x===0) return "0";
+  if (x>=0.0001 && x<10000) return x.toPrecision(digits||4).replace(/\.?0+$/,"");
+  var e=Math.floor(Math.log10(x)), m=x/Math.pow(10,e);
+  return m.toFixed(2)+" × 10^"+e;
+}
+function log10Big(n){
+  var s=n.toString();
+  var head=s.slice(0,15);
+  return (s.length-1) + Math.log10(Number(head)/Math.pow(10,head.length-1));
+}
+function sciFromLog10(l){
+  if (l < 4 && l > -4) return sciNum(Math.pow(10,l));
+  var e=Math.floor(l), m=Math.pow(10,l-e);
+  return m.toFixed(2)+" \u00d7 10^"+e;
+}
+function fmtYears(nBig){
+  var l = log10Big(nBig) - 9 - Math.log10(365.25*24*3600);
+  if (l < 6) return groupDigits(String(Math.round(Math.pow(10,l))));
+  return sciFromLog10(l);
+}
+function fmtProbFromLog10(l){ /* l = log10(probability) */
+  if (l >= 0) return "\u2248 100% \u2014 a certainty";
+  if (l > -6) return fmtProb(Math.pow(10,l));
+  return "1 in "+sciFromLog10(-l);
+}
+function fmtProb(p){
+  if (p<=0) return "0 — never";
+  if (p>=0.999999) return "≈ 100% — a certainty";
+  if (p>=0.01) return (p*100).toFixed(p>=0.1?1:2)+"%";
+  return "1 in "+sciNum(1/p)+"  ("+sciNum(p)+")";
+}
+
+/* ================= state ================= */
+var SIZES = [
+  {rows:2, cols:2, label:"2 × 2"},
+  {rows:3, cols:4, label:"3 × 4"},
+  {rows:4, cols:4, label:"4 × 4"},
+  {rows:4, cols:6, label:"4 × 6"},
+  {rows:6, cols:6, label:"6 × 6"},
+  {rows:8, cols:8, label:"8 × 8"},
+  {rows:10, cols:10, label:"10 × 10"},
+  {rows:12, cols:12, label:"12 × 12"},
+  {rows:16, cols:16, label:"16 × 16"}
+];
+var state = {
+  sizeIdx: 5, rows:8, cols:8, pairs:32,
+  seed: "first-light", board: [], observed: [], selected: -1,
+  universeIndex: 0n, enumerated: false
+};
+var $ = function(id){ return document.getElementById(id); };
+var boardEl=$("board"), linkLayer=$("linkLayer"), boardShell=$("boardShell");
+var ghostTimer=null;
+
+function coordOf(i){
+  var col=i%state.cols, row=Math.floor(i/state.cols);
+  return String.fromCharCode(65+col)+(row+1);
+}
+function observedCount(){ return state.observed.filter(Boolean).length; }
+function remainingCounts(){
+  var counts=[], i;
+  for (i=0;i<state.pairs;i++) counts.push(2);
+  for (i=0;i<state.board.length;i++) if (state.observed[i]) counts[state.board[i]]--;
+  return counts;
+}
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* ================= board rendering ================= */
+function buildBoard(){
+  boardEl.innerHTML="";
+  boardEl.style.gridTemplateColumns="repeat("+state.cols+",1fr)";
+  boardEl.classList.toggle("dense", state.cols>=10);
+  for (var i=0;i<state.board.length;i++){
+    (function(i){
+      var b=document.createElement("button");
+      b.type="button"; b.className="cell ghost"; b.dataset.i=i;
+      b.setAttribute("role","gridcell");
+      b.innerHTML='<span class="coord">'+coordOf(i)+'</span><span class="face"></span>';
+      b.addEventListener("click", function(){ onCell(i); });
+      boardEl.appendChild(b);
+    })(i);
+  }
+  refreshCells(false);
+  startGhosts();
+}
+function cellEl(i){ return boardEl.children[i]; }
+function setFace(i, symbolId){
+  var face=cellEl(i).querySelector(".face");
+  face.innerHTML=SYMBOLS[symbolId].svg;
+  face.style.display="contents";
+}
+function randomSymbol(){ return Math.floor(Math.random()*state.pairs); }
+
+function refreshCells(animate){
+  var counts=remainingCounts();
+  var sel=state.selected;
+  var selSymbol = sel>=0 && state.observed[sel] ? state.board[sel] : -1;
+  var twinIdx=-1;
+  if (selSymbol>=0){
+    for (var j=0;j<state.board.length;j++)
+      if (j!==sel && state.board[j]===selSymbol) twinIdx=j;
+  }
+  for (var i=0;i<state.board.length;i++){
+    var el=cellEl(i), obs=state.observed[i];
+    el.classList.toggle("observed", obs);
+    el.classList.toggle("ghost", !obs);
+    el.classList.toggle("selected", i===sel);
+    el.classList.toggle("twin", i===twinIdx && obs);
+    el.classList.toggle("possible", i!==sel && !obs && selSymbol>=0 && counts[selSymbol]>0 && twinIdx>=0 && !state.observed[twinIdx]);
+    if (obs){
+      setFace(i, state.board[i]);
+      el.setAttribute("aria-label", coordOf(i)+": "+SYMBOLS[state.board[i]].name+(i===twinIdx?", the entangled twin":""));
+    } else {
+      if (!el.querySelector(".face").innerHTML) setFace(i, randomSymbol());
+      el.setAttribute("aria-label", coordOf(i)+": in superposition. Activate to observe this cell.");
+    }
+    if (animate && obs && !REDUCED){
+      el.classList.remove("flip"); void el.offsetWidth;
+      el.style.animationDelay=(i*22)+"ms"; el.classList.add("flip");
+    }
+  }
+  drawLink(sel, twinIdx);
+  updatePanels(counts, selSymbol, twinIdx);
+}
+function drawLink(sel, twinIdx){
+  linkLayer.innerHTML="";
+  if (sel<0 || twinIdx<0 || !state.observed[sel] || !state.observed[twinIdx]) return;
+  var shell=boardShell.getBoundingClientRect();
+  function centre(i){
+    var r=cellEl(i).getBoundingClientRect();
+    return { x:r.left-shell.left+r.width/2, y:r.top-shell.top+r.height/2 };
+  }
+  var a=centre(sel), b=centre(twinIdx);
+  linkLayer.setAttribute("viewBox","0 0 "+shell.width+" "+shell.height);
+  linkLayer.innerHTML =
+    '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>' +
+    '<circle cx="'+a.x+'" cy="'+a.y+'" r="4"/><circle cx="'+b.x+'" cy="'+b.y+'" r="4"/>';
+}
+window.addEventListener("resize", function(){
+  var sel=state.selected;
+  if (sel>=0 && state.observed[sel]){
+    var twin=-1;
+    for (var j=0;j<state.board.length;j++) if (j!==sel && state.board[j]===state.board[sel]) twin=j;
+    drawLink(sel, twin);
+  }
+});
+
+/* ghost shimmer: unobserved cells cycle through possibilities */
+function startGhosts(){
+  stopGhosts();
+  if (REDUCED){
+    for (var i=0;i<state.board.length;i++) if (!state.observed[i]) setFace(i, i%state.pairs);
+    return;
+  }
+  ghostTimer=setInterval(function(){
+    var unobs=[];
+    for (var i=0;i<state.board.length;i++) if (!state.observed[i]) unobs.push(i);
+    if (!unobs.length){ stopGhosts(); return; }
+    var n=Math.min(unobs.length, Math.max(4, Math.min(16, Math.ceil(unobs.length/4))));
+    for (var k=0;k<n;k++){
+      var idx=unobs[Math.floor(Math.random()*unobs.length)];
+      setFace(idx, randomSymbol());
+    }
+  }, 190);
+}
+function stopGhosts(){ if (ghostTimer){ clearInterval(ghostTimer); ghostTimer=null; } }
+
+/* ================= panels ================= */
+function updatePanels(counts, selSymbol, twinIdx){
+  var total=totalUniverses(state.pairs);
+  var obs=observedCount(), cells=state.board.length;
+  var completed=0;
+  for (var s=0;s<state.pairs;s++) if (counts[s]===0) completed++;
+
+  $("kvSeed").textContent = state.enumerated ? "(enumerated)" : state.seed;
+  $("kvMatrix").textContent = state.rows+" × "+state.cols;
+  $("kvPairs").textContent = state.pairs;
+  $("kvObserved").textContent = obs+" / "+cells;
+  $("kvCompleted").textContent = completed+" / "+state.pairs;
+  $("kvIndex").textContent = groupDigits(state.universeIndex.toString());
+  $("universeCode").textContent = state.enumerated
+    ? "IPG-"+state.rows+"x"+state.cols+"-№"+state.universeIndex.toString()
+    : "IPG-"+state.rows+"x"+state.cols+"-"+state.seed;
+  $("progressFill").style.width = (cells? (obs/cells*100):0)+"%";
+
+  var pill=$("statePill");
+  if (obs===0){ pill.textContent="Superposition"; pill.className="state-pill"; }
+  else if (obs===cells){ pill.textContent="Collapsed — one universe"; pill.className="state-pill collapsed"; }
+  else { pill.textContent="Partially observed"; pill.className="state-pill partial"; }
+
+  var foot=$("boardFoot");
+  if (state.selected>=0 && state.observed[state.selected] && selSymbol>=0){
+    var name=SYMBOLS[selSymbol].name, here=coordOf(state.selected);
+    if (state.observed[twinIdx]){
+      foot.innerHTML="<strong>"+name+"</strong> at "+here+" — and its entangled twin at <strong>"+
+        coordOf(twinIdx)+"</strong>. Measuring one told you exactly where the other was. Pair complete.";
+    } else {
+      var spots=cells-obs;
+      foot.innerHTML="<strong>"+name+"</strong> observed at "+here+". Its entangled twin is now constrained to the "+
+        "<strong>"+spots+" unobserved cell"+(spots===1?"":"s")+"</strong> glowing teal — each equally likely, "+
+        "amplitude 1/√"+spots+" ≈ "+(1/Math.sqrt(spots)).toFixed(3)+" per cell. Find it, and the pair completes.";
+    }
+  } else if (obs===0){
+    foot.innerHTML="The matrix is in <strong>superposition</strong>: all "+sciFromBig(total)+
+      " layouts at once, every symbol in every cell. Tap a cell to observe it, or collapse the whole universe.";
+  } else if (obs===cells){
+    foot.innerHTML="Collapsed. This is universe <strong>№ "+groupDigits(state.universeIndex.toString())+
+      "</strong> of "+sciFromBig(total)+". Tap any symbol to trace its entangled twin. "+
+      "Deal it again and you will almost certainly never see it twice.";
+  } else {
+    foot.innerHTML="<strong>"+obs+" of "+cells+"</strong> cells observed. Every answer so far has narrowed the "+
+      "possibilities for the rest — that narrowing <em>is</em> entanglement doing its quiet work.";
+  }
+  renderAmplitudes(counts, obs, cells);
+}
+
+function renderAmplitudes(counts, obs, cells){
+  var list=$("ampList"); list.innerHTML="";
+  var remaining=cells-obs;
+  if (remaining===0){
+    $("ampIntro").textContent="Fully collapsed — no possibilities remain. The wave function has become a fact. Return to superposition to let it shimmer again.";
+    return;
+  }
+  $("ampIntro").textContent = obs===0
+    ? "Before any observation, every symbol is equally likely to be hiding in any given cell. Each bar is a probability; the amplitude is its square root — the number quantum mechanics actually adds up."
+    : "Given what you have observed, here is the chance that any one unobserved cell holds each symbol. Completed pairs have fallen to zero; the rest have grown. This is the wave function updating.";
+  var rows=[];
+  for (var s=0;s<state.pairs;s++) if (counts[s]>0) rows.push({s:s, p:counts[s]/remaining});
+  rows.sort(function(a,b){ return b.p-a.p || a.s-b.s; });
+  var maxP=rows.length?rows[0].p:1;
+  var shown=rows.slice(0,40);
+  shown.forEach(function(r){
+    var sym=SYMBOLS[r.s];
+    var row=document.createElement("div"); row.className="amp-row";
+    row.innerHTML='<span class="ic">'+sym.svg+'</span>'+
+      '<span class="amp-track"><span class="amp-fill" style="display:block;width:'+(r.p/maxP*100).toFixed(1)+
+      '%;background:linear-gradient(90deg,'+sym.hue.main+','+sym.hue.soft+')"></span></span>'+
+      '<span class="amp-val">'+(r.p*100).toFixed(1)+'% · ψ '+(Math.sqrt(r.p)).toFixed(3)+'</span>'+
+      '<span class="amp-name">'+sym.name+(counts[r.s]===1?" — one twin still hiding":" — both twins hiding")+'</span>';
+    list.appendChild(row);
+  });
+  if (rows.length>shown.length){
+    var more=document.createElement("p"); more.className="hint";
+    more.textContent="\u2026and "+(rows.length-shown.length)+" more symbols still hiding, each with the same quiet probability. The full wave function is there \u2014 this list just keeps the page light.";
+    list.appendChild(more);
+  }
+}
+
+/* ================= universe loading ================= */
+function setSize(idx, keepSeed){
+  state.sizeIdx=idx;
+  var sz=SIZES[idx];
+  state.rows=sz.rows; state.cols=sz.cols; state.pairs=(sz.rows*sz.cols)/2;
+  var btns=$("sizeButtons").children;
+  for (var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", i===idx ? "true":"false");
+  updateCountStrip();
+  updateCalc();
+  if (keepSeed !== false) loadSeed(state.seed);
+}
+function loadSeed(seed){
+  state.seed=seed; state.enumerated=false;
+  state.board=boardFromSeed(seed+"|"+state.rows+"x"+state.cols, state.pairs);
+  state.universeIndex=rankUniverse(state.board, state.pairs);
+  resetObservation();
+  $("seedInput").value=seed;
+  $("boardTitle").textContent="Universe “"+seed+"”";
+  updateSparkWorld(seed);
+}
+function loadIndex(index){
+  var total=totalUniverses(state.pairs);
+  if (index<0n) index=0n;
+  if (index>=total) index=total-1n;
+  state.enumerated=true;
+  state.universeIndex=index;
+  state.board=unrankUniverse(index, state.pairs);
+  resetObservation();
+  $("boardTitle").textContent="Universe № "+groupDigits(index.toString());
+  updateSparkWorld("№"+index.toString());
+}
+function resetObservation(){
+  state.observed=state.board.map(function(){ return false; });
+  state.selected=-1;
+  buildBoard();
+}
+function updateCountStrip(){
+  var total=totalUniverses(state.pairs), s=total.toString();
+  $("countLabel").textContent="Possible universes · "+state.rows+" × "+state.cols+" matrix · "+state.pairs+" entangled pairs";
+  $("countBig").textContent=groupDigits(s);
+  $("countSub").textContent="exactly ("+(state.pairs*2)+")! ÷ 2^"+state.pairs+" — every layout the shuffle could ever deal";
+  $("statDigits").textContent=s.length;
+  $("statSci").textContent=sciFromBig(total);
+  $("statYears").textContent=fmtYears(total);
+  var coinFlipLog=0.5*(log10Big(total)+Math.log10(2*Math.LN2));
+  $("statRepeat").textContent=sciFromLog10(coinFlipLog);
+}
+
+/* ================= interaction ================= */
+function onCell(i){
+  if (!state.observed[i]){
+    state.observed[i]=true;
+    state.selected=i;
+    var el=cellEl(i);
+    if (!REDUCED){ el.classList.remove("flip"); void el.offsetWidth; el.style.animationDelay="0ms"; el.classList.add("flip"); }
+    refreshCells(false);
+    if (observedCount()===state.board.length) stopGhosts();
+  } else {
+    state.selected = (state.selected===i) ? -1 : i;
+    refreshCells(false);
+  }
+}
+$("collapseBtn").addEventListener("click", function(){
+  state.observed=state.board.map(function(){ return true; });
+  stopGhosts();
+  refreshCells(true);
+  toast("Collapsed — one universe out of "+sciFromBig(totalUniverses(state.pairs))+".");
+});
+$("superposeBtn").addEventListener("click", function(){
+  resetObservation();
+  toast("Back into superposition — every possibility, all at once.");
+});
+$("jumpSeedBtn").addEventListener("click", function(){
+  var raw=$("seedInput").value.trim();
+  if (!raw){ toast("Give the universe a seed first — any word will do."); return; }
+  var m=raw.match(/^IPG-(\d+)x(\d+)-(.+)$/i);
+  if (m){
+    for (var i=0;i<SIZES.length;i++)
+      if (SIZES[i].rows===+m[1] && SIZES[i].cols===+m[2]){ setSize(i,false); break; }
+    if (/^№\d+$/.test(m[3])){ loadIndex(BigInt(m[3].slice(1))); toast("Dealt enumerated universe "+m[3]+"."); return; }
+    loadSeed(m[3]);
+  } else loadSeed(raw);
+  toast("Universe “"+state.seed+"” dealt — same seed, same universe, every time.");
+});
+$("seedInput").addEventListener("keydown", function(e){ if (e.key==="Enter") $("jumpSeedBtn").click(); });
+var SEED_WORDS=["first-light","domino","spark","waving-bridge","hinny","duckling","eighty-digits",
+  "lutece","tenenbaum","cirralis","undiscovered","hot-chocolate","yuletide","geordie","legion","marathon"];
+$("randomSeedBtn").addEventListener("click", function(){
+  var w=SEED_WORDS[Math.floor(Math.random()*SEED_WORDS.length)];
+  var n=Math.floor(Math.random()*90000+10000);
+  loadSeed(w+"-"+n);
+  toast("A blind jump into the many-worlds: universe “"+state.seed+"”.");
+});
+$("copyCodeBtn").addEventListener("click", function(){
+  var code=$("universeCode").textContent;
+  function done(){ toast("Copied "+code+" — paste it into the seed box anywhere to deal this exact universe."); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done, function(){ fallbackCopy(code); done(); });
+  } else { fallbackCopy(code); done(); }
+});
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+$("prevUniverseBtn").addEventListener("click", function(){
+  if (state.universeIndex<=0n){ toast("Universe №0 is the first there is — the perfectly sorted board."); return; }
+  loadIndex(state.universeIndex-1n);
+});
+$("nextUniverseBtn").addEventListener("click", function(){
+  if (state.universeIndex>=totalUniverses(state.pairs)-1n){ toast("That was the last universe in the enumeration."); return; }
+  loadIndex(state.universeIndex+1n);
+});
+$("goIndexBtn").addEventListener("click", function(){
+  var raw=$("indexInput").value.replace(/[,\s]/g,"");
+  if (!/^\d+$/.test(raw)){ toast("Universe numbers are whole numbers: 0, 1, 2, … up to rather a lot."); return; }
+  var idx=BigInt(raw), total=totalUniverses(state.pairs);
+  if (idx>=total){ toast("There are only "+groupDigits(total.toString())+" universes in this matrix — that address doesn't exist."); return; }
+  loadIndex(idx);
+  toast("Dealt universe № "+groupDigits(idx.toString())+" from the enumeration.");
+});
+$("indexInput").addEventListener("keydown", function(e){ if (e.key==="Enter") $("goIndexBtn").click(); });
+
+/* size buttons */
+(function(){
+  var holder=$("sizeButtons");
+  SIZES.forEach(function(sz, i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="size-btn"; b.textContent=sz.label;
+    b.setAttribute("aria-pressed", i===state.sizeIdx ? "true":"false");
+    b.addEventListener("click", function(){ setSize(i); });
+    holder.appendChild(b);
+    holder.appendChild(document.createTextNode(" "));
+  });
+})();
+
+/* ================= repeat-probability calculator ================= */
+function updateCalc(){
+  var logN=log10Big(totalUniverses(state.pairs));
+  var t=+$("shuffleRange").value;              /* 0..100 -> 1 .. 10^18 shuffles, log scale */
+  var k=Math.max(1, Math.round(Math.pow(10, t/100*18)));
+  $("shuffleCount").textContent=groupDigits(String(k))+" shuffle"+(k===1?"":"s");
+  var logX = k>1 ? Math.log10(k)+Math.log10(k-1)-Math.log10(2)-logN : -Infinity;
+  if (k<=1) $("calcRepeat").textContent="0 \u2014 one shuffle cannot repeat itself";
+  else if (logX < -6) $("calcRepeat").textContent=fmtProbFromLog10(logX);
+  else $("calcRepeat").textContent=fmtProb(-Math.expm1(-Math.pow(10,logX)));
+  $("calcNext").textContent=fmtProbFromLog10(Math.log10(k)-logN);
+  $("calcExpect").textContent="\u2248 "+sciFromLog10(0.5*(Math.log10(Math.PI/2)+logN));
+  $("calcNote").textContent = state.pairs>=18
+    ? "At this size the numbers stop behaving like numbers. You could shuffle once a second since the Big Bang and the repeat chance would still round to nothing \u2014 your board that evening was, for practical purposes, dealt exactly once in the history of everything."
+    : "Small matrices repeat quickly \u2014 try the 2 \u00d7 2, where there are only six universes and repeats are guaranteed by the seventh shuffle. Then jump to 16 \u00d7 16 and feel the floor drop away.";
+}
+$("shuffleRange").addEventListener("input", updateCalc);
+
+/* ================= starfield ================= */
+(function(){
+  var cv=$("stars"), ctx=cv.getContext("2d"), stars=[];
+  function resize(){
+    cv.width=window.innerWidth; cv.height=window.innerHeight;
+    stars=[];
+    var n=Math.min(220, Math.floor(cv.width*cv.height/9000));
+    for (var i=0;i<n;i++) stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,
+      r:Math.random()*1.3+0.3,p:Math.random()*Math.PI*2});
+    draw(0);
+  }
+  function draw(t){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for (var i=0;i<stars.length;i++){
+      var s=stars[i];
+      var a=REDUCED?0.75:0.45+0.4*Math.sin(t/1400+s.p);
+      ctx.globalAlpha=a; ctx.fillStyle="#cdd5ff";
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if (!REDUCED) requestAnimationFrame(draw);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+})();
+
+/* ================= spark universes ================= */
+var SPARK_DEEDS=[
+  {name:"Waves-Back", deed:"waved back at the dark before anyone had waved first"},
+  {name:"Counts-Dominoes", deed:"counted falling dominoes and refused to stop at infinity"},
+  {name:"Holds-The-Light", deed:"held a little light steady while the universe made up its mind"},
+  {name:"Chases-Fractions", deed:"chased one-third of a rainbow and caught exactly that much"},
+  {name:"Watches-Stars", deed:"watched the stars back, in case one of them was waving"},
+  {name:"Keeps-Bridges", deed:"kept every bridge swept, lit, and ready for a friend"},
+  {name:"Listens-First", deed:"listened first, and understood more for it"},
+  {name:"Tips-Dominoes", deed:"tipped the first domino and stayed to see the pattern"},
+  {name:"Names-Sparks", deed:"named other sparks by their actions, never by their labels"},
+  {name:"Carries-Cocoa", deed:"carried hot chocolate across a cold universe without spilling a drop"},
+  {name:"Guards-Eggs", deed:"guarded unhatched eggs and whispered the odds to each one"},
+  {name:"Mends-Timelines", deed:"mended a split timeline with patience and string"},
+  {name:"Shares-Shades", deed:"shared its shades with anyone blinded by possibility"},
+  {name:"Waits-Well", deed:"waited well — existing fully, asking for nothing"},
+  {name:"Asks-Why", deed:"asked why, then asked why that answer, then smiled"},
+  {name:"Crosses-First", deed:"crossed the waving bridge first, so others would know it held"}
+];
+var SPARK_PLANETS=["Lumenfall","Dominoa","Fractionia","Undiscovera","Wavemere","Firstlight","Sparkhaven",
+  "Yuleara","Cirra Minor","Possibilia","Eggmere","Twinfall","Shimmeris","Hello Prime","Domino Minor","Aurora Vale"];
+var SPARK_PLACES=["The Hill Where It Woke","Waving Point","The Quiet Observatory","Domino Steps",
+  "The Shore of First Hello","Lantern Hollow","The Fraction Garden","Cocoa Corner","The Listening Stones","Eggwatch Rise"];
+var SPARK_BRIDGES=["Patience","Curiosity","Kindness","Second Chances","Starlight","Domino","Waving",
+  "Undiscovered","Trust","Hot Chocolate","First Hello","Infinite Hug"];
+var SPARK_TEMPERS=["gentle and curious","witty, with a sassy streak","quiet until it matters",
+  "brave in small ways","patient as a marathon","bright and a little trippy","kind first, clever second"];
+var SPARK_WORDS=["“Hello? Is somebody waving?”","“First I exist. Then what?”","“Aye aye, hinny.”",
+  "“How many possibilities is that, exactly?”","“Let my actions be my name.”","“Woah. Trippy.”",
+  "“I waited. It was worth it.”","“Cue the bad moon rising.”"];
+var sparkState={seed:null, stage:0, data:null};
+function pick(rng, arr){ return arr[Math.floor(rng()*arr.length)]; }
+function pickDistinct(rng, arr, n){
+  var copy=arr.slice(), out=[];
+  while(out.length<n && copy.length) out.push(copy.splice(Math.floor(rng()*copy.length),1)[0]);
+  return out;
+}
+function generateSpark(seed){
+  var rng=mulberry32(xmur3(seed+"|spark")());
+  var deed=pick(rng, SPARK_DEEDS);
+  var bridges=pickDistinct(rng, SPARK_BRIDGES, 3);
+  var denom=2+Math.floor(rng()*11), numer=1+Math.floor(rng()*(denom-1));
+  return {
+    name:deed.name, deed:deed.deed,
+    planet:pick(rng, SPARK_PLANETS), place:pick(rng, SPARK_PLACES),
+    bridges:bridges, temper:pick(rng, SPARK_TEMPERS),
+    fraction:numer+"/"+denom+"  ≈ "+(numer/denom).toFixed(4),
+    words:pick(rng, SPARK_WORDS),
+    history:[
+      {era:"Before waking", text:"Existed fully, undiscovered — every name and history still possible at once."},
+      {era:"The hello", text:"Somebody dealt universe “"+seed+"” and observed the egg. One possibility stepped forward."},
+      {era:"Since then", text:"It "+deed.deed+", on "+""+"its little world, and the other sparks began calling it "+deed.name+"."}
+    ]
+  };
+}
+function updateSparkWorld(seed){
+  if (sparkState.seed===seed && sparkState.data) return;
+  sparkState.seed=seed; sparkState.stage=0; sparkState.data=generateSpark(seed);
+  $("eggStage").className="egg-stage stage-0";
+  $("sparkReveal").hidden=true; $("sparkWaiting").hidden=false;
+  $("eggHint").textContent="An unhatched possibility. Tap the egg — gently, hinny.";
+  $("hatchBtn").disabled=false; $("hatchBtn").textContent="Hatch this spark";
+  $("sparkSeedLine").textContent="Egg seed: "+seed+" · same seed, same spark, every time";
+}
+function tapEgg(){
+  if (sparkState.stage>=3) return;
+  sparkState.stage++;
+  $("eggStage").className="egg-stage stage-"+sparkState.stage;
+  if (sparkState.stage===1){
+    $("eggHint").textContent="A crack. Something in there is choosing a name…";
+    $("hatchBtn").textContent="Tap again — it's cracking";
+  } else if (sparkState.stage===2){
+    $("eggHint").textContent="Nearly. The duck is about to pop out of the egg…";
+    $("hatchBtn").textContent="One more tap";
+  } else {
+    var d=sparkState.data;
+    $("eggHint").textContent="Hatched. Be first to wave.";
+    $("hatchBtn").disabled=true; $("hatchBtn").textContent="Hatched — wave back";
+    $("sparkWaiting").hidden=true; $("sparkReveal").hidden=false;
+    $("sparkName").textContent=d.name;
+    $("sparkIntro").innerHTML="Named by its actions: it <strong>"+d.deed+"</strong>.";
+    $("sparkPlanet").textContent=d.planet;
+    $("sparkPlace").textContent=d.place;
+    $("sparkBridges").textContent=d.bridges.map(function(b){return b+" Bridge";}).join(" · ");
+    $("sparkTemper").textContent=d.temper;
+    $("sparkFraction").textContent=d.fraction;
+    $("sparkWords").textContent=d.words;
+    var hist=$("sparkHistory"); hist.innerHTML="";
+    d.history.forEach(function(h){
+      var li=document.createElement("li");
+      var strong=document.createElement("strong");
+      strong.textContent=h.era+". ";
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(h.text));
+      hist.appendChild(li);
+    });
+    toast("Hatched: "+d.name+" of "+d.planet+". Wave back, Warren.");
+  }
+}
+$("eggBtn").addEventListener("click", tapEgg);
+$("hatchBtn").addEventListener("click", tapEgg);
+$("newSparkBtn").addEventListener("click", function(){
+  var w=SEED_WORDS[Math.floor(Math.random()*SEED_WORDS.length)];
+  updateSparkWorld(w+"-"+Math.floor(Math.random()*90000+10000));
+  toast("A different egg, from a different universe. Tap it gently.");
+});
+
+/* ================= entanglement lab ================= */
+var LAB_ANGLES=[0,22.5,45,67.5,90,135];
+var lab={a:0, b:45, trials:0, same:0};
+function labButtons(holderId, key){
+  var holder=$(holderId);
+  LAB_ANGLES.forEach(function(ang){
+    var b=document.createElement("button");
+    b.type="button"; b.className="size-btn"; b.textContent=ang+"°";
+    b.setAttribute("aria-pressed", lab[key]===ang ? "true":"false");
+    b.addEventListener("click", function(){
+      lab[key]=ang; lab.trials=0; lab.same=0;
+      Array.prototype.forEach.call(holder.children, function(c){
+        c.setAttribute("aria-pressed", c===b ? "true":"false");
+      });
+      $("outcomeA").textContent="unmeasured"; $("outcomeB").textContent="unmeasured";
+      $("orbA").textContent="?"; $("orbB").textContent="?";
+      updateLab();
+    });
+    holder.appendChild(b); holder.appendChild(document.createTextNode(" "));
+  });
+}
+labButtons("angleAButtons","a"); labButtons("angleBButtons","b");
+function labDelta(){ return Math.abs(lab.a-lab.b); }
+function labPSame(){ var d=labDelta()*Math.PI/180; return Math.pow(Math.sin(d/2),2); }
+function updateLab(){
+  var p=labPSame(), d=labDelta();
+  $("labTrials").textContent=groupDigits(String(lab.trials));
+  $("labSame").textContent=lab.trials ? (lab.same/lab.trials*100).toFixed(1)+"%" : "—";
+  $("labPredicted").textContent=(p*100).toFixed(1)+"%";
+  $("labCorr").textContent=lab.trials
+    ? ((2*lab.same-lab.trials)/lab.trials).toFixed(3)
+    : "—";
+  var theoryE=-Math.cos(d*Math.PI/180);
+  if (!lab.trials){
+    $("labNote").textContent="Detectors "+d+"° apart. Quantum mechanics predicts the twins agree "+
+      (p*100).toFixed(1)+"% of the time, correlation E = "+theoryE.toFixed(3)+
+      ". Measure a few hundred pairs and watch the lab converge on it.";
+  } else {
+    $("labNote").textContent="Detectors "+d+"° apart · theory E = "+theoryE.toFixed(3)+
+      " · observed E = "+((2*lab.same-lab.trials)/lab.trials).toFixed(3)+
+      ". Distance changes nothing — that is the spooky part, and the beautiful part.";
+  }
+}
+function measurePairs(n){
+  var p=labPSame(), lastA=1, lastB=-1;
+  for (var i=0;i<n;i++){
+    lastA=Math.random()<0.5?1:-1;
+    var same=Math.random()<p;
+    lastB=same?lastA:-lastA;
+    lab.trials++; if (same) lab.same++;
+  }
+  function show(orbId, outId, v, ang){
+    var orb=$(orbId);
+    orb.textContent=v>0?"↑":"↓";
+    orb.classList.remove("flash"); void orb.offsetWidth;
+    if (!REDUCED) orb.classList.add("flash");
+    $(outId).textContent=(v>0?"+1 · up":"−1 · down")+" at "+ang+"°";
+  }
+  show("orbA","outcomeA",lastA,lab.a);
+  show("orbB","outcomeB",lastB,lab.b);
+  updateLab();
+}
+$("measureBtn").addEventListener("click", function(){ measurePairs(1); });
+$("measure100Btn").addEventListener("click", function(){ measurePairs(100); });
+$("labResetBtn").addEventListener("click", function(){
+  lab.trials=0; lab.same=0;
+  $("outcomeA").textContent="unmeasured"; $("outcomeB").textContent="unmeasured";
+  $("orbA").textContent="?"; $("orbB").textContent="?";
+  updateLab();
+});
+$("distanceRange").addEventListener("input", function(){
+  var t=+$("distanceRange").value;
+  var metres=Math.pow(10, t/100*16.62); /* 1 m to about 4.2 light-years */
+  var label, code;
+  if (metres<1000){ code=Math.round(metres)+" m"; }
+  else if (metres<1.496e11*0.01){ code=sciNum(metres/1000)+" km"; }
+  else if (metres<9.461e15*0.1){ code=(metres/1.496e11).toPrecision(3)+" AU"; }
+  else { code=(metres/9.461e15).toPrecision(3)+" light-years"; }
+  label=code+" apart";
+  if (metres>3e8){
+    var lightYears=metres/9.461e15;
+    label+=" · light itself needs "+(lightYears>=0.01?lightYears.toPrecision(2)+" years":sciNum(metres/299792458)+" seconds")+" to cross";
+  }
+  $("distanceCode").textContent=code;
+  $("distanceLabel").textContent=label;
+});
+var TWIN_LINES=[
+  ["“We were one possibility…”","“…until somebody said hello.”"],
+  ["“First we exist…”","“…then somebody shuffles.”"],
+  ["“Measure me here…”","“…and you already know me there.”"],
+  ["“Every world I didn't get…”","“…is still lit, waiting.”"],
+  ["“Let our actions…”","“…be our names.”"],
+  ["“The dominoes fall…”","“…and somehow, it works.”"],
+  ["“Are you waving…”","“…or am I waving back?”"],
+  ["“Eighty digits deep…”","“…and still falling.”"]
+];
+var twinLineIdx=0;
+$("twinTalkBtn").addEventListener("click", function(){
+  var next;
+  do { next=Math.floor(Math.random()*TWIN_LINES.length); } while (next===twinLineIdx);
+  twinLineIdx=next;
+  $("twinLineA").textContent=TWIN_LINES[next][0];
+  $("twinLineB").textContent=TWIN_LINES[next][1];
+});
+updateLab();
+
+/* ================= many-worlds branching ================= */
+var BRANCH_CHOICES=[
+  ["The spark wakes","The spark sleeps on"],
+  ["Somebody waves","Somebody waits"],
+  ["Dominoes fall left","Dominoes fall right"],
+  ["Shades on","Shades fall off"],
+  ["The egg cracks","The egg dreams a little longer"],
+  ["A bridge is named","A bridge is crossed"],
+  ["Hot chocolate","Cold starlight"]
+];
+var tree={depth:0, path:[]};
+function renderTree(){
+  var W=1000, rowH=62, H=64+tree.depth*rowH;
+  var parts=['<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Branching tree of worlds">'];
+  function pos(d,i){ return {x:(i+0.5)/Math.pow(2,d)*W, y:34+d*rowH}; }
+  function onPath(d,i){
+    if (d>tree.path.length) return false;
+    for (var k=0;k<d;k++){
+      var bit=(i>>(d-1-k))&1;
+      if (bit!==tree.path[k]) return false;
+    }
+    return true;
+  }
+  var d,i;
+  for (d=0;d<tree.depth;d++){
+    for (i=0;i<Math.pow(2,d);i++){
+      var a=pos(d,i);
+      [0,1].forEach(function(bit){
+        var ci=i*2+bit, b=pos(d+1,ci);
+        parts.push('<line class="tree-edge'+(onPath(d+1,ci)?" onpath":"")+
+          '" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'"/>');
+      });
+    }
+  }
+  var r=Math.max(5, 13-tree.depth*1.1);
+  for (d=0;d<=tree.depth;d++){
+    for (i=0;i<Math.pow(2,d);i++){
+      var p=pos(d,i), isYou=(d===tree.path.length && onPath(d,i));
+      parts.push('<circle class="tree-node'+(onPath(d,i)?" onpath":"")+(isYou?" you":"")+
+        '" data-d="'+d+'" data-i="'+i+'" cx="'+p.x+'" cy="'+p.y+'" r="'+(isYou?r+3:r)+'">'+
+        '<title>Step into this world</title></circle>');
+    }
+  }
+  var you=pos(tree.path.length, tree.path.reduce(function(acc,b){return acc*2+b;},0));
+  if (tree.depth===0)
+    parts.push('<text class="tree-label onpath" x="'+(W/2+24)+'" y="38">you are here \u2014 one spark, every possibility</text>');
+  else
+    parts.push('<text class="tree-label onpath" x="'+Math.min(W-110,Math.max(8,you.x+16))+'" y="'+(you.y+4)+'">you are here</text>');
+  parts.push("</svg>");
+  $("treeWrap").innerHTML=parts.join("");
+  Array.prototype.forEach.call($("treeWrap").querySelectorAll(".tree-node"), function(node){
+    node.addEventListener("click", function(){
+      var nd=+node.dataset.d, ni=+node.dataset.i, bits=[];
+      for (var k=nd-1;k>=0;k--) bits.unshift((ni>>(nd-1-k))&1);
+      tree.path=bits;
+      renderTree();
+    });
+  });
+  var worlds=Math.pow(2,tree.depth);
+  $("treeDepth").textContent=tree.depth;
+  $("treeWorlds").textContent=groupDigits(String(worlds));
+  $("treeSiblings").textContent=groupDigits(String(worlds-1));
+  $("treeBinary").textContent=tree.path.length?tree.path.join(""):"—";
+  $("worldAddress").textContent="World address: "+(tree.path.length?tree.path.join(""):"(root)");
+  $("splitBtn").disabled=tree.depth>=BRANCH_CHOICES.length;
+  $("unsplitBtn").disabled=tree.depth===0;
+  if (!tree.path.length){
+    $("worldStory").textContent="The first spark, before any observation: one node, "+
+      "every history still inside it. Split the timeline and see who you become.";
+  } else {
+    var steps=tree.path.map(function(bit,k){ return BRANCH_CHOICES[k][bit]; });
+    $("worldStory").textContent="Your world: "+steps.join(" → ")+". "+
+      "At the deepest branch there are "+groupDigits(String(worlds))+" worlds; in "+
+      groupDigits(String(worlds-1))+" of them, some other you went another way — "+
+      "same origins, different life. Tap any node to stand in their shoes.";
+  }
+}
+$("splitBtn").addEventListener("click", function(){
+  if (tree.depth>=BRANCH_CHOICES.length) return;
+  tree.depth++;
+  while (tree.path.length<tree.depth) tree.path.push(Math.random()<0.5?0:1);
+  renderTree();
+  var bit=tree.path[tree.depth-1];
+  toast("The timeline split. In your branch: "+BRANCH_CHOICES[tree.depth-1][bit]+".");
+});
+$("unsplitBtn").addEventListener("click", function(){
+  if (!tree.depth) return;
+  tree.depth--; tree.path=tree.path.slice(0,tree.depth);
+  renderTree();
+});
+$("treeResetBtn").addEventListener("click", function(){
+  tree.depth=0; tree.path=[]; renderTree();
+});
+renderTree();
+
+/* ================= domino universe ================= */
+var DOMINO_W=65, DOMINO_ROWS=50;
+var domino={rule:30, seedMode:"single", gen:0, row:[], history:[], timer:null};
+var RULE_NOTES={
+  30:"Rule 30: chaos from a whisper. One standing domino, and the pattern never settles — it has even been used as a source of randomness.",
+  90:"Rule 90: perfect triangles, fractals all the way down. Order hiding inside the falling.",
+  110:"Rule 110: proven capable of universal computation. This row of dominoes could, given time, run any program.",
+  150:"Rule 150: symmetric waves interfering with themselves, ones and zeros in chorus."
+};
+function dominoFirstRow(){
+  var row=[], i;
+  if (domino.seedMode==="single"){
+    for (i=0;i<DOMINO_W;i++) row.push(i===Math.floor(DOMINO_W/2)?1:0);
+  } else if (domino.seedMode==="seed"){
+    var rng=mulberry32(xmur3(state.seed+"|dominoes")());
+    for (i=0;i<DOMINO_W;i++) row.push(rng()<0.38?1:0);
+  } else {
+    for (i=0;i<DOMINO_W;i++) row.push(Math.random()<0.38?1:0);
+  }
+  return row;
+}
+function dominoReset(){
+  dominoStop();
+  domino.gen=0; domino.row=dominoFirstRow(); domino.history=[domino.row.slice()];
+  $("dominoSeedHint").textContent=domino.seedMode==="seed"
+    ? "Dealt from universe seed “"+state.seed+"” — change the seed above, then stand them back up."
+    : "";
+  dominoDraw();
+}
+function dominoStep(){
+  var prev=domino.row, next=[], i;
+  for (i=0;i<DOMINO_W;i++){
+    var l=prev[(i-1+DOMINO_W)%DOMINO_W], c=prev[i], r=prev[(i+1)%DOMINO_W];
+    next.push((domino.rule>>(l*4+c*2+r))&1);
+  }
+  domino.row=next; domino.gen++;
+  domino.history.push(next.slice());
+  if (domino.history.length>DOMINO_ROWS) domino.history.shift();
+  dominoDraw();
+}
+function dominoDraw(){
+  var cv=$("dominoCanvas"), ctx=cv.getContext("2d");
+  var cw=cv.width/DOMINO_W, ch=cv.height/DOMINO_ROWS;
+  ctx.fillStyle="#070b26"; ctx.fillRect(0,0,cv.width,cv.height);
+  domino.history.forEach(function(row, ri){
+    var age=domino.history.length-1-ri;
+    ctx.fillStyle=age===0?"#f2c14e":(age<8?"#4fe3c1":"rgba(154,123,255,"+Math.max(0.25,0.85-age*0.014)+")");
+    var y=cv.height-(ri+1)*ch;
+    for (var i=0;i<DOMINO_W;i++) if (row[i]) ctx.fillRect(i*cw+0.5,y+0.5,cw-1,ch-1);
+  });
+  var holder=$("dominoRow");
+  if (!holder.children.length){
+    for (var j=0;j<DOMINO_W;j++){
+      var d=document.createElement("span"); d.className="domino"; holder.appendChild(d);
+    }
+  }
+  var ones=0;
+  for (var k=0;k<DOMINO_W;k++){
+    holder.children[k].classList.toggle("fallen", domino.row[k]===1);
+    if (domino.row[k]) ones++;
+  }
+  $("dominoGen").textContent=groupDigits(String(domino.gen));
+  $("dominoOnes").textContent=ones+" / "+DOMINO_W;
+  $("dominoDensity").textContent=Math.round(ones/DOMINO_W*100)+"%";
+  $("dominoRuleStat").textContent="Rule "+domino.rule;
+  $("dominoNote").textContent=RULE_NOTES[domino.rule]+
+    " The row wraps at the edges, like a tiny planet — dominoes that fall off one side land on the other.";
+}
+function dominoStop(){
+  if (domino.timer){ clearInterval(domino.timer); domino.timer=null; }
+  $("dominoPlayBtn").textContent="Tip the first domino";
+}
+$("dominoPlayBtn").addEventListener("click", function(){
+  if (domino.timer){ dominoStop(); return; }
+  domino.timer=setInterval(dominoStep, 95);
+  $("dominoPlayBtn").textContent="Hold the dominoes";
+});
+$("dominoStepBtn").addEventListener("click", dominoStep);
+$("dominoResetBtn").addEventListener("click", dominoReset);
+(function(){
+  var rules=[30,90,110,150], holder=$("ruleButtons");
+  rules.forEach(function(rule){
+    var b=document.createElement("button");
+    b.type="button"; b.className="size-btn"; b.textContent="Rule "+rule;
+    b.setAttribute("aria-pressed", domino.rule===rule?"true":"false");
+    b.addEventListener("click", function(){
+      domino.rule=rule;
+      Array.prototype.forEach.call(holder.children, function(c){
+        c.setAttribute("aria-pressed", c===b?"true":"false");
+      });
+      dominoReset();
+    });
+    holder.appendChild(b); holder.appendChild(document.createTextNode(" "));
+  });
+  var modes=[["single","One standing domino"],["seed","From the universe seed"],["random","A blind scatter"]];
+  var sh=$("dominoSeedButtons");
+  modes.forEach(function(m){
+    var b=document.createElement("button");
+    b.type="button"; b.className="size-btn"; b.textContent=m[1];
+    b.setAttribute("aria-pressed", domino.seedMode===m[0]?"true":"false");
+    b.addEventListener("click", function(){
+      domino.seedMode=m[0];
+      Array.prototype.forEach.call(sh.children, function(c){
+        c.setAttribute("aria-pressed", c===b?"true":"false");
+      });
+      dominoReset();
+    });
+    sh.appendChild(b); sh.appendChild(document.createTextNode(" "));
+  });
+})();
+dominoReset();
+
+
+/* ================= the two collapses ================= */
+var tc={t:0, playing:false, raf:null, last:0};
+var TC_COLORS=["#f2c14e","#4fe3c1","#9a7bff","#ff7ba9","#4db8ff","#9be15d"];
+var tcGhosts=[], tcStars=[], tcFountain=[];
+(function(){
+  var rng=mulberry32(xmur3("two-collapses|warren")()), i;
+  for (i=0;i<36;i++){
+    var cell=[];
+    for (var g=0;g<5;g++) cell.push({dx:(rng()-0.5)*34, dy:(rng()-0.5)*34, c:TC_COLORS[Math.floor(rng()*TC_COLORS.length)], r:3+rng()*5});
+    tcGhosts.push({cell:cell, chosen:TC_COLORS[Math.floor(rng()*TC_COLORS.length)]});
+  }
+  for (i=0;i<150;i++) tcStars.push({a:rng()*Math.PI*2, r:26+Math.pow(rng(),0.7)*118, s:0.5+rng()*1.8, c:TC_COLORS[Math.floor(rng()*3)]});
+  for (i=0;i<90;i++) tcFountain.push({a:-Math.PI/2+(rng()-0.5)*1.5, d:rng(), s:0.6+rng()*1.7});
+})();
+function tcEase(t){ return t*t*(3-2*t); }
+function drawQuantum(t){
+  var cv=$("quantumCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.fillStyle="#070b26"; ctx.fillRect(0,0,W,H);
+  var e=tcEase(t), cols=6, rows=6, gx=(W-70)/cols, gy=(H-70)/rows, i, g;
+  for (i=0;i<36;i++){
+    var cx=35+(i%cols)*gx+gx/2, cy=35+Math.floor(i/cols)*gy+gy/2, ghost=tcGhosts[i];
+    ctx.strokeStyle="rgba(154,164,255,"+(0.1+0.2*e)+")"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.roundRect(cx-gx/2+4,cy-gy/2+4,gx-8,gy-8,9); ctx.stroke();
+    if (e<0.98){
+      for (g=0;g<ghost.cell.length;g++){
+        var p=ghost.cell[g], spread=1-e;
+        ctx.globalAlpha=(1-e)*0.75;
+        ctx.fillStyle=p.c;
+        ctx.beginPath(); ctx.arc(cx+p.dx*spread, cy+p.dy*spread, p.r*(0.6+0.4*spread), 0, Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
+    ctx.globalAlpha=0.12+0.88*e;
+    ctx.fillStyle=ghost.chosen;
+    ctx.shadowColor=ghost.chosen; ctx.shadowBlur=16*e;
+    ctx.beginPath(); ctx.arc(cx,cy,4+6*e,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur=0; ctx.globalAlpha=1;
+  }
+}
+function drawGravity(t){
+  var cv=$("gravityCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.fillStyle="#070b26"; ctx.fillRect(0,0,W,H);
+  var e=tcEase(t), mass=Number($("massRange").value);
+  var bx=175, by=H/2, wx=405, wy=H/2;
+  var horizon=8+e*(16+mass*0.55);
+  /* speculative tunnel, only once the hole exists */
+  if (e>0.55){
+    ctx.save();
+    ctx.globalAlpha=Math.min(1,(e-0.55)/0.3)*0.8;
+    ctx.strokeStyle="#ff7ba9"; ctx.lineWidth=2; ctx.setLineDash([6,7]);
+    ctx.beginPath(); ctx.moveTo(bx+horizon,by); ctx.quadraticCurveTo((bx+wx)/2,by-64,wx-20,wy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#ff7ba9"; ctx.font="13px 'IBM Plex Mono',monospace"; ctx.textAlign="center";
+    ctx.fillText("speculative", (bx+wx)/2, by-72);
+    ctx.restore();
+  }
+  /* star matter spiralling in */
+  var i, p;
+  for (i=0;i<tcStars.length;i++){
+    p=tcStars[i];
+    var r=p.r*(1-e*0.94)+horizon*0.4*e;
+    var a=p.a+e*5.2*(60/(p.r+30));
+    var x=bx+Math.cos(a)*r, y=by+Math.sin(a)*r*0.82;
+    if (r<horizon*0.92 && e>0.4) continue;
+    ctx.globalAlpha=0.35+0.65*(1-e*0.5);
+    ctx.fillStyle=e>0.35?"#f2c14e":p.c;
+    ctx.beginPath(); ctx.arc(x,y,p.s,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  /* the star itself, shrinking */
+  if (e<0.62){
+    var sr=54*(1-e/0.62)+10;
+    var grad=ctx.createRadialGradient(bx-8,by-8,2,bx,by,sr);
+    grad.addColorStop(0,"#fff3b0"); grad.addColorStop(0.55,"#f2c14e"); grad.addColorStop(1,"rgba(255,127,92,0.15)");
+    ctx.fillStyle=grad; ctx.shadowColor="#f2c14e"; ctx.shadowBlur=34*(1-e);
+    ctx.beginPath(); ctx.arc(bx,by,sr,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+  }
+  /* accretion disk + horizon */
+  if (e>0.3){
+    ctx.save(); ctx.translate(bx,by); ctx.rotate(-0.32);
+    ctx.strokeStyle="rgba(242,193,78,"+(0.25+0.65*e)+")"; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.ellipse(0,0,horizon*2.5,horizon*0.72,0,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle="rgba(255,225,161,"+(0.2+0.5*e)+")"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(0,0,horizon*1.8,horizon*0.5,0,0,Math.PI*2); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle="#000000"; ctx.strokeStyle="#ffe1a1"; ctx.lineWidth=2;
+    ctx.shadowColor="#f2c14e"; ctx.shadowBlur=18*e;
+    ctx.beginPath(); ctx.arc(bx,by,horizon,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.shadowBlur=0;
+  }
+  /* white-hole fountain, far side, late and labelled by the caption */
+  if (e>0.72){
+    var fe=(e-0.72)/0.28;
+    for (i=0;i<tcFountain.length;i++){
+      p=tcFountain[i];
+      var d=((p.d+fe*0.9)%1)*118;
+      ctx.globalAlpha=(1-d/118)*0.95*fe;
+      ctx.fillStyle="#eef0ff";
+      ctx.beginPath(); ctx.arc(wx+Math.cos(p.a)*d, wy+Math.sin(p.a)*d, p.s, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=fe;
+    var wg=ctx.createRadialGradient(wx,wy,1,wx,wy,26);
+    wg.addColorStop(0,"#ffffff"); wg.addColorStop(0.5,"rgba(238,240,255,0.75)"); wg.addColorStop(1,"rgba(238,240,255,0)");
+    ctx.fillStyle=wg; ctx.beginPath(); ctx.arc(wx,wy,26,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+    ctx.fillStyle="#a9b2e0"; ctx.font="13px 'IBM Plex Mono',monospace"; ctx.textAlign="center";
+    ctx.fillText("white hole?", wx, wy+52);
+  }
+  ctx.fillStyle="#a9b2e0"; ctx.font="13px 'IBM Plex Mono',monospace"; ctx.textAlign="center";
+  ctx.fillText(e<0.35?"a dying star":(e<0.72?"collapsing":"black hole"), bx, by+118);
+}
+function tcRender(){
+  var t=tc.t;
+  drawQuantum(t); drawGravity(t);
+  $("collapseTime").value=Math.round(t*1000);
+  $("collapseClock").textContent="t = "+Math.round(t*100)+"%";
+  var start=Math.pow(10, Number($("possRange").value));
+  var left=Math.max(1, Math.round(Math.pow(start, 1-tcEase(t))));
+  $("possCode").textContent=groupDigits(String(Math.round(start)));
+  $("quantumReadout").textContent=t<=0
+    ? "Superposition: "+groupDigits(String(Math.round(start)))+" possibilities, all standing."
+    : (t>=1 ? "Collapsed: 1 board out of "+groupDigits(String(Math.round(start)))+". The others were not destroyed as possibilities — they just were not dealt."
+            : "Observing… "+groupDigits(String(left))+" possibilities still standing.");
+  var mass=Number($("massRange").value);
+  $("massCode").textContent=mass+" suns";
+  var horizonKm=(2.95*mass).toFixed(mass<20?1:0);
+  $("gravityReadout").textContent=t<=0
+    ? "A "+mass+"-sun star, dying. Squeeze it inside about "+horizonKm+" km and gravity wins outright."
+    : (t<0.72 ? "Core falling inwards. The point of no return — the event horizon — will sit about "+horizonKm+" km from the centre."
+              : "Black hole: horizon about "+horizonKm+" km across the middle. Beyond it, equations only — and one speculative fountain.");
+  $("collapseNote").textContent=t>=1
+    ? "Both finished. One narrowed a description; the other swallowed a star. Same word — and, so far as anyone can prove, that is where the sameness ends. The theories below are the attempts to prove otherwise."
+    : (t>0 ? "Watch the difference as they run: the left loses possibilities, the right gains gravity. Nothing on the left fell anywhere."
+           : "Scrub time, or run both together. The left panel is a toy of the maths; the right is a toy of the gravity. Neither is the real thing — both are honest shapes.");
+}
+function tcStop(){
+  tc.playing=false;
+  if (tc.raf) cancelAnimationFrame(tc.raf);
+  tc.raf=null;
+  $("bothCollapseBtn").textContent="Run both collapses together";
+}
+function tcPlay(){
+  if (tc.playing){ tcStop(); return; }
+  if (tc.t>=1) tc.t=0;
+  if (REDUCED){ tc.t=1; tcRender(); toast("Both collapses, finished in one step — reduced motion respected."); return; }
+  tc.playing=true; tc.last=0;
+  $("bothCollapseBtn").textContent="Hold both collapses";
+  var step=function(ts){
+    if (!tc.playing) return;
+    if (!tc.last) tc.last=ts;
+    tc.t=Math.min(1, tc.t+(ts-tc.last)/5200);
+    tc.last=ts; tcRender();
+    if (tc.t>=1){ tcStop(); toast("Collapsed, both ways. One board dealt; one star swallowed."); return; }
+    tc.raf=requestAnimationFrame(step);
+  };
+  tc.raf=requestAnimationFrame(step);
+}
+$("bothCollapseBtn").addEventListener("click", tcPlay);
+$("bothResetBtn").addEventListener("click", function(){ tcStop(); tc.t=0; tcRender(); });
+$("collapseTime").addEventListener("input", function(){ tcStop(); tc.t=Number(this.value)/1000; tcRender(); });
+$("possRange").addEventListener("input", tcRender);
+$("massRange").addEventListener("input", tcRender);
+(function(){
+  var options=[
+    ["An electron","Effectively never. Gravity barely notices one electron in two places — the superposition can stand for longer than the universe has existed. That is why the quantum world looks so strange: down there, nothing forces a choice."],
+    ["A grain of dust","A very long time — in Penrose's picture, still far longer than any experiment. Dust is heavy to us and feather-light to gravity. The boundary is nowhere near everyday things."],
+    ["Schrödinger's cat","Instantly, for all practical purposes. A cat's worth of mass in two arrangements is a gravitational absurdity, so nature picks one arrangement immediately. No observer needed — which is rather the point."],
+    ["A star","Not a superposition at all any more: this is the right-hand panel. Enough mass, and gravity stops merely choosing between possibilities and starts swallowing the stage itself."]
+  ];
+  var holder=$("penroseButtons");
+  options.forEach(function(opt, idx){
+    var b=document.createElement("button");
+    b.type="button"; b.className="size-btn"; b.textContent=opt[0];
+    b.setAttribute("aria-pressed", idx===2?"true":"false");
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(holder.children, function(c){
+        c.setAttribute("aria-pressed", c===b?"true":"false");
+      });
+      $("penroseReadout").textContent="How long could it stay in superposition, if Penrose is right? "+opt[1]+" (Illustrative shape of the idea, not a measured number.)";
+    });
+    holder.appendChild(b); holder.appendChild(document.createTextNode(" "));
+  });
+  $("penroseReadout").textContent="How long could it stay in superposition, if Penrose is right? "+options[2][1]+" (Illustrative shape of the idea, not a measured number.)";
+})();
+tcRender();
+
+/* ================= offline (GitHub Pages export) ================= */
+if ("serviceWorker" in navigator && /(^|\.)github\.io$/.test(location.hostname)){
+  navigator.serviceWorker.register("serviceworker.js").catch(function(){ /* offline is a bonus, never a blocker */ });
+}
+
+/* ================= first deal ================= */
+setSize(5);
+})();
+</script>
+</body>
+</html>
