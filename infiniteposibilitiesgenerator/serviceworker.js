@@ -7,7 +7,7 @@
 
 // Cache name scoped by this folder's pathname, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "valentinesshuffle-";
+var CACHE_PREFIX = "infiniteposibilitiesgenerator-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself, Warren's sticky header plugin and
@@ -16,7 +16,7 @@ var PRECACHE_URLS = [
   self.registration.scope,
   new URL("index.html", self.registration.scope).href,
   "https://warrenwoodhouse.github.io/games/plugins/header/plugin.js",
-  "https://warrenwoodhouse.github.io/games/valentinesshuffle/favicon.ico"
+  "https://warrenwoodhouse.github.io/games/infiniteposibilitiesgenerator/favicon.ico"
 ];
 
 self.addEventListener("install", function (event) {
