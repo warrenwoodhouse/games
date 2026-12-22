@@ -12,7 +12,7 @@
 
 // Cache name scoped by this folder's pathname, as on the maps, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "halloween-puzzle-generator-";
+var CACHE_PREFIX = "halloweenpuzzlegenerator-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself, Warren's sticky header plugin and
@@ -21,7 +21,7 @@ var PRECACHE_URLS = [
   self.registration.scope,
   new URL("index.html", self.registration.scope).href,
   "https://warrenwoodhouse.github.io/games/plugins/header/plugin.js",
-  "https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico"
+  "https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator/favicon.ico"
 ];
 
 self.addEventListener("install", function (event) {
