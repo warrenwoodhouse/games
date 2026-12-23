@@ -23,7 +23,7 @@ Error generating stack: `+n.message+`
 
 // Cache name scoped by this folder's pathname, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "simplifiedcaravanadvanced-";
+var CACHE_PREFIX = "caravan-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself plus every file it needs to run
@@ -90,7 +90,7 @@ self.addEventListener("fetch", function (event) {
             })
             .then(function (shell) {
               return shell || new Response(
-                "Offline, and no saved copy of Simplified Caravan Advanced yet. " +
+                "Offline, and no saved copy of Caravan yet. " +
                 "Visit the page once while online and it will work offline after that.",
                 { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
               );
@@ -107,10 +107,10 @@ self.addEventListener("fetch", function (event) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Simplified Caravan Advanced. The Caravan card game from Fallout: New Vegas with full rules. Play against the computer, play a friend, or solve tactics. Works offline after a first visit online." />
-    <link rel="icon" type="image/png" href="./caravan-favicon.png" />
-    <link rel="apple-touch-icon" href="./caravan-favicon.png" />
-    <title>Simplified Caravan Advanced</title>
+    <meta name="description" content="The Caravan card game, from the video game Fallout: New Vegas, with full rules. Play against the computer, play a friend or solve tactics. Works offline after a first visit online." />
+    <link rel="icon" type="image/ico" href="./favicon.ico" />
+    <link rel="apple-touch-icon" href="./favicon.ico" />
+    <title>Caravan - GotGames Interactive - Warren Woodhouse</title>
 ${e?`    <link rel="stylesheet" crossorigin href="./assets/${e}" />
 `:""}    <script type="module" crossorigin src="./assets/${t}"></script>
   </head>
@@ -118,7 +118,7 @@ ${e?`    <link rel="stylesheet" crossorigin href="./assets/${e}" />
     <div data-generated-space-root=""></div>
   </body>
 </html>
-`}function Ix(t){return`Simplified Caravan Advanced — final files
+`}function Ix(t){return`Caravan — final files
 Game by Warren Woodhouse. Original code (c)2026 Warren Woodhouse.
 
 Contents
@@ -129,8 +129,8 @@ serviceworker.js      Offline worker, following the pattern from the
 sw.js                 The same offline worker under the shorter name.
                       The page falls back to it if serviceworker.js
                       is ever missing.
-caravan-logo.png      The Caravan logo with the transparent background.
-caravan-favicon.png   The card fan favicon, also the touch icon.
+logo.png              The Caravan logo with the transparent background.
+favicon.ico           The card fan favicon, also the touch icon.
 assets/               The game script, the styles, the header logos,
                       the logo, the favicon. Keep this folder beside
                       index.html with its name unchanged.
