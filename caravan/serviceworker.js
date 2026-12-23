@@ -13,7 +13,7 @@
 
 // Cache name scoped by this folder's pathname, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "caravan-";
+var CACHE_PREFIX = "caravan-v2-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself plus every file it needs to run
@@ -25,10 +25,10 @@ var PRECACHE_URLS = [
   new URL("logo.png", self.registration.scope).href,
   new URL("favicon.ico", self.registration.scope).href,
   new URL("assets/favicon.png", self.registration.scope).href,
-  new URL("assets/logo.png", self.registration.scope).href,
   new URL("assets/gotgames.png", self.registration.scope).href,
   new URL("assets/index-5q3cj194.css", self.registration.scope).href,
-  new URL("assets/index-vj9gyesw.js", self.registration.scope).href
+  new URL("assets/index-vj9gyesw.js", self.registration.scope).href,
+  new URL("assets/logo.png", self.registration.scope).href
 ];
 
 self.addEventListener("install", function (event) {
