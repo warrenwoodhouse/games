@@ -13,7 +13,7 @@
 
 // Cache name scoped by this folder's pathname, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "simplifiedcaravanadvanced-";
+var CACHE_PREFIX = "caravan-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself plus every file it needs to run
@@ -22,14 +22,13 @@ var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 var PRECACHE_URLS = [
   self.registration.scope,
   new URL("index.html", self.registration.scope).href,
-  new URL("caravan-logo.png", self.registration.scope).href,
-  new URL("caravan-favicon.png", self.registration.scope).href,
-  new URL("assets/caravan-favicon-akmcce46.png", self.registration.scope).href,
-  new URL("assets/caravan-logo-zd9n54jd.png", self.registration.scope).href,
-  new URL("assets/gotgames-logo-4a7jys86.png", self.registration.scope).href,
+  new URL("logo.png", self.registration.scope).href,
+  new URL("favicon.ico", self.registration.scope).href,
+  new URL("assets/favicon.png", self.registration.scope).href,
+  new URL("assets/logo.png", self.registration.scope).href,
+  new URL("assets/gotgames.png", self.registration.scope).href,
   new URL("assets/index-5q3cj194.css", self.registration.scope).href,
-  new URL("assets/index-vj9gyesw.js", self.registration.scope).href,
-  new URL("assets/simplified-caravan-logo-v342r82r.png", self.registration.scope).href
+  new URL("assets/index-vj9gyesw.js", self.registration.scope).href
 ];
 
 self.addEventListener("install", function (event) {
@@ -88,7 +87,7 @@ self.addEventListener("fetch", function (event) {
             })
             .then(function (shell) {
               return shell || new Response(
-                "Offline, and no saved copy of Simplified Caravan Advanced yet. " +
+                "Offline, and no saved copy of Caravan yet. " +
                 "Visit the page once while online and it will work offline after that.",
                 { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
               );
