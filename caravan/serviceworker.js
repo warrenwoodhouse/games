@@ -4,7 +4,7 @@
  * Author: Warren Woodhouse - github.com/warrenwoodhouse
  * Documentation: github.com/warrenwoodhouse/offlinefunctionality
  *
- * Simplified Caravan Advanced: upload this file in the SAME folder as
+ * Caravan: upload this file in the SAME folder as
  * the game's index.html on GitHub Pages, with sw.js beside it. A first
  * visit online installs the offline copy; after that the game plays
  * with no connection. Online visits are network-first, so updates are
@@ -13,7 +13,7 @@
 
 // Cache name scoped by this folder's pathname, so each
 // page folder keeps its own cache and never clobbers another page's.
-var CACHE_PREFIX = "caravan-v2-";
+var CACHE_PREFIX = "caravan-v3-";
 var CACHE_NAME = CACHE_PREFIX + new URL(self.registration.scope).pathname;
 
 // Saved on install: the page itself plus every file it needs to run

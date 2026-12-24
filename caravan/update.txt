@@ -1,4 +1,4 @@
-Simplified Caravan Advanced — final files
+Caravan — fixed files
 Game by Warren Woodhouse. Original code (c)2026 Warren Woodhouse.
 
 Contents
@@ -12,9 +12,10 @@ sw.js                 The same offline worker under the shorter name.
 logo.png              The Caravan logo with the transparent background.
 favicon.ico           The card fan favicon, also the touch icon.
 update.txt            This file.
-assets/               The game script, the styles, the header logo,
-                      the logo, the favicon. Keep this folder beside
-                      index.html with its name unchanged.
+assets/               The game script, the styles, the GotGames
+                      header logo, the Caravan logo, the favicon.
+                      Keep this folder beside index.html with its
+                      name unchanged.
   assets/favicon.png
   assets/gotgames.png
   assets/index-5q3cj194.css
@@ -23,19 +24,27 @@ assets/               The game script, the styles, the header logo,
 
 Uploading
 ---------
+This update fixes the sticky header. The project logo is now the
+caravan logo (logos-caravan, not simplifiedcaravan). Choosing a
+game from the Select a Game menu navigates in the same tab, exactly
+as the header plugin does on the other game pages. The menu also
+carries a built-in copy of the games list. It refreshes live from
+the list page. It stays selectable straight away. It also works
+offline.
+
 Every file name in this ZIP matches the file naming already in the
-games/caravan folder on GitHub, so uploading over that folder
-replaces each file in place and leaves no stray copies behind. Put
-every file and the assets folder side by side in games/caravan/.
-Keep every file name exactly as it is in this ZIP: index.html looks
-for assets/index-vj9gyesw.js and assets/index-5q3cj194.css, and the script
-looks for logo.png, assets/gotgames.png and the rest by those
-names, so renaming a file breaks the page. A first visit online
-installs the offline copy. After that the game plays with no
-connection: against the computer, against a friend on the same
-device, or in the tactic solver. The match record, the saved solver
-board, the games menu list are kept on the device, so they survive
-offline visits too.
+games/caravan folder on GitHub. Uploading over that folder replaces
+each file in place. It leaves no stray copies behind. Put every
+file beside the assets folder in games/caravan/. Keep every file
+name exactly as it is in this ZIP. index.html looks for
+assets/index-vj9gyesw.js plus assets/index-5q3cj194.css. The script looks
+for logo.png plus assets/gotgames.png plus the rest by those names.
+Renaming a file breaks the page. A first visit online installs the
+offline copy. After that the game plays with no connection. Play
+against the computer. Play against a friend on the same device. Use
+the tactic solver. The match record stays on the device. The saved
+solver board stays there too. The games menu list is kept there as
+well. They survive offline visits.
 
 Opening index.html straight from a folder on your own machine also
 plays. Browsers only allow service workers over https or localhost,
