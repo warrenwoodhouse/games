@@ -51,6 +51,19 @@ Games, Apps and Mods by GotGames Interactive.
 Check out the various categories below to find games that are available to play in your browser.
 
 ## card games
+### Caravan
+![logo](https://warrenwoodhouse.github.io/games/caravan/logo.png)
+
+[Play the Game](https://warrenwoodhouse.github.io/games/caravan)
+
+This free version of infamous fictional Caravan Card Game from Fallout: New Vegas, features offline functionality, ability to play against a friend or computer and three difficulty modes.
+
+This is the full advanced version of Caravan and includes a simplified version as well, which is available separately.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
 ### Simplified Caravan
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-simplifiedcaravan-small.png)
 
@@ -83,11 +96,15 @@ Built Using: HTML, CSS and JavaScript
 
 Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
 
+[Teaching & Learning Guide](https://warrenwoodhouse.github.io/games/ninemensmorris/#guide)
+
 ## adventure games
 ### Sniff
 ![logo](https://warrenwoodhouse.github.io/games/sniff/logo.png)
 
 [Play the Game](https://warrenwoodhouse.github.io/games/sniff)
+
+Platforms: PC via browser, QuestVR (needs activating by the developer), WebXR, Google Cardboard, Xbox X|S (coming soon), Nintendo Switch 2 (coming soon)
 
 This free game lets you play as a dog named Biscuit, who goes on an adventure through the park and nearby places around his home. This adventure, filled with sniffing, is three levels of fun (so far) and more levels planned for the future! Explore the worlds only a dog will follow because that’s what the nose knows.
 
@@ -112,6 +129,17 @@ Tags: #FIAJ
 Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
 
 ## puzzle games
+### Valentine’s Shuffle
+![logo](https://warrenwoodhouse.github.io/games/valentinesshuffle/logo.png)
+
+[Play the Game](https://warrenwoodhouse.github.io/games/valentinesshuffle)
+
+A free to play card shuffling game using the Fisher-Yates card shuffling system.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
 ### Twisty Cube
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-twistycube-small.png)
 
@@ -167,6 +195,29 @@ A free and advanced version of the classic Pong game with some modern features f
 Built Using: HTML, CSS and JavaScript
 
 Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
+
+# tools
+## Infinite Possibilities Generator
+![logo](https://warrenwoodhouse.github.io/games/infiniteposibilitiesgenerator/logo.png)
+
+[Use the Tool](https://warrenwoodhouse.github.io/games/infiniteposibilitiesgenerator)
+
+A free scientific experiment into how the universe expands, contracts and collapses and a proposed theory into white holes formed from black holes, from an experiment and theory by Warren Woodhouse. This is for illustrative purposes and not to be construed as a proven theory, all of which in this experiment is conjecture until otherwise proven. The naming of myself in this experiment was generated automatically by Cirralis Games.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
+## Polygon Theory Engine
+!logo
+
+Use the Tool
+
+add description
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
 
 # texture packs
 ## Newcastle upon Tyne UK’s Nexus Metro Reskin for the Liberty City Subway Texture Pack for Grand Theft Auto III
