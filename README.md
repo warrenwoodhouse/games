@@ -9,7 +9,7 @@
 
 Welcome to GotGames Interactive!
 
-Recent Game Released: [Sniff (Beta)](https://warrenwoodhouse.github.io/games/sniff)
+Recent Game Releases: [Sniff (Beta)](https://warrenwoodhouse.github.io/games/sniff), [Warren Chess](https://warrenwoodhouse.github.io/games/chess)
 
 # pages
 * [Homepage](https://warrenwoodhouse.github.io/games)
@@ -67,15 +67,41 @@ Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cir
 ### Simplified Caravan
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-simplifiedcaravan-small.png)
 
-[Play the Game](https://warrenwoodhouse.github.io/games/simplifiedcaravan)
+[Play the Game](https://warrenwoodhouse.github.io/games/caravan/#simplified)
 
 This free simplified version of the infamous fictional Caravan Card Game from Fallout: New Vegas. Available to play directly in your browser.
 
 Built Using: HTML, CSS and JavaScript
 
-Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/) & [GitHub Copilot](https://github.com/copilot)
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games), [Google Gemini](https://gemini.google.com/), [GitHub Copilot](https://github.com/copilot) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
+### Advanced Caravan
+![logo](https://warrenwoodhouse.github.io/games/caravan/logo.png)
+
+[Play the Game](https://warrenwoodhouse.github.io/games/caravan/#advanced)
+
+This free version of infamous fictional Caravan Card Game from Fallout: New Vegas, features offline functionality, ability to play against a friend or computer and three difficulty modes.
+
+This is the full advanced version of Caravan and includes a simplified version as well, which is available separately.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
 
 ## board games
+### Warren Chess
+![logo](https://warrenwoodhouse.github.io/games/chess/logo.png)
+
+[Play the Game](https://warrenwoodhouse.github.io/games/chess)
+
+This free version of infamous ancient game known as Chess, features offline functionality, ability to play against a friend or computer and all variations of chess from Chinese and Arabic versions to modern variations, you’ll find 28 different ways to play!
+
+You can also design your own version of Chess as well, with pieces and boards. There is also lessons, practice drills, glossary and a teaching guide for those who want to teach others.
+
+Built Using: HTML, CSS and JavaScript
+
+Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cirralis Games](https://warrenwoodhouse.github.io/blogs/cirralis)
+
 ### Advanced Draughts
 ![logo](https://raw.githubusercontent.com/warrenwoodhouse/logos/refs/heads/main/logos-draughts-small.png)
 
@@ -99,12 +125,15 @@ Built By: [GotGames Interactive](https://warrenwoodhouse.github.io/games) & [Cir
 [Teaching & Learning Guide](https://warrenwoodhouse.github.io/games/ninemensmorris/#guide)
 
 ## adventure games
-### Sniff
+### Sniff (franchise)
+[Franchise Page](https://warrenwoodhouse.github.io/games/franchises/sniff)
+
+#### Sniff
 ![logo](https://warrenwoodhouse.github.io/games/sniff/logo.png)
 
 [Play the Game](https://warrenwoodhouse.github.io/games/sniff)
 
-Platforms: PC via browser, QuestVR (needs activating by the developer), WebXR, Google Cardboard, Xbox X|S (coming soon), Nintendo Switch 2 (coming soon)
+Platforms: PC via browser, QuestVR (needs activating by the developer), WebXR, Google Cardboard, Xbox X (coming 2027), Xbox S (coming 2027), Nintendo Switch 2 (coming 2027)
 
 This free game lets you play as a dog named Biscuit, who goes on an adventure through the park and nearby places around his home. This adventure, filled with sniffing, is three levels of fun (so far) and more levels planned for the future! Explore the worlds only a dog will follow because that’s what the nose knows.
 
@@ -176,12 +205,15 @@ Built By: [Daft Creative Studio](https://old.daft.games) & [GotGames Interactive
 [Play the Game](https://warrenwoodhouse.github.io/games/quantumjumper)
 (TBA)
 
-### Bastille
+### Bastille (franchise)
+[Franchise Page](https://warrenwoodhouse.github.io/games/franchises/bastille)
+
+#### Bastille
 [Play the Game](https://warrenwoodhouse.github.io/games/bastille)
 (TBA)
 
-### Bastille: Uprising
-[Play the Game](https://warrenwoodhouse.github.io/games/bastilleuprising)
+#### Bastille: Uprising
+[Play the Game](https://warrenwoodhouse.github.io/games/bastille/uprising)
 (TBA)
 
 ## arcade games
