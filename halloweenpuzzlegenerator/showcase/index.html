@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Halloween Puzzle Showcase — Guest Reveal Boards - Warren Woodhouse</title>
+<meta name="description" content="Showcase page for guests to show their Halloween Puzzle Expert Mode Generator reveal board, with share links plus iframe embed code." />
+<link rel="icon" href="https://raw.githubusercontent.com/warrenwoodhouse/favicons/main/halloweenpuzzle.ico" type="image/ico" />
+<style>
+*{box-sizing:border-box}
+:root{--night:#1d0f38;--panel:#2e1a57;--panel2:#3a2170;--ink:#f7ecd2;--muted:#cdbce8;--faint:#a78fd0;--orange:#f5821f;--orange2:#ffb347;--gold:#ffd94d;--line:#5a3d99;--red:#ff8a8a;--radius:16px}
+body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1100px 520px at 85% -120px,#4b237a 0%,transparent 60%),radial-gradient(900px 600px at -10% 30%,#3a1c6e 0%,transparent 55%),linear-gradient(180deg,#241145 0%,var(--night) 340px,#170b2e 100%);min-height:100vh}
+site-header{display:block}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+.hero{text-align:center;padding:38px 8px 10px}
+h1{margin:0;font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;font-size:clamp(2.1rem,6.5vw,3.7rem);line-height:1.05;color:var(--orange2);text-shadow:0 2px 0 #7a3a06,0 6px 26px rgba(245,130,31,.45)}
+h1 .sub{display:block;color:var(--ink);font-size:.42em;letter-spacing:.34em;text-transform:uppercase;margin-top:10px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.tagline{margin:16px auto 0;max-width:680px;color:var(--muted);line-height:1.6}
+.tagline strong{color:var(--ink)}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:22px 0;box-shadow:0 14px 38px rgba(0,0,0,.35)}
+h2{font-family:Georgia,"Palatino Linotype",serif;color:var(--orange2);margin:0 0 8px;font-size:1.45rem}
+h3{font-family:Georgia,serif;color:var(--orange2);margin:0 0 6px}
+p{line-height:1.6}.muted{color:var(--muted)}.small{font-size:.9rem}
+.frame-shell{max-width:760px;margin:16px auto 0}
+iframe.board-frame{width:100%;height:760px;max-width:760px;border:0;border-radius:16px;display:block;margin:0 auto;background:#241145}
+@media(max-width:560px){iframe.board-frame{height:680px}.panel{padding:16px 12px}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:700;color:var(--muted);margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#241145;border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:2px solid var(--orange2);background:var(--orange);color:#2a1400;font-weight:800;border-radius:999px;padding:12px 20px;cursor:pointer;min-height:48px}
+.btn.secondary{background:transparent;color:var(--orange2)}
+.btn:active{transform:translateY(1px)}
+.status{min-height:1.6em;color:var(--muted)}
+.status strong{color:var(--ink)}.status .bad{color:var(--red)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.card{background:#241145;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card p{margin:6px 0}
+.card iframe{width:100%;height:620px;border:0;border-radius:12px;background:#241145;margin-top:10px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);font-size:.82rem}
+footer{text-align:center;color:var(--faint);margin-top:34px;line-height:1.7}
+footer a{color:var(--orange2);text-underline-offset:3px}
+.quote{font-family:Georgia,serif;font-style:italic;color:var(--muted)}
+</style>
+</head>
+<body>
+<script src="https://warrenwoodhouse.github.io/games/plugins/header/plugin.js"></script>
+<site-header></site-header>
+<div class="wrap">
+  <header class="hero">
+    <h1>Halloween Puzzle<span class="sub">Showcase</span></h1>
+    <p class="tagline">Guest reveal boards from the <strong>Halloween Puzzle Expert Mode Generator</strong>.
+    Paste your board code below, show it here in the frame, then share the link so other guests can see your reveal.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="showcase-heading">
+    <h2 id="showcase-heading">Showcase board</h2>
+    <p class="muted" id="current-label">Warren&rsquo;s revealed board</p>
+    <div class="frame-shell">
+      <iframe class="board-frame" id="showcase-frame" title="Halloween Puzzle Expert reveal board" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <label for="share-link">Share link for this showcase board</label>
+    <textarea id="share-link" rows="3" readonly spellcheck="false"></textarea>
+    <label for="iframe-code">Iframe embed code</label>
+    <textarea id="iframe-code" rows="4" readonly spellcheck="false"></textarea>
+    <div class="actions">
+      <button class="btn" id="copy-share" type="button">Copy share link</button>
+      <button class="btn secondary" id="copy-iframe" type="button">Copy iframe code</button>
+    </div>
+    <p class="status" id="share-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="guest-heading">
+    <h2 id="guest-heading">Show your reveal board</h2>
+    <p class="muted">Make your board in the <a href="../" style="color:var(--orange2)">generator</a>, copy the embed code from under the game board,
+    then paste it here. A board link works too, plus the plain 64-character board code on its own.</p>
+    <div class="grid">
+      <div>
+        <label for="guest-name">Your name</label>
+        <input id="guest-name" type="text" maxlength="60" placeholder="e.g. Guest" autocomplete="name" />
+      </div>
+      <div>
+        <label for="board-title">Board title</label>
+        <input id="board-title" type="text" maxlength="80" placeholder="e.g. My revealed Expert board" />
+      </div>
+    </div>
+    <label for="board-input">Embed code, board link or board code</label>
+    <textarea id="board-input" rows="5" spellcheck="false" placeholder="Paste the iframe embed code from the generator here"></textarea>
+    <div class="actions">
+      <button class="btn" id="show-board" type="button">Show my board</button>
+      <button class="btn secondary" id="add-gallery" type="button">Add to gallery below</button>
+      <button class="btn secondary" id="reset-board" type="button">Back to Warren&rsquo;s board</button>
+    </div>
+    <p class="status" id="guest-status" role="status" aria-live="polite">Ready when you are.</p>
+    <p class="muted small">Honest note: this page has no server behind it. Your board travels inside the share link,
+    so anyone opening that link sees your exact board. The gallery below is saved in this browser only.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Guest gallery</h2>
+    <p class="muted">Boards added on this device. Tap <strong>Load board</strong> on a card to open it in the frame,
+    so the page stays light until you choose one.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <footer>
+    <p class="quote">&ldquo;First we exist. Then we flip a card. Then we remember where its twin is waiting.&rdquo;</p>
+    <p>Icons are the original game artwork, cropped as-is from Warren&rsquo;s revealed board photo.
+    Original code &copy;2026 <a href="https://warrenwoodhouse.blogspot.com/">Warren Woodhouse</a>.
+    This generator is for guide purposes only.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+var WARREN_BOARD = "KLMNOPCQFKJRSTUBUJVBWDXGYZWPYabSQLDGcdXeCAefOcdHNMZRbaVIIEAHfEFT";
+var BOARD_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef";
+var GENERATOR = "../";
+var SHOWCASE_BASE = "https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator/showcase/";
+var GENERATOR_BASE = "https://warrenwoodhouse.github.io/games/halloweenpuzzlegenerator/";
+var current = { board: WARREN_BOARD, title: "Warren's revealed board", name: "Warren Woodhouse" };
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function validBoard(board){
+  if(!board || board.length!==64) return false;
+  for(var i=0;i<64;i++){ if(board[i]!=="." && BOARD_CHARS.indexOf(board[i])===-1) return false; }
+  return true;
+}
+function pairNote(board){
+  var counts={}, marked=0, i, ch;
+  for(i=0;i<64;i++){ ch=board[i]; if(ch!=="."){ marked++; counts[ch]=(counts[ch]||0)+1; } }
+  var pairs=0; for(ch in counts){ if(counts[ch]===2) pairs++; }
+  if(marked===64 && pairs===32) return "Complete board: 32 pairs, checked.";
+  return marked+" of 64 cells marked, "+pairs+" complete pairs so far.";
+}
+function parseBoard(text){
+  if(!text) return null;
+  var clean = text.replace(/&amp;/g,"&").trim();
+  var match = clean.match(/[?&]board=([A-Za-z.]{64})/);
+  if(match && validBoard(match[1])) return match[1];
+  match = clean.match(/\b([A-Za-z.]{64})\b/);
+  if(match && validBoard(match[1])) return match[1];
+  return null;
+}
+function frameSrc(board,title){ return GENERATOR+"?embed=1&board="+board+"&title="+encodeURIComponent(title); }
+function shareUrl(item){
+  return SHOWCASE_BASE+"?board="+item.board+"&title="+encodeURIComponent(item.title)+"&name="+encodeURIComponent(item.name);
+}
+function iframeCode(item){
+  var src = GENERATOR_BASE+"?embed=1&amp;board="+item.board+"&amp;title="+encodeURIComponent(item.title);
+  return '<iframe src="'+src+'" title="'+esc(item.title)+' — Halloween Puzzle Expert board" width="100%" height="720" '+
+    'style="max-width:720px;border:0;border-radius:16px;display:block;margin:0 auto" loading="lazy" allowfullscreen></iframe>';
+}
+function showBoard(item,updateAddress){
+  current = item;
+  var frame=document.getElementById("showcase-frame");
+  frame.src = frameSrc(item.board,item.title);
+  frame.title = item.title+" — Halloween Puzzle Expert board";
+  document.getElementById("current-label").textContent = item.title+" · shown by "+item.name+" · "+pairNote(item.board);
+  document.getElementById("share-link").value = shareUrl(item);
+  document.getElementById("iframe-code").value = iframeCode(item);
+  if(updateAddress && window.history && history.replaceState){
+    history.replaceState(null,"","?board="+item.board+"&title="+encodeURIComponent(item.title)+"&name="+encodeURIComponent(item.name));
+  }
+}
+function readGuest(){
+  var board = parseBoard(document.getElementById("board-input").value);
+  var status = document.getElementById("guest-status");
+  if(!board){
+    status.innerHTML = '<span class="bad"><strong>That board code could not be read.</strong></span> '+
+      'Copy the full embed code from under the game board in the generator, then paste it here.';
+    return null;
+  }
+  var name = document.getElementById("guest-name").value.trim().slice(0,60) || "Guest";
+  var title = document.getElementById("board-title").value.trim().slice(0,80) || (name+"'s reveal board");
+  status.innerHTML = "<strong>Board read.</strong> "+esc(pairNote(board));
+  return { board:board, title:title, name:name };
+}
+function copyBox(id,message){
+  var box=document.getElementById(id), status=document.getElementById("share-status");
+  box.focus(); box.select();
+  function done(){ status.innerHTML="<strong>"+esc(message)+"</strong>"; }
+  function fallback(){
+    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){ ok=false; }
+    status.textContent = ok ? message : "Copy was blocked here — the text is selected, so copy it with your usual copy command.";
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(box.value).then(done,fallback); }
+  else fallback();
+}
+function loadGallery(){
+  try{ return JSON.parse(localStorage.getItem("halloween-showcase-gallery")||"[]"); }catch(e){ return []; }
+}
+function saveGallery(items){
+  try{ localStorage.setItem("halloween-showcase-gallery",JSON.stringify(items)); }catch(e){}
+}
+function renderGallery(){
+  var items = [{board:WARREN_BOARD,title:"Warren's revealed board",name:"Warren Woodhouse",seed:true}].concat(loadGallery());
+  var box=document.getElementById("gallery");
+  box.innerHTML = items.map(function(item,i){
+    return '<article class="card"><span class="pill">'+(item.seed?"Host board":"Guest board")+'</span>'+
+      '<h3 style="margin-top:10px">'+esc(item.title)+'</h3>'+
+      '<p class="muted">Shown by '+esc(item.name)+'</p>'+
+      '<p class="muted small">'+esc(pairNote(item.board))+'</p>'+
+      '<div class="actions"><button class="btn secondary load-card" type="button" data-index="'+i+'">Load board</button>'+
+      '<button class="btn secondary share-card" type="button" data-index="'+i+'">Copy share link</button>'+
+      (item.seed?"":'<button class="btn secondary remove-card" type="button" data-index="'+i+'">Remove</button>')+
+      '</div><div class="card-frame" id="card-frame-'+i+'"></div></article>';
+  }).join("");
+  box.querySelectorAll(".load-card").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var item=items[Number(btn.dataset.index)];
+      document.getElementById("card-frame-"+btn.dataset.index).innerHTML =
+        '<iframe title="'+esc(item.title)+' — Halloween Puzzle Expert board" loading="lazy" allowfullscreen src="'+
+        esc(frameSrc(item.board,item.title))+'"></iframe>';
+      showBoard(item,true);
+    });
+  });
+  box.querySelectorAll(".share-card").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var item=items[Number(btn.dataset.index)];
+      document.getElementById("share-link").value=shareUrl(item);
+      copyBox("share-link","Share link copied.");
+    });
+  });
+  box.querySelectorAll(".remove-card").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var saved=loadGallery(); saved.splice(Number(btn.dataset.index)-1,1); saveGallery(saved); renderGallery();
+    });
+  });
+}
+document.getElementById("show-board").addEventListener("click",function(){
+  var item=readGuest(); if(item){ showBoard(item,true); document.getElementById("showcase-heading").scrollIntoView({behavior:"smooth"}); }
+});
+document.getElementById("add-gallery").addEventListener("click",function(){
+  var item=readGuest(); if(!item) return;
+  var saved=loadGallery(); saved.unshift(item); saveGallery(saved.slice(0,24)); renderGallery(); showBoard(item,true);
+  document.getElementById("guest-status").innerHTML="<strong>Added to the gallery below.</strong> "+esc(pairNote(item.board));
+});
+document.getElementById("reset-board").addEventListener("click",function(){
+  showBoard({board:WARREN_BOARD,title:"Warren's revealed board",name:"Warren Woodhouse"},true);
+});
+document.getElementById("copy-share").addEventListener("click",function(){ copyBox("share-link","Share link copied."); });
+document.getElementById("copy-iframe").addEventListener("click",function(){ copyBox("iframe-code","Iframe code copied."); });
+(function init(){
+  var params=new URLSearchParams(window.location.search);
+  var board=params.get("board")||"";
+  if(validBoard(board)){
+    showBoard({board:board,title:(params.get("title")||"Guest reveal board").slice(0,80),name:(params.get("name")||"Guest").slice(0,60)},false);
+  } else { showBoard(current,false); }
+  renderGallery();
+})();
+</script>
+</body>
+</html>
